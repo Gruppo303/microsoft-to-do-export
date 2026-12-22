@@ -1,0 +1,178 @@
+
+=== this Mac (12:37:56)
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+arm64
+System Integrity Protection status: disabled.
+Xcode 26.6
+runner
+
+=== permissions (12:37:56)
+allowed:
+  /usr/bin/osascript
+  /bin/bash
+  /bin/sh
+  /bin/zsh
+  /usr/libexec/sshd-keygen-wrapper
+  /usr/libexec/sshd-session
+  /tmp/dump
+  /opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python
+  /usr/bin/sudo
+  /Users/runner/actions-runner/cached/bin/Runner.Worker
+  /Users/runner/actions-runner/cached/bin/Runner.Listener
+  /opt/hca/hosted-compute-agent
+  com.apple.ScriptEditor2
+  com.apple.Terminal
+  com.apple.reminders
+  com.apple.iCal
+  com.apple.iCal
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 0
+CALENDAR Calendar - 0
+CALENDAR US Holidays - 97
+CALENDAR Birthdays - 0
+Finder
+
+=== Reminders: first screens (12:38:08)
+
+=== a file with to-dos (.ics, VTODO) opened with Reminders, the question about iCloud set aside (12:38:19)
+open: 0
+[picture 03-todos-with-reminders]
+ button 2 of toolbar 1 of window Reminders of application process Reminders
+ button 3 of toolbar 1 of window Reminders of application process Reminders
+ button 1 of text field 1 of group 1 of toolbar 1 of window Reminders of application process Reminders
+ button 1 of window Reminders of application process Reminders
+ button 2 of window Reminders of application process Reminders
+ group 1 of button 2 of window Reminders of application process Reminders
+ button 3 of window Reminders of application process Reminders
+ sheet 1 of window Reminders of application process Reminders
+ static text Enable iCloud Syncing? of sheet 1 of window Reminders of application process Reminders
+ enable Reminders syncing for your Apple Account in Settings. of sheet 1 of window Reminders of application process Reminders
+ button Open System Settings of sheet 1 of window Reminders of application process Reminders
+ button Not Now of sheet 1 of window Reminders of application process Reminders
+button Not Now of sheet 1 of window Reminders of application process Reminders
+64:120: execution error: System Events got an error: Can’t get button 1 of window 1 of process "Reminders" whose name = "Not Now". Invalid index. (-1719)
+[picture 04-todos-not-now]
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 0
+CALENDAR Calendar - 0
+CALENDAR US Holidays - 97
+CALENDAR Birthdays - 0
+[picture 05-todos-again]
+64:131: execution error: System Events got an error: Can’t get sheet 1 of window 1 of process "Reminders". Invalid index. (-1719)
+64:120: execution error: System Events got an error: Can’t get button 1 of window 1 of process "Reminders" whose name = "Not Now". Invalid index. (-1719)
+[picture 06-todos-double-click]
+Finder, Reminders, osascript
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 0
+CALENDAR Calendar - 0
+CALENDAR US Holidays - 97
+CALENDAR Birthdays - 0
+
+=== the same file given to Calendar (12:38:41)
+[picture 06-todos-calendar]
+[picture 06-todos-calendar-after]
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 0
+CALENDAR Calendar - 0
+CALENDAR US Holidays - 97
+CALENDAR Birthdays - 0
+31:35: execution error: Calendar got an error: User canceled. (-128)
+
+=== lines pasted into a new reminder (12:38:54)
+64:131: execution error: System Events got an error: Can’t get sheet 1 of window 1 of process "Reminders". Invalid index. (-1719)
+64:120: execution error: System Events got an error: Can’t get button 1 of window 1 of process "Reminders" whose name = "Not Now". Invalid index. (-1719)
+[picture 07-lines]
+[picture 07-lines-after]
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 1
+  • Milk
+Bread
+	Wholemeal
+Pay rent 5 January 2027
+Call the plumber tomorrow at 5pm | done false | due - | alerts  | repeats  | notes 
+CALENDAR Calendar - 0
+CALENDAR US Holidays - 97
+CALENDAR Birthdays - 0
+
+=== a checklist in Markdown pasted into a new reminder (12:39:06)
+64:131: execution error: System Events got an error: Can’t get sheet 1 of window 1 of process "Reminders". Invalid index. (-1719)
+64:120: execution error: System Events got an error: Can’t get button 1 of window 1 of process "Reminders" whose name = "Not Now". Invalid index. (-1719)
+[picture 07-markdown]
+[picture 07-markdown-after]
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 2
+  • Milk
+Bread
+	Wholemeal
+Pay rent 5 January 2027
+Call the plumber tomorrow at 5pm | done false | due - | alerts  | repeats  | notes 
+  • - [ ] Apples
+- [x] Pears
+  - [ ] Ripe ones | done false | due - | alerts  | repeats  | notes 
+CALENDAR Calendar - 0
+CALENDAR US Holidays - 97
+CALENDAR Birthdays - 0
+
+=== Apple Calendar: our file, double click (12:39:18)
+[picture 08-calendar]
+No, Yes,, missing value, missing value, missing value
+,,
+[picture 09-calendar-after]
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 2
+  • Milk
+Bread
+	Wholemeal
+Pay rent 5 January 2027
+Call the plumber tomorrow at 5pm | done false | due - | alerts  | repeats  | notes 
+  • - [ ] Apples
+- [x] Pears
+  - [ ] Ripe ones | done false | due - | alerts  | repeats  | notes 
+CALENDAR Calendar - 0
+CALENDAR US Holidays - 97
+CALENDAR Birthdays - 0
+
+=== Shortcuts: signing without an account (12:39:36)
+Error: The file couldn’t be opened because it isn’t in the correct format.
+sign: 1
+
+=== simulated iPhone (12:39:36)
+watchOS 26.5 (26.5 - 23T570) - com.apple.CoreSimulator.SimRuntime.watchOS-26-5
+visionOS 26.2 (26.2 - 23N301) - com.apple.CoreSimulator.SimRuntime.xrOS-26-2
+visionOS 26.4 (26.4.1 - 23O249a) - com.apple.CoreSimulator.SimRuntime.xrOS-26-4
+visionOS 26.5 (26.5 - 23O470) - com.apple.CoreSimulator.SimRuntime.xrOS-26-5
+phone: 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest xcodegen (2.49.1)
+[32m==>[0m [1mFetching downloads for: [32mxcodegen[39m[0m
+✔︎ Bottle xcodegen (2.49.1)
+xcodebuild: 0
+Test Case '-[PhoneUITests.PhoneUITests test1Lines]' started.
+PHONE picture 30-lines-pasted
+PHONE 30-lines pasted: 2 fields
+PHONE   TextField, 0x1157d9040, {{53.7, 178.0}, {289.7, 66.0}}, label: 'Title', value: Milk
+PHONE   TextField, 0x1157d8000, {{53.7, 246.0}, {332.3, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE picture 30-lines-done
+PHONE 30-lines done: 1 fields
+PHONE   TextField, 0x115ed9f40, {{53.7, 178.0}, {331.3, 66.0}}, label: 'Title', value: Milk
+Test Case '-[PhoneUITests.PhoneUITests test1Lines]' passed (52.928 seconds).
+Test Case '-[PhoneUITests.PhoneUITests test2Html]' started.
+PHONE picture 31-html-pasted
+PHONE 31-html pasted: 2 fields
+PHONE   TextField, 0x1157f3ac0, {{36.0, 157.3}, {330.0, 34.0}}, identifier: 'Quick Entry Title Field', label: 'Title', Keyboard Focused
+PHONE   TextField, 0x11564cdc0, {{36.0, 210.3}, {330.0, 22.0}}, identifier: 'Notes text view', label: 'Notes'
+PHONE picture 31-html-done
+PHONE 31-html done: 2 fields
+PHONE   TextField, 0x1163ed040, {{36.0, 157.3}, {330.0, 34.0}}, identifier: 'Quick Entry Title Field', label: 'Title', Keyboard Focused
+PHONE   TextField, 0x1163ee1c0, {{36.0, 210.3}, {330.0, 22.0}}, identifier: 'Notes text view', label: 'Notes'
+Test Case '-[PhoneUITests.PhoneUITests test2Html]' passed (47.293 seconds).
+** TEST SUCCEEDED **
