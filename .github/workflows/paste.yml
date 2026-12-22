@@ -2,7 +2,7 @@ name: Pasting into Reminders
 on:
   workflow_dispatch:
   push:
-    paths: [mac/paste.sh, mac/clip.swift, mac/phone/**, .github/workflows/paste.yml]
+    paths: [mac/paste.sh, mac/clip.swift, .github/workflows/paste.yml]
 permissions:
   contents: write
 jobs:

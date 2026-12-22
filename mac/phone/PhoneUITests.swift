@@ -1,42 +1,49 @@
 import XCTest
 
-// What Reminders does with a pasted list on an iPhone. Nothing is asserted: every step leaves
-// a picture and a line in the log.
+// What Reminders does with a pasted list on an iPhone, with the gestures of a person: new
+// reminder, press on the title, Paste. Nothing is asserted: every step leaves a picture and
+// what's on the screen in the log.
 final class PhoneUITests: XCTestCase {
     let out = ProcessInfo.processInfo.environment["OUT"] ?? "/tmp/phone"
     let app = XCUIApplication(bundleIdentifier: "com.apple.reminders")
+    let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     override func setUp() { continueAfterFailure = true }
 
-    func picture(_ name: String) {
+    func look(_ name: String) {
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(out)/\(name).png"))
-        print("PHONE picture \(name)")
-    }
-    func welcome() {
-        for name in ["Continue", "Not Now", "Allow While Using App", "Continue"] {
-            let b = app.buttons[name].firstMatch
-            if b.waitForExistence(timeout: 2), b.isHittable { b.tap(); sleep(1) }
+        print("PHONE \(name)")
+        for l in app.debugDescription.split(separator: "\n") where l.contains("TextView") || l.contains("TextField") || l.contains("MenuItem") || l.contains("Alert") || l.contains("Cell") {
+            print("PHONE   \(l.trimmingCharacters(in: .whitespaces))")
         }
     }
-    // The titles on the screen: text fields and text views with something in them.
-    func titles(_ what: String) {
-        let lines = app.debugDescription.split(separator: "\n").filter { $0.contains("TextView") || $0.contains("TextField") }
-        print("PHONE \(what): \(lines.count) fields")
-        for l in lines { print("PHONE   \(l.trimmingCharacters(in: .whitespaces))") }
-    }
-    func paste(_ n: String, _ items: [String: Any]) {
-        app.launch(); sleep(4); welcome()
-        if app.buttons["New Reminder"].firstMatch.waitForExistence(timeout: 5) == false {
-            app.staticTexts["Reminders"].firstMatch.tap(); sleep(2)
+    func press(_ names: [String], in where_: XCUIApplication, wait: TimeInterval = 2) -> Bool {
+        for name in names {
+            for q in [where_.buttons[name], where_.menuItems[name], where_.staticTexts[name]] {
+                let e = q.firstMatch
+                if e.waitForExistence(timeout: wait), e.isHittable { e.tap(); sleep(2); return true }
+            }
         }
-        UIPasteboard.general.setItems([items])
-        app.buttons["New Reminder"].firstMatch.tap(); sleep(2); welcome()
-        app.typeKey("v", modifierFlags: .command); sleep(3); picture("\(n)-pasted"); titles("\(n) pasted")
-        for name in ["Allow Paste", "Paste"] where app.buttons[name].exists { app.buttons[name].firstMatch.tap(); sleep(3); picture("\(n)-\(name)") }
-        if app.buttons["Done"].firstMatch.exists { app.buttons["Done"].firstMatch.tap(); sleep(2) }
-        picture("\(n)-done"); titles("\(n) done")
+        return false
     }
-    func test1Lines() { paste("30-lines", ["public.utf8-plain-text": "Milk\nBread\nPay rent 5 January 2027"]) }
-    func test2Html() {
-        paste("31-html", ["public.utf8-plain-text": "Apples\nPears\nBananas", "public.html": "<ul><li>Apples</li><li>Pears<ul><li>Ripe ones</li></ul></li><li>Bananas</li></ul>"])
+    func pasteByHand(_ n: String, _ text: String) {
+        app.launch(); sleep(4)
+        for _ in 0..<3 { if !press(["Continue", "Not Now", "Allow While Using App"], in: app, wait: 1) { break } }
+        if !app.staticTexts["No Reminders"].exists { _ = press(["Reminders"], in: app) }
+        look("\(n)-1-list")
+        UIPasteboard.general.string = text
+        _ = press(["New Reminder"], in: app, wait: 4)
+        look("\(n)-2-new")
+        let field = app.textFields.firstMatch.exists ? app.textFields.firstMatch : app.textViews.firstMatch
+        if field.waitForExistence(timeout: 5) {
+            field.tap(); sleep(1); field.press(forDuration: 1.3); sleep(1)
+            look("\(n)-3-menu")
+            if !press(["Paste"], in: app) { print("PHONE no Paste in the menu") }
+        } else { print("PHONE no field") }
+        if press(["Allow Paste", "Paste from “Host”", "Allow"], in: home, wait: 2) { print("PHONE allowed") }
+        sleep(2); look("\(n)-4-pasted")
+        _ = press(["Done", "Add"], in: app)
+        sleep(1); look("\(n)-5-done")
     }
+    func test1Lines() { pasteByHand("40-lines", "Milk\nBread\nPay rent 5 January 2027") }
+    func test2More() { pasteByHand("41-more", "Apples\nPears") }
 }
