@@ -1,6 +1,6 @@
 {
- "base": "49e1d281c5947e6318e5208d6d199a263f125925",
- "testa": "49e1d281c5947e6318e5208d6d199a263f125925",
+ "base": "eeeb30bd94fe1534bc2c0e5d51d55a5bf7a58831",
+ "testa": "eeeb30bd94fe1534bc2c0e5d51d55a5bf7a58831",
  "ramo": "main",
  "commit_non_spinti": [],
  "file": [],
@@ -11,7 +11,7 @@
  "chiusi": [],
  "chiusi_n": 0,
  "versione": 6,
- "quando": "2026-12-22T20:53:53Z",
+ "quando": "2026-12-22T21:44:52Z",
  "thread": "cmsg_01HipMC4WrT5mw1YXqKa8dNa2Ny5utyAKmiYEnPaod5Rpn",
  "repository": "https://github.com/Gruppo303/microsoft-to-do-export",
  "sessione": "cse_01TbCmu7ujBb21oShJfCKusv",
