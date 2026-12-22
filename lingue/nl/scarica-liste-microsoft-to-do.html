@@ -1,0 +1,325 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">Gratis hulpmiddel</span>
+      <h1>Je lijsten uit Microsoft To Do, waar jij ze wilt hebben.</h1>
+      <p>In Excel, in je agenda, {{#google}}in Google Tasks, {{/google}}in Herinneringen van Apple of in {{app}}. Het is gratis en je hoeft niets te installeren.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft heeft aangekondigd</a> dat de apps van To Do op 30 juni 2027 stoppen.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="Neem je lijsten mee">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">Meld je aan met het account waarmee je To Do gebruikt</p>
+          <p class="tenue">De pagina van Microsoft gaat open. Zeg ja en je komt vanzelf hier terug.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Aanmelden met Microsoft</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Ook de bijlagen ophalen (duurt langer)</label>
+          <button type="button" class="trasloco-testo" data-esempio>Bekijk eerst hoe het werkt, met voorbeeldlijsten</button>
+          <p class="lettore-garanzia"><b>Je lijsten gaan van Microsoft naar je browser.</b> De pagina vraagt Microsoft maar om één machtiging, je taken lezen, en maakt alles hier klaar: ze gaan niet via onze server. <a href="#controlla">Zo controleer je dat</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Wat Microsoft je vraagt</summary>
+              <p>Je ziet de naam van de app, {{app}}, en één machtiging: je taken lezen. Geen e-mail, contacten of bestanden, en niets waarmee je lijsten veranderd kunnen worden.</p>
+              <p>Naast de naam staat misschien “Niet geverifieerd”. Dat zet Microsoft erbij als de maker van de app niet meedoet aan het programma voor partnerbedrijven.</p>
+            </details>
+            <details data-lavoro>
+              <summary>Heb je een werk- of schoolaccount?</summary>
+              <p>Daar beslist degene die de accounts beheert, en meestal moet die één keer toestemming geven voor iedereen. Kom je bij het aanmelden niet verder, stuur die persoon dan dit bericht.</p>
+              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Bericht voor de accountbeheerder" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>Bericht kopiëren</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="Gelezen lijsten" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>Stoppen</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">Hier zijn je lijsten.</h2>
+          <p class="tenue" data-riassunto></p>
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Aanmelden met Microsoft</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. Wat je meeneemt</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. Waar je ze heen brengt</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>alles op zijn plek</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>of Google Spreadsheets</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>Agenda</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Tasks</b><small>met de stappen</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Herinneringen</b><small>van Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+              <p>Lijsten, stappen, deadlines, herinneringen, herhalingen en notities komen weer op hun plek, op je computer en je telefoon. {{app}} gaat open in je browser: je maakt {{#gratis}}gratis {{/gratis}}een account of meldt je aan bij je eigen account, kijkt wat er binnenkomt en bevestigt.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Zet de lijsten in {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Aanmelden met Microsoft</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>Zipbestand downloaden</button>
+              <p class="piccolo tenue" data-solo-vere>De lijsten gaan binnen deze browser naar {{app}} en verlaten hem niet. Haal je ze niet binnen, dan wist {{app}} ze de eerste keer dat het na twee uur wordt geopend. Als je bevestigt, worden de notities in je account bij {{app}} opgeslagen.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>Eén bestand met een taak per regel: deadlines en herinneringen zijn echte datums en de filters staan al aan. Op het tweede blad staan de lijsten. Het gaat ook open in Google Spreadsheets, LibreOffice en Numbers.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Downloaden voor Excel (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>Elke open taak met een deadline of herinnering wordt een afspraak, en taken die zich herhalen blijven zich herhalen. Notities, stappen en links staan in de beschrijving.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">Agenda downloaden (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google Agenda</b> leest het bestand alleen op de computer in: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=nl" rel="noopener">zo doe je dat, in de Help van Google</a>.</li>
+                <li><b>Agenda van Apple:</b> open het gedownloade bestand en kies in welke agenda je het wilt zetten.</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/nl-nl/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">zo doe je dat, in de Help van Microsoft</a>.</li>
+              </ul>
+              <p class="piccolo tenue">Handig is een nieuwe agenda, alleen hiervoor: bedenk je je, dan verwijder je die en blijft je eigen agenda zoals hij was.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>Lijsten, taken, stappen, notities, deadlines en vinkjes komen binnen, in dezelfde volgorde. Google Tasks bewaart de dag maar niet de tijd, en herhalingen moet je zelf opnieuw instellen: de tijd en de herhaling vind je in de notities.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Aanmelden met Google en lijsten overzetten</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Aanmelden met Microsoft</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Taken overgezet naar Google" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>Stoppen</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Google Tasks openen</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>De lijsten gaan van je browser naar Google, niet via ons. Heb je al een lijst met dezelfde naam, dan blijft die zoals hij is: de nieuwe heet “… (To Do)”.</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>Herinneringen opent geen enkel soort bestand, dus hier is het kopiëren en plakken, één lijst tegelijk.</p>
+              <p class="lettore-avviso">Zo werkt het op de Mac, vanaf macOS 27. Op de iPhone en met oudere systemen blijven alle regels in één herinnering staan.</p>
+              <ol class="trasloco-passi">
+                <li>Maak in Herinneringen een lijst met dezelfde naam en daarin een nieuwe herinnering.</li>
+                <li>Druk hieronder op “Kopiëren” naast de lijst.</li>
+                <li>Ga terug naar Herinneringen en plak in de nieuwe herinnering: elke regel wordt een herinnering.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>Deadlines, tijden en herhalingen blijven naast de titel staan, en de notities gaan niet mee. Heb je datums nodig die je waarschuwen, dan zet het bestand voor Agenda van Apple ze er in één keer allemaal in.</p>
+              <p class="piccolo tenue">Er is ook een weg via Microsoft: je voegt je account toe op de iPhone en de taken verschijnen in Herinneringen. Ze blijven wel in je Microsoft-account: wil je ze houden nadat To Do stopt, verplaats ze dan naar een eigen lijst. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">De uitleg van Microsoft, in het Engels</a></p>
+            </div>
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>Deelde je lijsten met iemand?</h3>
+            <p>Deze lijsten waren gedeeld: <b data-condivise-nomi></b>. De mensen gaan met geen enkel bestand mee: ieder neemt een eigen kopie mee, en op de nieuwe plek delen jullie ze opnieuw. Stuur dit bericht naar wie ze met je gebruikte.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="Bericht voor wie de lijsten met je deelde" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>Bericht kopiëren</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>Versturen</button>
+            </div>
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>Bewaar ook een volledige kopie</h3>
+            <p>Alle lijsten met alles wat Microsoft van elke taak geeft, ook de voltooide taken en de bijlagen. Het kost één klik, en over een jaar ben je er misschien blij mee.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>Volledige kopie (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>Tabel (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>Tekst (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>Opnieuw beginnen met een ander account</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">Wat er waar aankomt</h2>
+        <p>Elk programma bewaart andere dingen. Dit blijft er in elk programma van je taken over.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">Wat</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">Agenda</th>{{#google}}<th scope="col">Google Tasks</th>{{/google}}<th scope="col">Apple Herinneringen</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lijsten</th><td class="si">ja</td><td>in een kolom</td><td>in de beschrijving</td>{{#google}}<td class="si">ja</td>{{/google}}<td>één voor één</td></tr>
+            <tr><th scope="row">Deadline</th><td class="si">ja</td><td class="si">ja</td><td class="si">ja</td>{{#google}}<td>de dag, zonder tijd</td>{{/google}}<td>staat in de titel</td></tr>
+            <tr><th scope="row">Herinnering met tijd</th><td class="si">ja</td><td>datum en tijd</td><td class="si">ja, op de juiste tijd</td>{{#google}}<td>staat in de notities</td>{{/google}}<td>staat in de titel</td></tr>
+            <tr><th scope="row">Herhalingen</th><td class="si">ja</td><td>als tekst</td><td class="si">ja</td>{{#google}}<td>staan in de notities</td>{{/google}}<td>staan in de titel</td></tr>
+            <tr><th scope="row">Stappen</th><td class="si">ja, met vinkjes</td><td>in een kolom</td><td>in de beschrijving</td>{{#google}}<td class="si">ja, met vinkjes</td>{{/google}}<td>op aparte regels</td></tr>
+            <tr><th scope="row">Notities</th><td class="si">ja</td><td class="si">ja</td><td>in de beschrijving</td>{{#google}}<td class="si">ja</td>{{/google}}<td class="no">nee</td></tr>
+            <tr><th scope="row">Belangrijk</th><td class="si">ja</td><td class="si">ja</td><td>in de beschrijving</td>{{#google}}<td>staat in de notities</td>{{/google}}<td>staat in de titel</td></tr>
+            <tr><th scope="row">Taken zonder datum</th><td class="si">ja</td><td class="si">ja</td><td class="no">nee</td>{{#google}}<td class="si">ja</td>{{/google}}<td class="si">ja</td></tr>
+            <tr><th scope="row">Voltooide taken</th><td class="si">ja</td><td class="si">ja</td><td class="no">nee</td>{{#google}}<td class="si">ja</td>{{/google}}<td class="no">nee</td></tr>
+            <tr><th scope="row">Bijlagen</th><td class="si">ja</td><td>de naam</td><td>de naam</td>{{#google}}<td>de naam</td>{{/google}}<td class="no">nee</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">“Mijn dag”, lijstgroepen, je eigen volgorde en de naam van wie een taak toegewezen heeft gekregen, gaan nergens mee: Microsoft geeft ze aan geen enkele app.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">Zoek je een nieuwe plek voor je taken?</h2>
+      <p>{{app}} is het {{#gratis}}gratis {{/gratis}}programma van deze site: lijsten en deadlines, plaknotities op het bureaublad, herinneringen die je schrijft zoals je praat. Op de computer werkt het ook zonder internet, en je kunt het in je browser en op je telefoon gebruiken.</p>
+      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">Veelgestelde vragen</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>Gaan mijn lijsten via jullie server?</summary>
+          <div class="risposta">
+            <p>Niet om ze te lezen of om de bestanden te maken. Je browser vraagt ze rechtstreeks aan Microsoft en doet het werk hier. De code van de pagina kan alleen verbinding maken met <code>login.microsoftonline.com</code> en <code>graph.microsoft.com</code>{{#google}}, en met <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code> als je Google Tasks kiest{{/google}}: dat is de regel <code>connect-src</code> van de pagina, en de browser handhaaft die. De code is openbaar: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">lees hem op GitHub</a>.</p>
+            <p>Kies je {{app}}, dan komen de lijsten in je account als je bevestigt, net als elke notitie die je daar schrijft.</p>
+            <p>Je kunt het zelf nakijken: druk op F12, open het tabblad voor het netwerk en volg de verzoeken terwijl de pagina je lijsten leest.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Wat kan de pagina met mijn account?</summary>
+          <div class="risposta"><p>Alleen je taken in To Do lezen: ze kan ze niet wijzigen of verwijderen, en ziet je mailbox, contacten en bestanden niet. Van je e-mail ziet ze alleen de berichten die je hebt gemarkeerd, zoals To Do ze laat zien. De aanmelding blijft in dit tabblad tot alles gelezen is en wordt dan weggegooid. De machtiging trek je in wanneer je wilt in je Microsoft-account: voor persoonlijke accounts via <code>microsoft.com/consent</code>, voor werk- of schoolaccounts via <code>myapps.microsoft.com</code>.</p></div>
+        </details>
+        <details>
+          <summary>Zit er een limiet op het aantal taken?</summary>
+          <div class="risposta"><p>Niet om ze te lezen en te downloaden, en je hoeft niets te betalen. Bij vele duizenden taken duurt het lezen een paar minuten, omdat Microsoft ze beetje bij beetje geeft: houd de pagina open. In {{app}} passen er tot 20.000 per keer: heb je er meer, kies dan eerst een deel van de lijsten en daarna de rest.</p></div>
+        </details>
+        <details>
+          <summary>Er ontbreken bijlagen.</summary>
+          <div class="risposta"><p>Bijlagen groter dan 25 MB, alles boven 1 GB in totaal en bijlagen die Microsoft niet laat lezen, blijven daar staan: download ze uit To Do. In de volledige kopie staan hun namen.</p></div>
+        </details>
+        <details>
+          <summary>Werkt het ook op de telefoon?</summary>
+          <div class="risposta"><p>Ja, in elke recente browser. Voor Google Agenda heb je een computer nodig, omdat Google op de telefoon geen bestanden importeert.</p></div>
+        </details>
+        <details>
+          <summary>Komt Microsoft niet met een eigen manier om te exporteren?</summary>
+          <div class="risposta"><p>Die is beloofd vóór 30 juni 2027, zonder te zeggen wanneer of in welk formaat. Wil je erop wachten, dan kan dat: deze pagina is voor wie de lijsten nu wil meenemen of ze meteen in een ander programma wil zetten.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "nl-NL",
+    "entro": "Aanmelden bij Microsoft…",
+    "leggo": "Ik lees de lijsten: {fatte} van {liste}",
+    "aspetto": "Microsoft vraagt om even te wachten: over {n} seconden ga ik vanzelf verder.",
+    "attivita": "{n} taken",
+    "attivitaUno": "1 taak",
+    "allegati": "{n} bijlagen",
+    "allegatiUno": "1 bijlage",
+    "liste": "{n} lijsten",
+    "listeUno": "1 lijst",
+    "saltati": "{n} bijlagen zijn bij Microsoft achtergebleven (te groot of niet te lezen): in de bestanden staan hun namen.",
+    "saltatiUno": "1 bijlage is bij Microsoft achtergebleven (te groot of niet te lezen): in de bestanden staat de naam.",
+    "mancate": "Microsoft liet deze lijsten niet lezen, ze ontbreken hier: {liste}.",
+    "corte": "{n} heel lange notities komen ingekort aan: in de volledige kopie staan ze helemaal.",
+    "corteUno": "1 heel lange notitie komt ingekort aan: in de volledige kopie staat hij helemaal.",
+    "annullato": "Het lezen is gestopt. Je kunt opnieuw beginnen wanneer je wilt.",
+    "sonoFinte": "Dit zijn voorbeeldlijsten, niet die van jou. De bestanden kun je downloaden en openen.", "titoloFinte": "Zo zien de lijsten eruit.", "scaricato": "Gedownload: {nome}. Je vindt het bij de downloads van dit apparaat.", "tuttoFatto": "In de gekozen lijsten is niets meer te doen: kies andere of neem ook de voltooide taken mee.",
+    "condivisa": "gedeeld",
+    "daFareFatte": "{a} te doen, {b} voltooid",
+    "fatteAnche": "Ook de voltooide taken meenemen ({n})",
+    "tutte": "Alles selecteren",
+    "nessuna": "Alles deselecteren",
+    "porti": "Je neemt {liste} en {attivita} mee.",
+    "sceltaVuota": "Kies minstens één lijst.",
+    "copia": "Kopiëren",
+    "copiato": "Gekopieerd",
+    "nonCopiato": "Niet gekopieerd: selecteer de tekst en kopieer hem",
+    "icsNiente": "Geen van de gekozen taken heeft een deadline of herinnering: er zou niets in de agenda komen.",
+    "icsSenza": "{n} taken hebben geen datum en komen niet in de agenda: neem ze ook mee in Excel.",
+    "icsSenzaUno": "1 taak heeft geen datum en komt niet in de agenda: neem die ook mee in Excel.",
+    "parte": "Deel {n} van {tot}",
+    "troppe": "Je lijsten zijn te groot om zo over te zetten. Download het zipbestand, kies in {{app}} “Haal je notities hierheen” en daarna Microsoft To Do.",
+    "conAllegati": "Bijlagen gaan alleen mee met het zipbestand: download het, kies in {{app}} “Haal je notities hierheen” en daarna Microsoft To Do.",
+    "googleTasto": "Aanmelden met Google en lijsten overzetten",
+    "googleTastoRiprendi": "Hervatten",
+    "googleFinestra": "Het venster van Google is geopend: kies het account en geef toestemming om taken te maken.",
+    "googleAvanti": "Overzetten naar Google Tasks: {fatte} van {tot}. Houd de pagina open.",
+    "googleFatto": "Klaar: {liste} in Google Tasks, {tot} items in totaal.",
+    "googleFermo": "Gestopt.",
+    "googleRiprendi": "{fatte} van {tot} zijn al aangekomen: als je hervat, gaat het daar verder, zonder dubbele. Houd deze pagina open: als je hem opnieuw laadt, begint alles van voren af aan.",
+    "permessoDato": "Toestemming gegeven: de mensen in je organisatie kunnen zich nu aanmelden en hun lijsten meenemen.",
+    "messaggio": "Hoi! Microsoft To Do stopt op 30 juni 2027 en deze lijsten gebruikten we samen: {liste}. Met deze gratis pagina neem je je eigen kopie mee, daarna kiezen we waar we verdergaan: {pagina}",
+    "messaggioAdmin": "Hallo, ik wil mijn lijsten uit Microsoft To Do meenemen voordat het op 30 juni 2027 stopt. Het hulpmiddel {{app}} vraagt maar één machtiging, Tasks.Read: het leest de taken van wie zich aanmeldt en verandert niets. Voor onze accounts moet een beheerder dat goedkeuren, en wel hier: {permesso}\n\nHet hulpmiddel, met uitleg: {pagina}",
+    "errori": {
+      "rifiutato": "Je hebt nee gezegd bij het aanmelden: je lijsten zijn niet gelezen.",
+      "amministratore": "Bij dit werk- of schoolaccount mogen de lijsten alleen worden gelezen met toestemming van de beheerder. Hierboven staat een bericht klaar om te sturen.",
+      "permessoNegato": "De toestemming voor de organisatie is niet gegeven.",
+      "accesso": "Aanmelden bij Microsoft is niet gelukt of de aanmelding is verlopen. Probeer het opnieuw.",
+      "casella": "Dit Microsoft-account heeft geen lijsten in To Do om te lezen. Gebruik je To Do met een ander account, meld je dan daarmee aan.",
+      "rete": "Ik kan Microsoft niet bereiken. Controleer je verbinding en probeer het opnieuw.",
+      "server": "Microsoft reageert niet zoals het hoort. Probeer het over een paar minuten opnieuw.",
+      "richiesta": "Microsoft begreep het verzoek niet. Probeer het over een paar minuten opnieuw.",
+      "memoria": "De browser laat de aanmelding niet onthouden van de ene pagina naar de andere (misschien zit je in een privévenster dat gegevens blokkeert). Probeer het in een gewoon venster.",
+      "troppo": "Het zipbestand is te groot voor deze browser. Download de tabel en de tekst, of probeer het op een computer.",
+      "finestra": "De browser heeft het venster van Google geblokkeerd. Sta pop-ups toe voor deze site en probeer het opnieuw.",
+      "rifiutatoGoogle": "Google heeft geen toestemming gegeven: er is niets nieuws gemaakt.",
+      "permessoGoogle": "De toestemming om taken te maken ontbreekt: probeer het opnieuw en laat in het venster van Google het vinkje bij die toestemming staan.",
+      "accessoGoogle": "De aanmelding bij Google is verlopen of niet gelukt.",
+      "quotaGoogle": "Google neemt vandaag geen taken meer aan van dit hulpmiddel. Probeer het morgen opnieuw; Excel en de agenda werken intussen wel.",
+      "google": "Google reageert niet zoals het hoort. Probeer het over een paar minuten opnieuw."
+    },
+    "separatore": ";",
+    "colonne": ["Lijst", "Taak", "Status", "Belangrijk", "Deadline", "Herinnering", "Herhaling", "Stappen", "Notities", "Categorieën", "Gemaakt", "Voltooid", "Links", "Bijlagen"],
+    "colonneListe": ["Lijst", "Te doen", "Voltooid", "Gedeeld"],
+    "foglioAttivita": "Taken",
+    "foglioListe": "Lijsten",
+    "condivisaDaTe": "Door jou gedeeld",
+    "condivisaDaAltri": "Met jou gedeeld",
+    "stati": { "notStarted": "Te doen", "inProgress": "Bezig", "completed": "Voltooid", "waitingOnOthers": "Wachten", "deferred": "Uitgesteld" },
+    "si": "Ja",
+    "ripete": { "daily": ["elke dag", "om de {n} dagen"], "weekly": ["elke week", "om de {n} weken"], "absoluteMonthly": ["elke maand", "om de {n} maanden"], "relativeMonthly": ["elke maand", "om de {n} maanden"], "absoluteYearly": ["elk jaar", "om de {n} jaar"], "relativeYearly": ["elk jaar", "om de {n} jaar"] },
+    "giorni": { "monday": "ma", "tuesday": "di", "wednesday": "wo", "thursday": "do", "friday": "vr", "saturday": "za", "sunday": "zo" },
+    "posti": { "first": "eerste", "second": "tweede", "third": "derde", "fourth": "vierde", "last": "laatste" },
+    "senzaNome": "Lijst zonder naam",
+    "senzaTitolo": "Taak zonder titel",
+    "vuota": "Lege lijst",
+    "scadenza": "deadline",
+    "promemoria": "herinnering",
+    "siRipete": "herhaalt zich",
+    "importante": "belangrijk",
+    "allegatiRimasti": "Bijlagen, in de volledige kopie:",
+    "allegatoIgnoto": "bijlage (Microsoft geeft de naam niet)",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "microsoft-to-do-lijsten",
+    "nomeCsv": "lijsten.csv",
+    "nomeMd": "lijsten.md",
+    "esempio": [
+      { "nome": "Thuis", "condivisa": true, "attivita": [
+        { "titolo": "Boodschappen doen", "tra": 1, "ora": "18:00", "passi": ["Brood", "Melk", "Koffie"], "importante": true },
+        { "titolo": "Huur betalen", "tra": 5, "ogni": "absoluteMonthly", "nota": "Overmaken van de gezamenlijke rekening." },
+        { "titolo": "Oud papier buitenzetten", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "Loodgieter bellen", "fatta": true }
+      ] },
+      { "nome": "Werk", "attivita": [
+        { "titolo": "Vergadering voorbereiden", "tra": 3, "ora": "09:00", "passi": ["Cijfers van de maand", "Agendapunten"] },
+        { "titolo": "Sanne antwoorden" }
+      ] },
+      { "nome": "Boeken om te lezen", "attivita": [
+        { "titolo": "De ontdekking van de hemel" },
+        { "titolo": "Het diner" }
+      ] }
+    ]
+  }</script>
+</main>

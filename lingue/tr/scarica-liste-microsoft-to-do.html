@@ -1,0 +1,325 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">Ücretsiz araç</span>
+      <h1>Microsoft To Do listeleriniz, nereye isterseniz oraya.</h1>
+      <p>Excel'e, takviminize, {{#google}}Google Görevler'e, {{/google}}Apple Anımsatıcılar'a veya {{app}} uygulamasına. Ücretsizdir ve hiçbir şey kurmanız gerekmez.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft'un duyurusuna</a> göre To Do uygulamaları 30 Haziran 2027'de kullanımdan kaldırılacak.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="Listelerinizi yanınıza alın">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">To Do'da kullandığınız hesapla giriş yapın</p>
+          <p class="tenue">Microsoft'un sayfası açılır: evet dersiniz ve buraya kendiliğinden dönersiniz.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Microsoft ile giriş yap</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Ekleri de al (daha uzun sürer)</label>
+          <button type="button" class="trasloco-testo" data-esempio>Önce örnek listelerle nasıl çalıştığına bakın</button>
+          <p class="lettore-garanzia"><b>Listeler Microsoft'tan doğrudan tarayıcınıza gelir.</b> Sayfa, Microsoft'tan tek bir izin ister: görevlerinizi okumak. Her şeyi burada hazırlar; listeler sunucumuzdan geçmez. <a href="#controlla">Nasıl kontrol edersiniz?</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Microsoft sizden ne ister</summary>
+              <p>Uygulamanın adını, {{app}}, ve tek bir izni görürsünüz: görevlerinizi okumak. E-posta, kişiler ya da dosyalar yok; listeleri değiştirebilecek hiçbir şey de yok.</p>
+              <p>Adın yanında “doğrulanmamış” yazabilir. Microsoft bunu, uygulamayı yapan kişi iş ortağı şirketlere yönelik programına kayıtlı değilse ekler.</p>
+            </details>
+            <details data-lavoro>
+              <summary>İş veya okul hesabı mı kullanıyorsunuz?</summary>
+              <p>Orada kararı hesapları yöneten kişi verir ve genellikle herkes için bir kez izin vermesi gerekir. Giriş yaparken engellenirseniz ona bu mesajı gönderin.</p>
+              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Hesap yöneticisi için mesaj" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>Mesajı kopyala</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="Okunan listeler" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>Durdur</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">İşte listeleriniz.</h2>
+          <p class="tenue" data-riassunto></p>
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Microsoft ile giriş yap</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. Hangilerini alacaksınız</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. Nereye taşıyacaksınız</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>her şey yerli yerinde</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>veya Google E-Tablolar</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>Takvim</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Görevler</b><small>adımlarıyla</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Anımsatıcılar</b><small>Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+              <p>Listeler, adımlar, son tarihler, hatırlatıcılar, tekrarlar ve notlar bilgisayarınızda ve telefonunuzda yerlerine oturur. {{app}} tarayıcıda açılır:{{#gratis}} ücretsiz{{/gratis}} bir hesap oluşturur ya da hesabınıza girer, ne geleceğine bakar ve onaylarsınız.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Listeleri {{app}} uygulamasına taşı</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Microsoft ile giriş yap</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>Zip dosyasını indir</button>
+              <p class="piccolo tenue" data-solo-vere>Listeler bu tarayıcının içinde {{app}} uygulamasına geçer, dışarı çıkmaz. Getirmezseniz {{app}}, iki saat sonra ilk açıldığında onları siler. Onayladığınızda notlar {{app}} hesabınıza kaydedilir.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>Her satırda bir görev olan tek bir dosya: son tarihler ve hatırlatıcılar gerçek tarihlerdir, filtreler de açık gelir. İkinci sayfada listeleriniz bulunur. Google E-Tablolar, LibreOffice ve Numbers ile de açılır.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Excel için indir (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>Son tarihi veya hatırlatıcısı olan her tamamlanmamış görev bir etkinliğe dönüşür; tekrarlananlar tekrarlanmaya devam eder. Notlar, adımlar ve bağlantılar açıklamada yer alır.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">Takvimi indir (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google Takvim</b> dosyayı yalnızca bilgisayarda okur: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=tr" rel="noopener">nasıl yapılacağı Google'ın yardım sayfasında</a>.</li>
+                <li><b>Apple Takvim:</b> indirdiğiniz dosyayı açın ve hangi takvime ekleneceğini seçin.</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/tr-tr/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">nasıl yapılacağı Microsoft'un yardım sayfasında</a>.</li>
+              </ul>
+              <p class="piccolo tenue">Yalnızca bunlar için yeni bir takvim açmak iyi olur: fikir değiştirirseniz onu silersiniz, kendi takviminiz olduğu gibi kalır.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>Listeler, görevler, adımlar, notlar, son tarihler ve işaretler aynı sırayla gelir. Google Görevler günü tutar ama saati tutmaz, tekrarları da elle yeniden ayarlamanız gerekir: saati ve tekrarı notlarda yazılı bulursunuz.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Google ile giriş yap ve listeleri taşı</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Microsoft ile giriş yap</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Google'a taşınan görevler" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>Durdur</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Google Görevler'i aç</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>Listeler bize uğramadan tarayıcınızdan Google'a gider. Aynı adda bir listeniz varsa ona dokunulmaz: yenisinin adı “… (To Do)” olur.</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>Anımsatıcılar hiçbir dosya türünü açmaz; bu yüzden burada listeleri tek tek kopyalayıp yapıştırırsınız.</p>
+              <p class="lettore-avviso">Bu, Mac'te macOS 27'den itibaren böyle çalışır. iPhone'da ve daha eski sistemlerde satırların hepsi tek bir anımsatıcıda kalır.</p>
+              <ol class="trasloco-passi">
+                <li>Anımsatıcılar'da aynı adla bir liste oluşturun ve içinde yeni bir anımsatıcı açın.</li>
+                <li>Aşağıda listenin yanındaki “Kopyala” düğmesine basın.</li>
+                <li>Anımsatıcılar'a dönün, yeni anımsatıcıya yapıştırın: her satır bir anımsatıcı olur.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>Son tarihler, saatler ve tekrarlar başlığın yanında yazılı kalır, notlar ise aktarılmaz. Sizi uyaracak tarihler gerekiyorsa Apple Takvim dosyası hepsini tek seferde getirir.</p>
+              <p class="piccolo tenue">Microsoft'un da bir yolu var: hesabınızı iPhone'a eklersiniz, görevler Anımsatıcılar'da görünür. Ancak Microsoft hesabında kalırlar: To Do kapandıktan sonra da durmaları için onları kendi listenize taşıyın. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Microsoft'un kılavuzu (İngilizce)</a></p>
+            </div>
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>Bu listeleri biriyle paylaşıyor muydunuz?</h3>
+            <p>Şunlar paylaşılıyordu: <b data-condivise-nomi></b>. Kişiler hiçbir dosyayla taşınmaz: herkes kendi kopyasını alır, sonra listeleri yeni yerde yeniden paylaşırsınız. Bu mesajı listeleri sizinle birlikte kullananlara gönderin.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="Listeleri sizinle paylaşanlar için mesaj" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>Mesajı kopyala</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>Gönder</button>
+            </div>
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>Tam bir kopya da saklayın</h3>
+            <p>Tamamlananlar ve ekler dahil, Microsoft'un her görev için verdiği her şeyle tüm listeleriniz. Bir tıklamalık iş; bir yıl sonra isteyebilirsiniz.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>Tam kopya (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>Tablo (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>Metin (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>Başka bir hesapla yeniden başla</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">Ne, nereye gelir</h2>
+        <p>Her program farklı şeyleri tutar. Görevlerinizden her birinde ne kaldığı burada.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">Ne</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">Takvim</th>{{#google}}<th scope="col">Google Görevler</th>{{/google}}<th scope="col">Apple Anımsatıcılar</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Listeler</th><td class="si">evet</td><td>bir sütunda</td><td>açıklamada</td>{{#google}}<td class="si">evet</td>{{/google}}<td>tek tek</td></tr>
+            <tr><th scope="row">Son tarih</th><td class="si">evet</td><td class="si">evet</td><td class="si">evet</td>{{#google}}<td>gün, saatsiz</td>{{/google}}<td>başlıkta yazılı</td></tr>
+            <tr><th scope="row">Saatli hatırlatıcı</th><td class="si">evet</td><td>tarih ve saat</td><td class="si">evet, doğru saatte</td>{{#google}}<td>notlarda yazılı</td>{{/google}}<td>başlıkta yazılı</td></tr>
+            <tr><th scope="row">Tekrarlar</th><td class="si">evet</td><td>yazıyla</td><td class="si">evet</td>{{#google}}<td>notlarda yazılı</td>{{/google}}<td>başlıkta yazılı</td></tr>
+            <tr><th scope="row">Adımlar</th><td class="si">evet, işaretleriyle</td><td>bir sütunda</td><td>açıklamada</td>{{#google}}<td class="si">evet, işaretleriyle</td>{{/google}}<td>ayrı satırlarda</td></tr>
+            <tr><th scope="row">Notlar</th><td class="si">evet</td><td class="si">evet</td><td>açıklamada</td>{{#google}}<td class="si">evet</td>{{/google}}<td class="no">hayır</td></tr>
+            <tr><th scope="row">Önemli</th><td class="si">evet</td><td class="si">evet</td><td>açıklamada</td>{{#google}}<td>notlarda yazılı</td>{{/google}}<td>başlıkta yazılı</td></tr>
+            <tr><th scope="row">Tarihsiz görevler</th><td class="si">evet</td><td class="si">evet</td><td class="no">hayır</td>{{#google}}<td class="si">evet</td>{{/google}}<td class="si">evet</td></tr>
+            <tr><th scope="row">Tamamlanan görevler</th><td class="si">evet</td><td class="si">evet</td><td class="no">hayır</td>{{#google}}<td class="si">evet</td>{{/google}}<td class="no">hayır</td></tr>
+            <tr><th scope="row">Ekler</th><td class="si">evet</td><td>adı</td><td>adı</td>{{#google}}<td>adı</td>{{/google}}<td class="no">hayır</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">“Günüm”, liste grupları, elle yaptığınız sıralama ve bir görevin atandığı kişinin adı hiçbir yere gelmez: Microsoft bunları hiçbir uygulamaya vermiyor.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">Yapılacaklarınız için yeni bir yer arıyorsanız</h2>
+      <p>{{app}}, bu sitenin{{#gratis}} ücretsiz{{/gratis}} programı: listeler ve son tarihler, masaüstünde yapışkan notlar, konuştuğunuz gibi yazılan hatırlatıcılar. Bilgisayarda internet olmadan da çalışır; tarayıcıdan ve telefondan da kullanabilirsiniz.</p>
+      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">Sık sorulan sorular</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>Listelerim sizin sunucunuzdan geçiyor mu?</summary>
+          <div class="risposta">
+            <p>Okumak ve dosyaları hazırlamak için hayır. Tarayıcınız listeleri doğrudan Microsoft'tan ister ve işi burada yapar. Sayfanın kodu yalnızca <code>login.microsoftonline.com</code> ve <code>graph.microsoft.com</code> ile{{#google}}, Google Görevler'i seçerseniz <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code> ile de{{/google}} bağlantı kurabilir: bu, sayfanın <code>connect-src</code> kuralıdır ve onu tarayıcı uygular. Kod herkese açık: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">GitHub'da okuyun</a>.</p>
+            <p>{{app}} uygulamasını seçerseniz listeler, orada yazdığınız her not gibi, onayladığınızda hesabınıza girer.</p>
+            <p>Kendiniz de bakabilirsiniz: F12'ye basın, ağ sekmesini açın ve sayfa listeleri okurken istekleri izleyin.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Sayfa hesabımla ne yapabilir?</summary>
+          <div class="risposta"><p>Yalnızca To Do görevlerini okuyabilir: onları değiştiremez ve silemez; posta kutunuzu, kişilerinizi ve dosyalarınızı görmez. E-postalarınızdan yalnızca bayrak koyduklarınızı, To Do'nun gösterdiği şekilde görür. Erişim, okuma bitene kadar bu sekmede kalır, sonra silinir. İzni istediğiniz zaman Microsoft hesabınızdan kaldırabilirsiniz: kişisel hesaplar için <code>microsoft.com/consent</code>, iş veya okul hesapları için <code>myapps.microsoft.com</code> adresinden.</p></div>
+        </details>
+        <details>
+          <summary>Görev sayısında sınır var mı?</summary>
+          <div class="risposta"><p>Okumak ve indirmek için yok, ödenecek bir şey de yok. Binlerce görev varsa okuma birkaç dakika sürer, çünkü Microsoft onları azar azar verir: sayfayı açık bırakın. {{app}} bir seferde en çok 20.000 tanesini alır: daha fazlaysa önce listelerin bir bölümünü, sonra kalanları seçin.</p></div>
+        </details>
+        <details>
+          <summary>Bazı ekler eksik.</summary>
+          <div class="risposta"><p>25 MB'tan büyük ekler, toplamda 1 GB'ı aşanlar ve Microsoft'un okutmadığı ekler orada kalır: onları To Do'dan indirin. Adlarını tam kopyada bulursunuz.</p></div>
+        </details>
+        <details>
+          <summary>Telefonda çalışır mı?</summary>
+          <div class="risposta"><p>Evet, güncel her tarayıcıda. Google Takvim için bilgisayar gerekir, çünkü Google telefondan dosya içe aktarmaz.</p></div>
+        </details>
+        <details>
+          <summary>Microsoft kendi dışa aktarma yolunu sunmayacak mı?</summary>
+          <div class="risposta"><p>30 Haziran 2027'den önce sunacağına söz verdi, ama ne zaman ve hangi biçimde olacağını söylemedi. İsterseniz onu bekleyebilirsiniz: bu sayfa, listelerini şimdi almak ya da doğrudan başka bir programa taşımak isteyenler için.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "tr-TR",
+    "entro": "Microsoft'a giriş yapılıyor…",
+    "leggo": "Listeler okunuyor: {fatte}/{liste}",
+    "aspetto": "Microsoft beklememizi istiyor: {n} saniye sonra kendiliğinden devam edecek.",
+    "attivita": "{n} görev",
+    "attivitaUno": "1 görev",
+    "allegati": "{n} ek",
+    "allegatiUno": "1 ek",
+    "liste": "{n} liste",
+    "listeUno": "1 liste",
+    "saltati": "{n} ek Microsoft'ta kaldı (çok büyük ya da okunamıyor): adlarını dosyalarda bulursunuz.",
+    "saltatiUno": "1 ek Microsoft'ta kaldı (çok büyük ya da okunamıyor): adını dosyalarda bulursunuz.",
+    "mancate": "Microsoft bu listelerin okunmasına izin vermedi, burada yoklar: {liste}.",
+    "corte": "{n} çok uzun not kısaltılarak geliyor: tam hâlleri tam kopyada.",
+    "corteUno": "1 çok uzun not kısaltılarak geliyor: tam hâli tam kopyada.",
+    "annullato": "Okuma durduruldu. İstediğiniz zaman yeniden başlayabilirsiniz.",
+    "sonoFinte": "Bunlar sizin değil, örnek listeler. Dosyaları indirip açabilirsiniz.", "titoloFinte": "Listeler böyle görünür.", "scaricato": "İndirildi: {nome}. Bu cihazın indirilenler klasöründe bulabilirsiniz.", "tuttoFatto": "Seçtiğiniz listelerde yapılacak bir şey kalmamış: başka listeler seçin veya tamamlanan görevleri de işaretleyin.",
+    "condivisa": "paylaşılan",
+    "daFareFatte": "{a} yapılacak, {b} tamamlanmış",
+    "fatteAnche": "Tamamlanan görevleri de al ({n})",
+    "tutte": "Tümünü seç",
+    "nessuna": "Tümünü kaldır",
+    "porti": "Taşınacaklar: {liste}, {attivita}.",
+    "sceltaVuota": "En az bir liste seçin.",
+    "copia": "Kopyala",
+    "copiato": "Kopyalandı",
+    "nonCopiato": "Kopyalanamadı: metni seçip kopyalayın",
+    "icsNiente": "Seçtiğiniz görevlerin hiçbirinde son tarih ya da hatırlatıcı yok: takvime hiçbir şey gelmezdi.",
+    "icsSenza": "{n} görevin tarihi yok ve takvime girmiyor: onları Excel'e de alın.",
+    "icsSenzaUno": "1 görevin tarihi yok ve takvime girmiyor: onu Excel'e de alın.",
+    "parte": "Bölüm {n}/{tot}",
+    "troppe": "Listeleriniz bu yolla aktarılamayacak kadar çok. Zip dosyasını indirin: {{app}} içinde “Notlarınızı buraya taşıyın”, ardından Microsoft To Do'yu seçin.",
+    "conAllegati": "Ekler yalnızca zip ile taşınır: dosyayı indirin, {{app}} içinde “Notlarınızı buraya taşıyın”, ardından Microsoft To Do'yu seçin.",
+    "googleTasto": "Google ile giriş yap ve listeleri taşı",
+    "googleTastoRiprendi": "Devam et",
+    "googleFinestra": "Google'ın penceresi açıldı: hesabı seçin ve görev oluşturma iznini verin.",
+    "googleAvanti": "Google Görevler'e taşınıyor: {fatte}/{tot}. Sayfayı açık bırakın.",
+    "googleFatto": "Tamam: Google Görevler'e {liste} taşındı, toplam {tot} öğe.",
+    "googleFermo": "Durduruldu.",
+    "googleRiprendi": "{fatte}/{tot} zaten ulaştı: devam ettiğinizde oradan sürer, yinelenen olmaz. Bu sayfayı açık bırakın: yeniden yüklerseniz her şey baştan başlar.",
+    "permessoDato": "İzin verildi: kuruluşunuzdaki kişiler artık giriş yapıp listelerini alabilir.",
+    "messaggio": "Merhaba! Microsoft To Do 30 Haziran 2027'de kapanıyor ve şu listeleri birlikte kullanıyorduk: {liste}. Bu ücretsiz sayfayla kendi kopyanı alabilirsin, sonra nerede devam edeceğimize karar veririz: {pagina}",
+    "messaggioAdmin": "Merhaba, Microsoft To Do listelerimi 30 Haziran 2027'de kapanmadan önce almak istiyorum. {{app}} aracı tek bir izin istiyor, Tasks.Read: giriş yapanın görevlerini okuyor ve hiçbir şeyi değiştirmiyor. Hesaplarımız için bir yöneticinin şuradan onaylaması gerekiyor: {permesso}\n\nAraç ve açıklamaları: {pagina}",
+    "errori": {
+      "rifiutato": "Erişime hayır dediniz: listeler okunmadı.",
+      "amministratore": "Bu iş veya okul hesabı, yöneticisinin izni olmadan listelerin okunmasına izin vermiyor. Yukarıda ona gönderebileceğiniz hazır bir mesaj var.",
+      "permessoNegato": "Kuruluş için izin verilmedi.",
+      "accesso": "Microsoft girişi başarısız oldu ya da süresi doldu. Yeniden deneyin.",
+      "casella": "Bu Microsoft hesabında okunacak To Do listesi yok. To Do'yu başka bir hesapla kullanıyorsanız onunla giriş yapın.",
+      "rete": "Microsoft'a ulaşamıyorum. Bağlantınızı kontrol edip yeniden deneyin.",
+      "server": "Microsoft gerektiği gibi yanıt vermiyor. Birkaç dakika sonra yeniden deneyin.",
+      "richiesta": "Microsoft isteği anlayamadı. Birkaç dakika sonra yeniden deneyin.",
+      "memoria": "Tarayıcı, girişin bir sayfadan diğerine hatırlanmasına izin vermiyor (verileri engelleyen gizli bir pencerede olabilirsiniz). Normal bir pencerede yeniden deneyin.",
+      "troppo": "Zip bu tarayıcı için çok büyük. Tabloyu ve metni indirin ya da bir bilgisayardan yeniden deneyin.",
+      "finestra": "Tarayıcı Google'ın penceresini engelledi. Bu site için açılır pencerelere izin verip yeniden deneyin.",
+      "rifiutatoGoogle": "Google izin vermedi: yeni hiçbir şey oluşturulmadı.",
+      "permessoGoogle": "Görev oluşturma izni eksik: yeniden deneyin ve Google'ın penceresinde bu iznin işaretini kaldırmayın.",
+      "accessoGoogle": "Google girişinin süresi doldu ya da giriş başarısız oldu.",
+      "quotaGoogle": "Google bugün bu araçtan daha fazla görev kabul etmiyor. Yarın yeniden deneyin; bu arada Excel ve takvim çalışıyor.",
+      "google": "Google gerektiği gibi yanıt vermiyor. Birkaç dakika sonra yeniden deneyin."
+    },
+    "separatore": ";",
+    "colonne": ["Liste", "Görev", "Durum", "Önemli", "Son tarih", "Hatırlatıcı", "Tekrar", "Adımlar", "Notlar", "Kategoriler", "Oluşturulma", "Tamamlanma", "Bağlantılar", "Ekler"],
+    "colonneListe": ["Liste", "Yapılacak", "Tamamlanan", "Paylaşılan"],
+    "foglioAttivita": "Görevler",
+    "foglioListe": "Listeler",
+    "condivisaDaTe": "Sizin paylaştığınız",
+    "condivisaDaAltri": "Sizinle paylaşılan",
+    "stati": { "notStarted": "Yapılacak", "inProgress": "Devam ediyor", "completed": "Tamamlandı", "waitingOnOthers": "Beklemede", "deferred": "Ertelendi" },
+    "si": "Evet",
+    "ripete": { "daily": ["her gün", "{n} günde bir"], "weekly": ["her hafta", "{n} haftada bir"], "absoluteMonthly": ["her ay", "{n} ayda bir"], "relativeMonthly": ["her ay", "{n} ayda bir"], "absoluteYearly": ["her yıl", "{n} yılda bir"], "relativeYearly": ["her yıl", "{n} yılda bir"] },
+    "giorni": { "monday": "Pzt", "tuesday": "Sal", "wednesday": "Çar", "thursday": "Per", "friday": "Cum", "saturday": "Cmt", "sunday": "Paz" },
+    "posti": { "first": "ilk", "second": "ikinci", "third": "üçüncü", "fourth": "dördüncü", "last": "son" },
+    "senzaNome": "Adsız liste",
+    "senzaTitolo": "Başlıksız görev",
+    "vuota": "Boş liste",
+    "scadenza": "son tarih",
+    "promemoria": "hatırlatıcı",
+    "siRipete": "tekrar",
+    "importante": "önemli",
+    "allegatiRimasti": "Ekler, tam kopyada:",
+    "allegatoIgnoto": "ek (Microsoft adını vermiyor)",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "microsoft-to-do-listeleri",
+    "nomeCsv": "listeler.csv",
+    "nomeMd": "listeler.md",
+    "esempio": [
+      { "nome": "Ev", "condivisa": true, "attivita": [
+        { "titolo": "Market alışverişi", "tra": 1, "ora": "18:00", "passi": ["Ekmek", "Süt", "Kahve"], "importante": true },
+        { "titolo": "Kirayı öde", "tra": 5, "ogni": "absoluteMonthly", "nota": "Ortak hesaptan havale." },
+        { "titolo": "Kâğıt atıkları çıkar", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "Tesisatçıyı ara", "fatta": true }
+      ] },
+      { "nome": "İş", "attivita": [
+        { "titolo": "Toplantıya hazırlan", "tra": 3, "ora": "09:00", "passi": ["Ayın rakamları", "Gündem"] },
+        { "titolo": "Elif'e cevap ver" }
+      ] },
+      { "nome": "Okunacak kitaplar", "attivita": [
+        { "titolo": "Kürk Mantolu Madonna" },
+        { "titolo": "Tutunamayanlar" }
+      ] }
+    ]
+  }</script>
+</main>

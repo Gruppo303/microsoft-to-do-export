@@ -1,0 +1,325 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">무료 도구</span>
+      <h1>Microsoft To Do 목록, 원하는 곳으로 옮기세요.</h1>
+      <p>Excel, 캘린더, {{#google}}Google Tasks, {{/google}}Apple 미리 알림, {{app}} 가운데 어디로든 옮길 수 있어요. 무료이고, 설치할 것도 없어요.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft 발표</a>에 따르면 To Do 앱은 2027년 6월 30일에 종료돼요.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="내 목록 가져가기">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">To Do에서 쓰는 계정으로 로그인하세요</p>
+          <p class="tenue">Microsoft 페이지가 열려요. 허용하면 자동으로 여기로 돌아와요.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Microsoft로 로그인</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> 첨부 파일도 가져오기 (더 오래 걸려요)</label>
+          <button type="button" class="trasloco-testo" data-esempio>먼저 예시 목록으로 어떻게 되는지 보기</button>
+          <p class="lettore-garanzia"><b>목록은 Microsoft에서 내 브라우저로 바로 와요.</b> 이 페이지가 Microsoft에 요청하는 권한은 할 일 읽기 하나뿐이에요. 모든 준비는 여기서 하고, 저희 서버는 거치지 않아요. <a href="#controlla">확인하는 방법</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Microsoft가 무엇을 물어보나요?</summary>
+              <p>앱 이름인 {{app}}, 그리고 권한 하나가 보여요. 할 일을 읽는 권한이에요. 메일, 연락처, 파일은 포함되지 않고, 목록을 바꿀 수 있는 권한도 없어요.</p>
+              <p>이름 옆에 “확인되지 않음”이라고 나올 수 있어요. 앱을 만든 쪽이 Microsoft의 파트너 기업 프로그램에 등록하지 않았을 때 Microsoft가 붙이는 표시예요.</p>
+            </details>
+            <details data-lavoro>
+              <summary>회사나 학교 계정인가요?</summary>
+              <p>그런 계정은 관리자가 결정해요. 보통은 관리자가 모두를 위해 한 번 권한을 허용해야 해요. 로그인하다가 막히면 아래 메시지를 관리자에게 보내세요.</p>
+              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="계정 관리자에게 보낼 메시지" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>메시지 복사</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="읽은 목록" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>중지</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">내 목록이에요.</h2>
+          <p class="tenue" data-riassunto></p>
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Microsoft로 로그인</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. 가져갈 목록</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. 가져갈 곳</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>모두 제자리에</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>또는 Google Sheets</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>캘린더</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Tasks</b><small>단계까지 함께</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>미리 알림</b><small>Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+              <p>목록, 단계, 마감일, 미리 알림, 반복, 메모가 컴퓨터와 휴대전화에서 모두 제자리를 찾아요. 브라우저에서 {{app}} 앱이 열리면 {{#gratis}}무료 {{/gratis}}계정을 만들거나 로그인한 다음, 들어올 내용을 확인하고 승인하세요.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>{{app}} 앱으로 목록 가져가기</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Microsoft로 로그인</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>zip 내려받기</button>
+              <p class="piccolo tenue" data-solo-vere>목록은 이 브라우저 안에서만 {{app}}(으)로 넘어가고 밖으로 나가지 않아요. 가져오지 않으면 두 시간이 지난 뒤 {{app}}을(를) 처음 열 때 지워져요. 승인하면 메모가 내 {{app}} 계정에 저장돼요.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>할 일이 한 줄에 하나씩 담긴 파일이에요. 마감일과 미리 알림은 실제 날짜 값이고, 필터도 이미 켜져 있어요. 두 번째 시트에는 목록이 있어요. Google Sheets, LibreOffice, Numbers에서도 열려요.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Excel용으로 내려받기 (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>마감일이나 미리 알림이 있는 미완료 할 일은 모두 일정이 되고, 반복되는 할 일은 일정도 계속 반복돼요. 메모, 단계, 링크는 설명에 들어가요.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">캘린더 내려받기 (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google Calendar</b>는 컴퓨터에서만 파일을 읽어요. <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=ko" rel="noopener">방법은 Google 도움말에서 보세요</a>.</li>
+                <li><b>Apple 캘린더:</b> 내려받은 파일을 열고 어느 캘린더에 넣을지 고르세요.</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/ko-kr/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">방법은 Microsoft 도움말에서 보세요</a>.</li>
+              </ul>
+              <p class="piccolo tenue">이 일정만 담을 새 캘린더를 만드는 게 좋아요. 마음이 바뀌면 그 캘린더만 삭제하면 되고, 원래 캘린더는 그대로 남아요.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>목록, 할 일, 단계, 메모, 마감일, 완료 표시가 같은 순서로 옮겨져요. Google Tasks는 날짜는 남기지만 시간은 남기지 않고, 반복은 직접 다시 설정해야 해요. 시간과 반복 내용은 메모에 적어 둘게요.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Google로 로그인하고 목록 가져가기</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Microsoft로 로그인</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Google로 옮긴 할 일" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>중지</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Google Tasks 열기</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>목록은 내 브라우저에서 Google로 바로 가고, 저희를 거치지 않아요. 같은 이름의 목록이 이미 있어도 건드리지 않고, 새 목록에는 “… (To Do)”라는 이름이 붙어요.</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>미리 알림 앱은 어떤 파일도 열지 못해요. 그래서 여기서는 목록을 하나씩 복사해서 붙여 넣어요.</p>
+              <p class="lettore-avviso">이 방법은 Mac에서 macOS 27부터 돼요. iPhone과 이전 시스템에서는 모든 줄이 미리 알림 하나에 그대로 들어가요.</p>
+              <ol class="trasloco-passi">
+                <li>미리 알림 앱에서 같은 이름의 목록을 만들고, 그 안에 새 미리 알림을 하나 만드세요.</li>
+                <li>아래에서 목록 옆의 “복사”를 누르세요.</li>
+                <li>미리 알림 앱으로 돌아가 새 미리 알림에 붙여 넣으면, 한 줄이 미리 알림 하나가 돼요.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>마감일, 시간, 반복은 제목 옆에 글로 남고, 메모는 옮겨지지 않아요. 알려 주는 날짜가 필요하다면 Apple 캘린더용 파일로 한 번에 모두 가져갈 수 있어요.</p>
+              <p class="piccolo tenue">Microsoft가 제공하는 방법도 있어요. iPhone에 계정을 추가하면 할 일이 미리 알림 앱에 나타나요. 다만 할 일은 Microsoft 계정에 남아 있어요. 종료 후에도 보관하려면 내 목록으로 옮겨 두세요. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Microsoft 도움말 (영어)</a></p>
+            </div>
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>다른 사람과 함께 쓰던 목록이 있나요?</h3>
+            <p>공유하던 목록이에요: <b data-condivise-nomi></b>. 어떤 파일로도 함께 쓰던 사람까지 옮길 수는 없어요. 각자 자기 사본을 가져간 다음, 새로 옮긴 곳에서 다시 공유하세요. 함께 쓰던 사람에게 이 메시지를 보내세요.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="목록을 함께 쓰던 사람에게 보낼 메시지" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>메시지 복사</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>보내기</button>
+            </div>
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>전체 사본도 보관하세요</h3>
+            <p>모든 목록을, Microsoft가 할 일마다 제공하는 내용 그대로 담아요. 완료한 할 일과 첨부 파일도 포함돼요. 클릭 한 번이면 되고, 1년 뒤에 필요해질 수도 있어요.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>전체 사본 (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>표 (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>텍스트 (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>다른 계정으로 다시 시작</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">무엇이 어디로 옮겨지나요</h2>
+        <p>프로그램마다 담을 수 있는 것이 달라요. 내 할 일에서 각각 무엇이 남는지 정리했어요.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">항목</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">캘린더</th>{{#google}}<th scope="col">Google Tasks</th>{{/google}}<th scope="col">Apple 미리 알림</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">목록</th><td class="si">예</td><td>열로 표시</td><td>설명에 표시</td>{{#google}}<td class="si">예</td>{{/google}}<td>하나씩</td></tr>
+            <tr><th scope="row">마감일</th><td class="si">예</td><td class="si">예</td><td class="si">예</td>{{#google}}<td>날짜만, 시간 없음</td>{{/google}}<td>제목에 표시</td></tr>
+            <tr><th scope="row">시간 있는 미리 알림</th><td class="si">예</td><td>날짜와 시간</td><td class="si">예, 제시간에</td>{{#google}}<td>메모에 표시</td>{{/google}}<td>제목에 표시</td></tr>
+            <tr><th scope="row">반복</th><td class="si">예</td><td>글로 표시</td><td class="si">예</td>{{#google}}<td>메모에 표시</td>{{/google}}<td>제목에 표시</td></tr>
+            <tr><th scope="row">단계</th><td class="si">예, 체크 포함</td><td>열로 표시</td><td>설명에 표시</td>{{#google}}<td class="si">예, 체크 포함</td>{{/google}}<td>별도의 줄</td></tr>
+            <tr><th scope="row">메모</th><td class="si">예</td><td class="si">예</td><td>설명에 표시</td>{{#google}}<td class="si">예</td>{{/google}}<td class="no">아니요</td></tr>
+            <tr><th scope="row">중요</th><td class="si">예</td><td class="si">예</td><td>설명에 표시</td>{{#google}}<td>메모에 표시</td>{{/google}}<td>제목에 표시</td></tr>
+            <tr><th scope="row">날짜 없는 할 일</th><td class="si">예</td><td class="si">예</td><td class="no">아니요</td>{{#google}}<td class="si">예</td>{{/google}}<td class="si">예</td></tr>
+            <tr><th scope="row">완료한 할 일</th><td class="si">예</td><td class="si">예</td><td class="no">아니요</td>{{#google}}<td class="si">예</td>{{/google}}<td class="no">아니요</td></tr>
+            <tr><th scope="row">첨부 파일</th><td class="si">예</td><td>이름만</td><td>이름만</td>{{#google}}<td>이름만</td>{{/google}}<td class="no">아니요</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">“나의 하루”, 목록 그룹, 직접 정한 순서, 할 일을 맡은 사람의 이름은 어디로도 옮겨지지 않아요. Microsoft가 어떤 앱에도 제공하지 않거든요.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">할 일을 관리할 새 곳을 찾고 있다면</h2>
+      <p>{{app}} 앱은 이 사이트의 {{#gratis}}무료 {{/gratis}}프로그램이에요. 목록과 마감일, 바탕 화면 포스트잇, 말하듯 쓰는 알림이 있어요. 컴퓨터에서는 인터넷 없이도 작동하고, 브라우저와 휴대전화에서도 쓸 수 있어요.</p>
+      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">자주 묻는 질문</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>내 목록이 그쪽 서버를 거치나요?</summary>
+          <div class="risposta">
+            <p>목록을 읽고 파일을 만들 때는 거치지 않아요. 브라우저가 Microsoft에서 목록을 직접 받아 여기서 처리해요. 이 페이지의 코드는 <code>login.microsoftonline.com</code>, <code>graph.microsoft.com</code>{{#google}}, 그리고 Google Tasks를 고른 경우의 <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code>{{/google}}에만 연결할 수 있어요. 이 페이지의 <code>connect-src</code> 규칙이고, 브라우저가 지키게 해요. 코드는 공개되어 있어요. <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">GitHub에서 읽어 보세요</a>.</p>
+            <p>{{app}} 앱을 고르면, 승인할 때 목록이 내 계정에 들어가요. 거기에 쓰는 다른 메모와 똑같아요.</p>
+            <p>직접 확인할 수도 있어요. F12를 누르고 네트워크 탭을 연 다음, 페이지가 목록을 읽는 동안 오가는 요청을 살펴보세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>이 페이지는 내 계정으로 무엇을 할 수 있나요?</summary>
+          <div class="risposta"><p>To Do의 할 일을 읽기만 해요. 바꾸거나 삭제할 수 없고, 메일함, 연락처, 파일은 보지 못해요. 이메일은 내가 플래그를 지정한 것만, To Do에 보이는 그대로 봐요. 접근 권한은 읽기가 끝날 때까지만 이 탭에 있다가 버려져요. 권한은 Microsoft 계정에서 언제든 취소할 수 있어요. 개인 계정은 <code>microsoft.com/consent</code>, 회사나 학교 계정은 <code>myapps.microsoft.com</code>에서 하세요.</p></div>
+        </details>
+        <details>
+          <summary>할 일 개수에 제한이 있나요?</summary>
+          <div class="risposta"><p>읽고 내려받는 데는 제한이 없고, 낼 돈도 없어요. 할 일이 수천 개를 훌쩍 넘으면 Microsoft가 조금씩 나눠 주기 때문에 읽는 데 몇 분 걸려요. 페이지를 열어 두세요. {{app}}에는 한 번에 20,000개까지 들어가요. 더 많으면 먼저 일부 목록을 고르고, 나머지는 그다음에 고르세요.</p></div>
+        </details>
+        <details>
+          <summary>빠진 첨부 파일이 있어요.</summary>
+          <div class="risposta"><p>25MB가 넘는 첨부 파일, 모두 합쳐 1GB를 넘는 분량, Microsoft가 읽기를 허용하지 않는 파일은 그대로 남아요. To Do에서 직접 내려받으세요. 전체 사본에 파일 이름이 적혀 있어요.</p></div>
+        </details>
+        <details>
+          <summary>휴대전화에서도 되나요?</summary>
+          <div class="risposta"><p>네, 최신 브라우저면 모두 돼요. 다만 Google Calendar는 컴퓨터가 필요해요. 휴대전화에서는 Google이 파일을 가져오지 못하거든요.</p></div>
+        </details>
+        <details>
+          <summary>Microsoft가 직접 내보내기 방법을 내놓지 않나요?</summary>
+          <div class="risposta"><p>2027년 6월 30일 전에 내놓겠다고 약속했지만, 언제인지, 어떤 형식인지는 밝히지 않았어요. 원하면 기다려도 돼요. 이 페이지는 지금 목록을 가져가고 싶거나 바로 다른 프로그램으로 옮기고 싶은 분을 위한 거예요.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "ko-KR",
+    "entro": "Microsoft에 로그인하는 중…",
+    "leggo": "목록을 읽는 중: {liste}개 중 {fatte}개",
+    "aspetto": "Microsoft가 잠시 기다려 달라고 해요. {n}초 뒤에 자동으로 다시 시작해요.",
+    "attivita": "할 일 {n}개",
+    "attivitaUno": "할 일 1개",
+    "allegati": "첨부 파일 {n}개",
+    "allegatiUno": "첨부 파일 1개",
+    "liste": "목록 {n}개",
+    "listeUno": "목록 1개",
+    "saltati": "첨부 파일 {n}개는 Microsoft에 남았어요(너무 크거나 읽을 수 없어요). 파일 이름은 내려받는 파일에 적혀 있어요.",
+    "saltatiUno": "첨부 파일 1개는 Microsoft에 남았어요(너무 크거나 읽을 수 없어요). 파일 이름은 내려받는 파일에 적혀 있어요.",
+    "mancate": "Microsoft가 읽지 못하게 한 목록이라 여기에는 없어요: {liste}.",
+    "corte": "아주 긴 메모 {n}개는 줄여서 옮겨요. 전체 내용은 전체 사본에 있어요.",
+    "corteUno": "아주 긴 메모 1개는 줄여서 옮겨요. 전체 내용은 전체 사본에 있어요.",
+    "annullato": "읽기를 멈췄어요. 언제든 다시 시작할 수 있어요.",
+    "sonoFinte": "이건 예시 목록이고, 내 목록이 아니에요. 파일은 내려받아 열어 볼 수 있어요.", "titoloFinte": "목록은 이렇게 보여요.", "scaricato": "내려받았어요: {nome}. 이 기기의 다운로드에서 찾을 수 있어요.", "tuttoFatto": "고른 목록에 남은 할 일이 없어요. 다른 목록을 고르거나 완료한 할 일도 체크하세요.",
+    "condivisa": "공유됨",
+    "daFareFatte": "할 일 {a}개, 완료 {b}개",
+    "fatteAnche": "완료한 할 일도 가져가기 ({n}개)",
+    "tutte": "모두 선택",
+    "nessuna": "모두 해제",
+    "porti": "{liste}, {attivita}를 가져가요.",
+    "sceltaVuota": "목록을 하나 이상 고르세요.",
+    "copia": "복사",
+    "copiato": "복사했어요",
+    "nonCopiato": "복사하지 못했어요. 글을 선택해서 복사하세요",
+    "icsNiente": "고른 할 일 중에 마감일이나 미리 알림이 있는 것이 없어요. 캘린더에는 아무것도 들어가지 않아요.",
+    "icsSenza": "할 일 {n}개는 날짜가 없어서 캘린더에 들어가지 않아요. Excel로도 가져가세요.",
+    "icsSenzaUno": "할 일 1개는 날짜가 없어서 캘린더에 들어가지 않아요. Excel로도 가져가세요.",
+    "parte": "{tot}개 중 {n}번째 부분",
+    "troppe": "목록이 너무 많아서 이 방법으로는 넘길 수 없어요. zip을 내려받은 다음 {{app}} 앱에서 “내 메모 가져오기”를 고르고 Microsoft To Do를 선택하세요.",
+    "conAllegati": "첨부 파일은 zip으로만 옮길 수 있어요. zip을 내려받은 다음 {{app}} 앱에서 “내 메모 가져오기”를 고르고 Microsoft To Do를 선택하세요.",
+    "googleTasto": "Google로 로그인하고 목록 가져가기",
+    "googleTastoRiprendi": "이어서 하기",
+    "googleFinestra": "Google 창이 열렸어요. 계정을 고르고 할 일을 만들 수 있는 권한을 허용하세요.",
+    "googleAvanti": "Google Tasks로 옮기는 중: {tot}개 중 {fatte}개. 페이지를 열어 두세요.",
+    "googleFatto": "완료: Google Tasks에 {liste}, 모두 {tot}개 항목을 옮겼어요.",
+    "googleFermo": "멈췄어요.",
+    "googleRiprendi": "{tot}개 중 {fatte}개는 이미 옮겼어요. 이어서 하면 거기서부터 시작하고, 중복은 생기지 않아요. 이 페이지를 열어 두세요. 새로 고치면 처음부터 다시 시작해요.",
+    "permessoDato": "권한을 허용했어요. 이제 조직 구성원이 로그인해서 자기 목록을 가져갈 수 있어요.",
+    "messaggio": "안녕하세요! Microsoft To Do가 2027년 6월 30일에 종료돼요. 우리가 함께 쓰던 목록: {liste}. 이 무료 페이지에서 각자 사본을 가져갈 수 있어요. 어디에서 이어 갈지는 그다음에 정해요: {pagina}",
+    "messaggioAdmin": "안녕하세요. Microsoft To Do가 2027년 6월 30일에 종료되기 전에 제 목록을 옮기고 싶습니다. {{app}} 도구가 요청하는 권한은 Tasks.Read 하나뿐입니다. 로그인한 사람의 할 일을 읽기만 하고 아무것도 바꾸지 않습니다. 우리 계정은 관리자 승인이 필요하며, 여기에서 승인하실 수 있습니다: {permesso}\n\n도구와 설명: {pagina}",
+    "errori": {
+      "rifiutato": "접근을 허용하지 않아서 목록을 읽지 않았어요.",
+      "amministratore": "이 회사 또는 학교 계정은 관리자 허용 없이는 목록을 읽을 수 없어요. 바로 위에 관리자에게 보낼 메시지를 준비해 뒀어요.",
+      "permessoNegato": "조직에 대한 권한이 허용되지 않았어요.",
+      "accesso": "Microsoft 로그인에 실패했거나 만료됐어요. 다시 시도해 주세요.",
+      "casella": "이 Microsoft 계정에는 읽을 To Do 목록이 없어요. 다른 계정으로 To Do를 쓰고 있다면 그 계정으로 로그인하세요.",
+      "rete": "Microsoft에 연결할 수 없어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "server": "Microsoft가 제대로 응답하지 않아요. 몇 분 뒤에 다시 시도해 주세요.",
+      "richiesta": "Microsoft가 요청을 처리하지 못했어요. 몇 분 뒤에 다시 시도해 주세요.",
+      "memoria": "브라우저가 페이지를 옮기는 동안 로그인 정보를 기억하지 못하게 해요(데이터가 차단된 비공개 창일 수 있어요). 일반 창에서 다시 시도해 주세요.",
+      "troppo": "이 브라우저에서 다루기에는 zip이 너무 커요. 표와 텍스트를 내려받거나, 컴퓨터에서 다시 시도해 주세요.",
+      "finestra": "브라우저가 Google 창을 차단했어요. 이 사이트의 팝업을 허용하고 다시 시도해 주세요.",
+      "rifiutatoGoogle": "Google이 권한을 허용하지 않았어요. 새로 만든 것은 없어요.",
+      "permessoGoogle": "할 일을 만들 권한이 없어요. 다시 시도한 다음, Google 창에서 그 권한의 체크를 그대로 두세요.",
+      "accessoGoogle": "Google 로그인이 만료됐거나 실패했어요.",
+      "quotaGoogle": "오늘은 Google이 이 도구에서 오는 할 일을 더 받지 않아요. 내일 다시 시도해 주세요. Excel과 캘린더는 지금도 쓸 수 있어요.",
+      "google": "Google이 제대로 응답하지 않아요. 몇 분 뒤에 다시 시도해 주세요."
+    },
+    "separatore": ",",
+    "colonne": ["목록", "할 일", "상태", "중요", "마감일", "미리 알림", "반복", "단계", "메모", "범주", "만든 날짜", "완료 날짜", "링크", "첨부 파일"],
+    "colonneListe": ["목록", "할 일", "완료", "공유"],
+    "foglioAttivita": "할 일",
+    "foglioListe": "목록",
+    "condivisaDaTe": "내가 공유함",
+    "condivisaDaAltri": "나에게 공유됨",
+    "stati": { "notStarted": "시작 전", "inProgress": "진행 중", "completed": "완료", "waitingOnOthers": "대기 중", "deferred": "연기됨" },
+    "si": "예",
+    "ripete": { "daily": ["매일", "{n}일마다"], "weekly": ["매주", "{n}주마다"], "absoluteMonthly": ["매월", "{n}개월마다"], "relativeMonthly": ["매월", "{n}개월마다"], "absoluteYearly": ["매년", "{n}년마다"], "relativeYearly": ["매년", "{n}년마다"] },
+    "giorni": { "monday": "월", "tuesday": "화", "wednesday": "수", "thursday": "목", "friday": "금", "saturday": "토", "sunday": "일" },
+    "posti": { "first": "첫째", "second": "둘째", "third": "셋째", "fourth": "넷째", "last": "마지막" },
+    "senzaNome": "이름 없는 목록",
+    "senzaTitolo": "제목 없는 할 일",
+    "vuota": "빈 목록",
+    "scadenza": "마감",
+    "promemoria": "미리 알림",
+    "siRipete": "반복",
+    "importante": "중요",
+    "allegatiRimasti": "첨부 파일(전체 사본에 있음):",
+    "allegatoIgnoto": "첨부 파일(Microsoft가 이름을 알려 주지 않음)",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "microsoft-to-do-lists",
+    "nomeCsv": "lists.csv",
+    "nomeMd": "lists.md",
+    "esempio": [
+      { "nome": "집", "condivisa": true, "attivita": [
+        { "titolo": "장보기", "tra": 1, "ora": "18:00", "passi": ["빵", "우유", "커피"], "importante": true },
+        { "titolo": "월세 내기", "tra": 5, "ogni": "absoluteMonthly", "nota": "공동 계좌에서 이체." },
+        { "titolo": "종이 쓰레기 내놓기", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "배관 기사에게 전화하기", "fatta": true }
+      ] },
+      { "nome": "회사", "attivita": [
+        { "titolo": "회의 준비", "tra": 3, "ora": "09:00", "passi": ["이번 달 수치", "안건"] },
+        { "titolo": "지현 씨에게 답장하기" }
+      ] },
+      { "nome": "읽을 책", "attivita": [
+        { "titolo": "소년이 온다" },
+        { "titolo": "토지" }
+      ] }
+    ]
+  }</script>
+</main>

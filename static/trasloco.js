@@ -111,7 +111,10 @@
   var ENTITA = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
   /** Toglie i blocchi <script>, <style> e <head> con il loro contenuto, in un passo solo (niente regex che torna indietro). */
   function senzaBlocchi(s) {
-    var basso = s.toLowerCase();
+    // Solo A-Z: `toLowerCase` allunga «İ» e gli indici non varrebbero più per `s`.
+    var basso = s.replace(/[A-Z]+/g, function (m) {
+      return m.toLowerCase();
+    });
     var out = '';
     var da = 0;
     var cerca = 0;
@@ -144,14 +147,36 @@
       .join('\n');
   }
 
+  /** `<a href="…">testo</a>` → «testo (indirizzo)»: tolti i tag, l'indirizzo sparirebbe. */
+  function conIndirizzi(s) {
+    var href = '';
+    var da = 0;
+    return s.replace(/<(\/?)a(?=[\s>])([^<>]*)>/gi, function (m, fine, attributi, dove) {
+      if (!fine) {
+        var h = /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"']+))/i.exec(attributi);
+        href = h ? (h[1] || h[2] || h[3] || '').trim() : '';
+        da = dove + m.length;
+        return '';
+      }
+      var qui = href;
+      href = '';
+      if (!/^(https?:|mailto:)/i.test(qui)) return '';
+      var testo = s.slice(da, dove).replace(/<[^<>]*>/g, '').trim();
+      var nudo = qui.replace(/^mailto:/i, '');
+      if (testo.replace(/\/$/, '') === nudo.replace(/\/$/, '')) return '';
+      return testo ? ' (' + nudo + ')' : nudo;
+    });
+  }
+
   /** Testo semplice dal corpo di un'attività (HTML o testo), senza usare il DOM. Ogni passo è lineare: un testo preparato apposta non blocca la pagina. */
   function testoDi(body) {
     if (!body || typeof body.content !== 'string') return '';
     var s = body.content;
     if (String(body.contentType).toLowerCase() === 'html') {
-      s = senzaBlocchi(s)
+      s = conIndirizzi(senzaBlocchi(s))
         .replace(/<br[^<>]*>/gi, '\n')
         .replace(/<\/(p|div|ul|ol|h[1-6]|tr)[^<>]*>/gi, '\n')
+        .replace(/<\/t[dh]\s*>/gi, ' ')
         .replace(/<li[^<>]*>/gi, '\n- ')
         .replace(/<[^<>]*>/g, '')
         .replace(/&(#x?[0-9a-f]{1,8}|[a-z]{1,10});/gi, function (m, e) {
@@ -198,12 +223,17 @@
     return s.slice(0, 10) + ' ' + s.slice(11, 16);
   }
 
+  /** Da 2 a 4 in polacco e in ceco (e 22, 23…): la forma «poche» della lingua. */
+  function pochi(n, t) {
+    return !!t.locale && new Intl.PluralRules(t.locale).select(n) === 'few';
+  }
+
   function ripetizioneDi(rec, t) {
     var p = rec && rec.pattern;
     if (!p || !p.type) return '';
     var n = p.interval > 1 ? p.interval : 1;
     var b = t.ripete && t.ripete[p.type];
-    var base = Array.isArray(b) ? (n === 1 ? b[0] : b[1]) : b || p.type;
+    var base = Array.isArray(b) ? (n === 1 ? b[0] : b[2] && pochi(n, t) ? b[2] : b[1]) : b || p.type;
     var s = String(base).replace('{n}', n);
     var relativa = p.type === 'relativeMonthly' || p.type === 'relativeYearly';
     if ((p.type === 'weekly' || relativa) && p.daysOfWeek && p.daysOfWeek.length) {
@@ -246,6 +276,10 @@
             (a.categories || []).join(', '),
             (a.createdDateTime || '').slice(0, 10),
             a.completedDateTime ? giornoDi(a.completedDateTime) : '',
+            linkDi(a).map(function (x) {
+              return x.url;
+            }).join('\n'),
+            allegatiDi(a, t).join('\n'),
           ]
             .map(cella)
             .join(sep),
@@ -284,7 +318,7 @@
           if (/^https?:\/\//i.test(lr.webUrl || '')) out.push('  ' + (lr.displayName ? lr.displayName + ': ' : '') + lr.webUrl);
         });
         (a.attachments || []).forEach(function (f) {
-          out.push('  📎 ' + (f.name || '') + (f.file ? ' (' + f.file + ')' : ''));
+          out.push('  📎 ' + (f.name || t.allegatoIgnoto) + (f.file ? ' (' + f.file + ')' : ''));
         });
       });
       out.push('');
@@ -318,20 +352,32 @@
       });
   }
 
+  /** I nomi degli allegati; dove Microsoft non ha dato nemmeno quello, si dice che c'era. */
+  function allegatiDi(a, t) {
+    return (a.attachments || []).map(function (f) {
+      return f.name || t.allegatoIgnoto;
+    });
+  }
+
   /** Promemoria acceso → { giorno: 'AAAA-MM-GG', ora: 'HH:MM', ms } all'ora di questo computer. */
   function promemoriaDi(a) {
     var s = a.isReminderOn ? quandoDi(a.reminderDateTime) : '';
     if (!s) return null;
     var ora = /^\d\d:\d\d$/.test(s.slice(11)) ? s.slice(11) : '00:00';
     var ms = new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10), +ora.slice(0, 2), +ora.slice(3)).getTime();
-    return { giorno: s.slice(0, 10), ora: ora, ms: ms };
+    // L'istante vero, se Microsoft lo dà: nella notte d'ottobre le due e mezza ci sono due volte.
+    var utc = String(a.reminderDateTime.timeZone || 'UTC').toUpperCase() === 'UTC' ? new Date(a.reminderDateTime.dateTime.slice(0, 16) + 'Z').getTime() : NaN;
+    return { giorno: s.slice(0, 10), ora: ora, ms: isNaN(utc) ? ms : utc };
   }
 
-  /** Note, passaggi e collegamenti in un testo solo: per i posti che hanno un campo note e basta. */
-  function noteDi(a, t, conPassi) {
+  /**
+   * Note, passaggi e collegamenti in un testo solo: per i posti che hanno un campo note e
+   * basta. `coda` = altre righe da mettere in fondo (la data, la lista). Oltre `max` si
+   * accorcia la nota, mai ciò che viene dopo; `conto.corte` conta quante volte succede.
+   */
+  function noteDi(a, t, conPassi, coda, max, conto) {
     var parti = [];
     var testo = testoDi(a.body);
-    if (testo) parti.push(testo);
     var passi = a.checklistItems || [];
     if (conPassi && passi.length) {
       parti.push(
@@ -346,15 +392,54 @@
       return (l.nome ? l.nome + ': ' : '') + l.url;
     });
     if (link.length) parti.push(link.join('\n'));
-    var file = (a.attachments || []).map(function (f) {
-      return f.name || '';
-    }).filter(Boolean);
+    var file = allegatiDi(a, t);
     if (file.length) parti.push(t.allegatiRimasti + ' ' + file.join(', '));
-    return parti.join('\n\n');
+    parti = parti.concat((coda || []).filter(Boolean));
+    var resto = parti.join('\n\n');
+    var intero = [testo, resto].filter(Boolean).join('\n\n');
+    if (!max || intero.length <= max) return intero;
+    if (conto) conto.corte++;
+    var spazio = max - resto.length - 2;
+    // Passaggi e collegamenti che da soli non ci stanno: la coda resta comunque.
+    if (spazio < 1) {
+      var fine = (coda || []).filter(Boolean).join('\n\n');
+      return taglia(intero, Math.max(1, max - fine.length - 2)) + (fine ? '\n\n' + fine : '');
+    }
+    return taglia(testo, spazio) + (resto ? '\n\n' + resto : '');
   }
 
   function titoloDi(a, t) {
     return String(a.title || '').replace(/\s+/g, ' ').trim() || t.senzaTitolo;
+  }
+
+  /**
+   * Una lista da incollare in Promemoria di Apple, che non apre nessun file: una riga per
+   * attività e, sotto, una per ogni passaggio ancora da fare. Dove una riga diventa un
+   * promemoria (macOS 27) la data resta scritta accanto al titolo: Promemoria non la riconosce.
+   */
+  function perPromemoria(l, t) {
+    function scritta(giorno, ora) {
+      var d = new Date(+giorno.slice(0, 4), +giorno.slice(5, 7) - 1, +giorno.slice(8, 10), ora ? +ora.slice(0, 2) : 0, ora ? +ora.slice(3) : 0);
+      return new Intl.DateTimeFormat(t.locale, ora ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' }).format(d);
+    }
+    var righe = [];
+    (l.tasks || []).forEach(function (a) {
+      if (a.status === 'completed') return;
+      var dati = [];
+      var scade = giornoDi(a.dueDateTime);
+      var p = promemoriaDi(a);
+      if (scade) dati.push(t.scadenza + ' ' + scritta(scade, p && p.giorno === scade ? p.ora : ''));
+      if (p && p.giorno !== scade) dati.push(t.promemoria + ' ' + scritta(p.giorno, p.ora));
+      var r = ripetizioneDi(a.recurrence, t);
+      if (r) dati.push(r);
+      if (a.importance === 'high') dati.push(t.importante);
+      righe.push(titoloDi(a, t) + (dati.length ? ' (' + dati.join(', ') + ')' : ''));
+      (a.checklistItems || []).forEach(function (c) {
+        var passo = String(c.displayName || '').replace(/\s+/g, ' ').trim();
+        if (passo && !c.isChecked) righe.push('↳ ' + passo);
+      });
+    });
+    return righe.join('\n');
   }
 
   /** Taglia senza spezzare un'emoji a metà. */
@@ -393,6 +478,18 @@
     return ora ? n + (+ora.slice(0, 2) * 60 + +ora.slice(3)) / 1440 : n;
   }
 
+  /** Excel tiene 32.767 caratteri per cella. */
+  var MAX_CELLA = 32000;
+
+  /** Quante attività hanno una nota che in una cella non ci sta intera. */
+  function corteXlsx(liste) {
+    return liste.reduce(function (n, l) {
+      return n + (l.tasks || []).filter(function (a) {
+        return a.body && String(a.body.content || '').length > MAX_CELLA && testoDi(a.body).length > MAX_CELLA;
+      }).length;
+    }, 0);
+  }
+
   // Stili delle celle, nell'ordine di `cellXfs` qui sotto.
   var S = { testo: 0, titoli: 1, giorno: 2, ora: 3, fatta: 4 };
   var STILI =
@@ -425,7 +522,7 @@
     var stringhe = [];
     var usi = 0;
     function testo(v, stile) {
-      var s = taglia(String(v), 32000);
+      var s = taglia(String(v), MAX_CELLA);
       if (!s) return null;
       var n = indice.get(s);
       if (n === undefined) {
@@ -494,9 +591,7 @@
           testo(linkDi(a).map(function (x) {
             return x.url;
           }).join('\n')),
-          testo((a.attachments || []).map(function (f) {
-            return f.name || '';
-          }).filter(Boolean).join('\n')),
+          testo(allegatiDi(a, t).join('\n')),
         ]);
       });
     });
@@ -623,6 +718,57 @@
     return r;
   }
 
+  /**
+   * «Il 30 di ogni mese»: a febbraio To Do usa l'ultimo giorno, la regola del calendario lo
+   * salterebbe. Restituisce le volte di febbraio, per un evento a parte, o null se non serve:
+   * { primo: giorno, anni: ogni quanti anni, salta: [giorni], volte, altre } (`volte` e
+   * `altre`, a febbraio e negli altri mesi, solo quando le volte sono contate).
+   */
+  function febbraio(rec, parte) {
+    var p = rec.pattern;
+    var g = rec.range || {};
+    var giorno = Math.floor(p.dayOfMonth);
+    if (p.type !== 'absoluteMonthly' || (giorno !== 29 && giorno !== 30)) return null;
+    var ogni = p.interval > 1 ? Math.min(999, Math.floor(p.interval)) : 1;
+    var mese0 = +parte.slice(0, 4) * 12 + +parte.slice(5, 7) - 1;
+    var contate = g.type === 'numbered' && g.numberOfOccurrences > 0 ? Math.floor(g.numberOfOccurrences) : 0;
+    var ultima = g.type === 'endDate' && g.endDate > '0002' ? g.endDate.slice(0, 10) : '';
+    // Senza un numero di volte, quarant'anni di febbrai bastano.
+    var tocca = [];
+    for (var k = 0; contate ? k < Math.min(contate, 5000) : k * ogni <= 480; k++) {
+      var m = mese0 + k * ogni;
+      if (m % 12 !== 1) continue;
+      var fine = new Date(Date.UTC(Math.floor(m / 12), 2, 0)).toISOString().slice(0, 10);
+      // La prima volta è l'inizio stesso, qualunque giorno sia: la dice già l'altro evento.
+      if (!k && (contate || parte.slice(8) > '27')) continue;
+      if (ultima && fine > ultima) break;
+      tocca.push(fine);
+    }
+    // Negli anni bisestili il 29 c'è, e lo dice già la regola di ogni mese.
+    var mancano = tocca.filter(function (f) {
+      return giorno === 30 || f.slice(8) === '28';
+    });
+    if (!mancano.length) return null;
+    var da = tocca.indexOf(mancano[0]);
+    // Ogni quanti anni si torna a febbraio: ogni 3 mesi tutti gli anni, ogni 5 ogni cinque.
+    var x = ogni;
+    var y = 12;
+    while (y) y = x % (x = y);
+    var salta = tocca.slice(da).filter(function (f) {
+      return mancano.indexOf(f) < 0;
+    });
+    return {
+      primo: mancano[0],
+      anni: ogni / x,
+      salta: salta.map(function (f) {
+        return f.slice(0, 8) + '28';
+      }),
+      // Le volte saltate contano anche loro, per chi legge la regola.
+      volte: contate && tocca.length - da,
+      altre: contate && contate - mancano.length,
+    };
+  }
+
   /** I cambi d'ora di questo computer fra due anni: [istante, minuti prima, minuti dopo]. */
   function cambiDora(da, a) {
     var scarto = function (ms) {
@@ -702,7 +848,7 @@
    * Con un'ora (il promemoria del giorno della scadenza, o da solo) è un impegno di
    * mezz'ora; senza, tutto il giorno. Non segna «occupato».
    *
-   * Restituisce { file: [testo, …], eventi, senzaData, regoleLasciate }: più di un file solo
+   * Restituisce { file: [testo, …], eventi, senzaData, regoleLasciate, corte }: più di un file solo
    * quando uno supererebbe il limite di Google Calendar.
    */
   function comeIcs(liste, t, opz) {
@@ -710,7 +856,7 @@
     var adesso = opz.adesso || new Date();
     var fuso = opz.fuso || (typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : '') || 'UTC';
     var blocchi = [];
-    var conta = { eventi: 0, senzaData: 0, regoleLasciate: 0 };
+    var conta = { eventi: 0, senzaData: 0, regoleLasciate: 0, corte: 0 };
     var visti = Object.create(null);
 
     liste.forEach(function (l) {
@@ -723,9 +869,11 @@
           return;
         }
         var conOra = !!p && (!scade || p.giorno === scade);
-        var descr = [noteDi(a, t, true)];
+        var descr = [];
         if (a.importance === 'high') descr.push('★ ' + t.importante);
         if (p && !conOra) descr.push(t.promemoria + ': ' + p.giorno + ' ' + p.ora);
+        // I calendari buttano le categorie: la lista si legge qui.
+        if (l.displayName) descr.push(t.colonne[0] + ': ' + l.displayName);
         var id = impronta(String(l.id || '') + '|' + String(a.id || a.title || ''));
         while (visti[id]) id = impronta(id + 'x');
         visti[id] = true;
@@ -737,20 +885,26 @@
           conta.regoleLasciate++;
           descr.push(ripetizioneDi(a.recurrence, t));
         }
-        function evento(uid, inizio, rrule) {
+        // Google Calendar taglia le descrizioni oltre 8.192 caratteri: si taglia prima, a misura.
+        var testo = noteDi(a, t, true, descr, 8000, conta);
+        function evento(uid, inizio, rrule, salta) {
           var r = ['BEGIN:VEVENT', 'UID:' + uid + '@spuntly.com', 'DTSTAMP:' + icsUtc(adesso.getTime())];
           if (conOra) {
-            var fine = p.ms + 1800000;
-            if (rrule) r.push('DTSTART;TZID=' + fuso + ':' + icsOra(p.ms), 'DTEND;TZID=' + fuso + ':' + icsOra(fine));
-            else r.push('DTSTART:' + icsUtc(p.ms), 'DTEND:' + icsUtc(fine));
+            var da = inizio === (scade || p.giorno) ? p.ms : new Date(+inizio.slice(0, 4), +inizio.slice(5, 7) - 1, +inizio.slice(8, 10), +p.ora.slice(0, 2), +p.ora.slice(3)).getTime();
+            var fine = da + 1800000;
+            if (rrule) r.push('DTSTART;TZID=' + fuso + ':' + icsOra(da), 'DTEND;TZID=' + fuso + ':' + icsOra(fine));
+            else r.push('DTSTART:' + icsUtc(da), 'DTEND:' + icsUtc(fine));
           } else {
             r.push('DTSTART;VALUE=DATE:' + icsGiorno(inizio), 'DTEND;VALUE=DATE:' + icsGiorno(piuGiorni(inizio, 1)));
           }
           if (rrule) r.push('RRULE:' + rrule);
+          if (salta && salta.length) {
+            r.push(conOra
+              ? 'EXDATE;TZID=' + fuso + ':' + salta.map(function (g) { return icsGiorno(g) + 'T' + p.ora.replace(':', '') + '00'; }).join(',')
+              : 'EXDATE;VALUE=DATE:' + salta.map(icsGiorno).join(','));
+          }
           r.push('SUMMARY:' + icsTesto(taglia(titoloDi(a, t), 1000)));
-          // Google Calendar taglia le descrizioni oltre 8.192 caratteri: si taglia prima, a misura.
-          var testo = descr.filter(Boolean).join('\n\n');
-          if (testo) r.push('DESCRIPTION:' + icsTesto(taglia(testo, 8000)));
+          if (testo) r.push('DESCRIPTION:' + icsTesto(testo));
           var categorie = [l.displayName].concat(a.categories || []).filter(Boolean);
           if (categorie.length) r.push('CATEGORIES:' + categorie.map(icsTesto).join(','));
           if (a.importance === 'high') r.push('PRIORITY:1');
@@ -763,14 +917,15 @@
           r.push('END:VEVENT');
           blocchi.push(r.map(piega).join('\r\n') + '\r\n');
         }
-        evento('todo-' + id, scade, regola);
+        var parte = scade || p.giorno;
+        var feb = regola ? febbraio(a.recurrence, parte) : null;
+        // Le volte contate comprendono quelle di febbraio, che stanno nell'evento a parte.
+        if (feb && feb.volte) regola = regola.replace(/;COUNT=\d+/, ';COUNT=' + feb.altre);
+        evento('todo-' + id, parte, regola);
         conta.eventi++;
-        // «Il 30 di ogni mese»: a febbraio To Do usa l'ultimo giorno, la regola lo salterebbe.
-        var pat = a.recurrence && a.recurrence.pattern;
-        if (regola && !conOra && pat.type === 'absoluteMonthly' && !(pat.interval > 1) && (pat.dayOfMonth === 29 || pat.dayOfMonth === 30)) {
-          var anno = +scade.slice(0, 4) + (scade.slice(5) > '02-27' ? 1 : 0);
-          var feb = new Date(Date.UTC(anno, 2, 0)).toISOString().slice(0, 10);
-          if (!a.recurrence.range || a.recurrence.range.type !== 'numbered') evento('todo-' + id + '-feb', feb, 'FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1' + (/;UNTIL=.*/.exec(regola) || [''])[0]);
+        if (feb) {
+          var chiude = feb.volte ? ';COUNT=' + feb.volte : (/;UNTIL=.*/.exec(regola) || [''])[0];
+          evento('todo-' + id + '-feb', feb.primo, 'FREQ=YEARLY' + (feb.anni > 1 ? ';INTERVAL=' + feb.anni : '') + ';BYMONTH=2;BYMONTHDAY=' + (a.recurrence.pattern.dayOfMonth === 29 ? 28 : -1) + chiude, feb.salta);
         }
       });
     });
@@ -794,7 +949,7 @@
       peso += n;
     });
     if (ora) file.push(testa + ora + coda);
-    return { file: file, eventi: conta.eventi, senzaData: conta.senzaData, regoleLasciate: conta.regoleLasciate };
+    return { file: file, eventi: conta.eventi, senzaData: conta.senzaData, regoleLasciate: conta.regoleLasciate, corte: conta.corte };
   }
 
   // --- Spuntly ------------------------------------------------------------------------------
@@ -813,8 +968,9 @@
   }
 
   /**
-   * Le liste dentro la parte dell'indirizzo dopo «#», che il browser non manda a nessun
-   * server: Spuntly le legge nella scheda appena aperta. Restituisce una promessa con
+   * Le liste dentro la parte dell'indirizzo dopo «#», che il browser non manda al server:
+   * Spuntly le legge nella scheda appena aperta. Restano però nella cronologia: si usa solo
+   * dove il browser non lascia passare dall'archivio (`perArchivio`). Restituisce una promessa con
    * «liste=…», o null se sono troppe per un indirizzo.
    */
   function perSpuntly(liste, adesso) {
@@ -843,6 +999,34 @@
     );
   }
 
+  /** Solo certe liste, con i loro allegati e basta: per lo zip che si porta in un'altra app. */
+  function soloQueste(letto, liste) {
+    var usati = Object.create(null);
+    liste.forEach(function (l) {
+      (l.tasks || []).forEach(function (a) {
+        (a.attachments || []).forEach(function (f) {
+          if (f.file) usati[f.file] = true;
+        });
+      });
+    });
+    return {
+      liste: liste,
+      files: letto.files.filter(function (f) {
+        return usati[f.nome];
+      }),
+    };
+  }
+
+  /**
+   * Le stesse liste come file, per l'archivio di questo browser: il JSON, o lo zip se ci
+   * sono allegati. È ciò che si sceglierebbe a mano in «Porta qui le tue note».
+   */
+  function perArchivio(letto, liste, t) {
+    var solo = soloQueste(letto, liste);
+    if (!solo.files.length) return { nome: 'todo.json', parti: [utf8(JSON.stringify(documento(liste)))] };
+    return { nome: 'todo.zip', parti: pacchetto(solo, t, null, true) };
+  }
+
   /** Lo zip completo: todo.json, gli allegati, liste.csv e liste.md. */
   function pacchetto(letto, t, adesso, aPezzi) {
     return zip(
@@ -864,6 +1048,8 @@
     ripetizioneDi: ripetizioneDi,
     linkDi: linkDi,
     noteDi: noteDi,
+    pochi: pochi,
+    perPromemoria: perPromemoria,
     titoloDi: titoloDi,
     taglia: taglia,
     impronta: impronta,
@@ -872,8 +1058,11 @@
     comeCsv: comeCsv,
     comeMarkdown: comeMarkdown,
     comeXlsx: comeXlsx,
+    corteXlsx: corteXlsx,
     comeIcs: comeIcs,
     perSpuntly: perSpuntly,
+    soloQueste: soloQueste,
+    perArchivio: perArchivio,
     pacchetto: pacchetto,
   };
 });

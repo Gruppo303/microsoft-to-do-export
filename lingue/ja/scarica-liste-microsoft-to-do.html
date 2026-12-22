@@ -1,0 +1,325 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">無料ツール</span>
+      <h1>Microsoft To Doのリストを、お好きな場所へ。</h1>
+      <p>Excel、カレンダー、{{#google}}Google ToDo リスト、{{/google}}Appleの「リマインダー」、{{app}}に移せます。無料で、インストールも不要です。</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoftの発表</a>によると、To Doのアプリは2027年6月30日で終了します。</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="リストを持ち出す">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">To Doで使っているアカウントでサインイン</p>
+          <p class="tenue">Microsoftのページが開きます。承諾すると、自動でここに戻ります。</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Microsoftでサインイン</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> 添付ファイルも取り込む（時間が長くなります）</label>
+          <button type="button" class="trasloco-testo" data-esempio>まずはサンプルのリストで使い方を見る</button>
+          <p class="lettore-garanzia"><b>リストはMicrosoftからお使いのブラウザーへ直接届きます。</b>このページがMicrosoftに求める許可は「タスクの読み取り」ひとつだけ。準備はすべてここで行い、当社のサーバーは通りません。<a href="#controlla">確かめ方</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Microsoftに何を聞かれる？</summary>
+              <p>アプリの名前{{app}}と、許可がひとつだけ表示されます。タスクの読み取りです。メールや連絡先、ファイルは対象外で、リストを変更することもできません。</p>
+              <p>名前の横に「未確認」と表示されることがあります。アプリの作成者がMicrosoftのパートナー企業向けプログラムに登録していない場合に、Microsoftが付ける表示です。</p>
+            </details>
+            <details data-lavoro>
+              <summary>職場や学校のアカウントですか？</summary>
+              <p>その場合はアカウントの管理者が決めます。多くは、管理者が一度、全員分の許可を出す必要があります。サインインの途中で止められたら、このメッセージを管理者に送ってください。</p>
+              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="アカウント管理者へのメッセージ" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>メッセージをコピー</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="読み込んだリスト" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>中止</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">これがあなたのリストです。</h2>
+          <p class="tenue" data-riassunto></p>
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Microsoftでサインイン</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. 持っていくリストを選ぶ</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. 持っていく先を選ぶ</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>すべて元どおりに</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>Google スプレッドシートも</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>カレンダー</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google ToDo リスト</b><small>ステップも一緒に</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>リマインダー</b><small>Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+              <p>リスト、ステップ、期限、リマインダー、繰り返し、メモが、パソコンでもスマートフォンでも元の場所に収まります。ブラウザーで{{app}}が開くので、{{#gratis}}無料の{{/gratis}}アカウントを作るかサインインして、届く内容を確認して確定してください。</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>リストを{{app}}に持っていく</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Microsoftでサインイン</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>zipをダウンロード</button>
+              <p class="piccolo tenue" data-solo-vere>リストはこのブラウザーの中だけで{{app}}に渡り、外には出ません。取り込まなかった場合は、2時間たったあと{{app}}が最初に開かれたときに削除されます。確定すると、ノートがあなたの{{app}}アカウントに保存されます。</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>1行に1件のタスクが入ったファイルです。期限とリマインダーは日付データになっていて、フィルターも設定済みです。2枚目のシートにはリストの一覧があります。Google スプレッドシート、LibreOffice、Numbersでも開けます。</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Excel用にダウンロード（.xlsx）</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>期限かリマインダーのある未完了のタスクは、それぞれ予定になります。繰り返すタスクは、予定も繰り返します。メモ、ステップ、リンクは説明欄に入ります。</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">カレンダーをダウンロード（.ics）</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google カレンダー</b>でファイルを読み込めるのはパソコンだけです。<a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=ja" rel="noopener">手順はGoogleのヘルプへ</a>。</li>
+                <li><b>Appleのカレンダー：</b>ダウンロードしたファイルを開いて、追加先のカレンダーを選びます。</li>
+                <li><b>Outlook：</b><a class="collegamento" href="https://support.microsoft.com/ja-jp/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">手順はMicrosoftのヘルプへ</a>。</li>
+              </ul>
+              <p class="piccolo tenue">この予定専用の新しいカレンダーを作るのがおすすめです。気が変わったら、そのカレンダーを削除すれば、今のカレンダーは元のままです。</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>リスト、タスク、ステップ、メモ、期限、完了のチェックが、同じ順番で届きます。Google ToDo リストに残るのは日付だけで時刻は残らず、繰り返しは手で設定し直す必要があります。時刻と繰り返しの内容はメモに書いておきます。</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Googleでサインインしてリストを持っていく</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Microsoftでサインイン</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Googleに移したタスク" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>中止</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Google ToDo リストを開く</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>リストはお使いのブラウザーからGoogleへ直接送られ、当社は通りません。同じ名前のリストがすでにあっても、そのリストには手を付けず、新しいほうが「…（To Do）」という名前になります。</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>「リマインダー」はファイルを一切開けないので、ここではリストをひとつずつコピーして貼り付けます。</p>
+              <p class="lettore-avviso">この方法が使えるのはMacで、macOS 27からです。iPhoneや以前のシステムでは、すべての行が1件のリマインダーにまとまります。</p>
+              <ol class="trasloco-passi">
+                <li>「リマインダー」で同じ名前のリストを作り、その中に新しいリマインダーを作ります。</li>
+                <li>下のリスト名の横にある「コピー」を押します。</li>
+                <li>「リマインダー」に戻り、新しいリマインダーに貼り付けると、1行が1件のリマインダーになります。</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>期限、時刻、繰り返しはタイトルの横に文字で残り、メモは移りません。通知してくれる日付が必要な場合は、Appleのカレンダー用のファイルならまとめて移せます。</p>
+              <p class="piccolo tenue">Microsoftが用意している方法もあります。iPhoneにアカウントを追加すると、タスクが「リマインダー」に表示されます。ただし、タスクはMicrosoftアカウントに残ったままです。終了後も残すには、自分のリストに移してください。 <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Microsoftのガイド（英語）</a></p>
+            </div>
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>誰かと共有していましたか？</h3>
+            <p>共有していたリスト：<b data-condivise-nomi></b>。どのファイルでも、共有している相手までは移せません。それぞれが自分の分を持ち出して、移った先で共有し直してください。一緒に使っていた人に、このメッセージを送りましょう。</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="リストを一緒に使っていた人へのメッセージ" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>メッセージをコピー</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>送信</button>
+            </div>
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>完全なコピーも残しておく</h3>
+            <p>すべてのリストを、Microsoftが各タスクについて提供する情報ごと保存します。完了済みのタスクと添付ファイルも含みます。クリックひとつで済みますし、1年後に欲しくなるかもしれません。</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>完全なコピー（.zip）</button>
+              <button type="button" class="secondario" data-scarica-csv>表（.csv）</button>
+              <button type="button" class="secondario" data-scarica-md>テキスト（.md）</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>別のアカウントでやり直す</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">何がどこに届くか</h2>
+        <p>プログラムによって、残せるものは違います。タスクの何がそれぞれに残るかをまとめました。</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">項目</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">カレンダー</th>{{#google}}<th scope="col">Google ToDo リスト</th>{{/google}}<th scope="col">Appleのリマインダー</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">リスト</th><td class="si">はい</td><td>列に表示</td><td>説明欄に記載</td>{{#google}}<td class="si">はい</td>{{/google}}<td>1つずつ</td></tr>
+            <tr><th scope="row">期限</th><td class="si">はい</td><td class="si">はい</td><td class="si">はい</td>{{#google}}<td>日付のみ</td>{{/google}}<td>タイトルに記載</td></tr>
+            <tr><th scope="row">時刻つきリマインダー</th><td class="si">はい</td><td>日付と時刻</td><td class="si">はい、その時刻に</td>{{#google}}<td>メモに記載</td>{{/google}}<td>タイトルに記載</td></tr>
+            <tr><th scope="row">繰り返し</th><td class="si">はい</td><td>文字で記載</td><td class="si">はい</td>{{#google}}<td>メモに記載</td>{{/google}}<td>タイトルに記載</td></tr>
+            <tr><th scope="row">ステップ</th><td class="si">はい、チェックも</td><td>列に表示</td><td>説明欄に記載</td>{{#google}}<td class="si">はい、チェックも</td>{{/google}}<td>別々の行</td></tr>
+            <tr><th scope="row">メモ</th><td class="si">はい</td><td class="si">はい</td><td>説明欄に記載</td>{{#google}}<td class="si">はい</td>{{/google}}<td class="no">いいえ</td></tr>
+            <tr><th scope="row">重要</th><td class="si">はい</td><td class="si">はい</td><td>説明欄に記載</td>{{#google}}<td>メモに記載</td>{{/google}}<td>タイトルに記載</td></tr>
+            <tr><th scope="row">日付のないタスク</th><td class="si">はい</td><td class="si">はい</td><td class="no">いいえ</td>{{#google}}<td class="si">はい</td>{{/google}}<td class="si">はい</td></tr>
+            <tr><th scope="row">完了済みのタスク</th><td class="si">はい</td><td class="si">はい</td><td class="no">いいえ</td>{{#google}}<td class="si">はい</td>{{/google}}<td class="no">いいえ</td></tr>
+            <tr><th scope="row">添付ファイル</th><td class="si">はい</td><td>名前のみ</td><td>名前のみ</td>{{#google}}<td>名前のみ</td>{{/google}}<td class="no">いいえ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">「今日の予定」、リストのグループ、手で並べ替えた順番、タスクを割り当てられた人の名前は、どこにも移りません。Microsoftがどのアプリにも提供していないためです。</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">やることの新しい置き場所を探しているなら</h2>
+      <p>{{app}}は、このサイトの{{#gratis}}無料{{/gratis}}プログラムです。リストと期限、デスクトップの付箋、話すように書けるリマインダーがそろっています。パソコンではインターネットがなくても使え、ブラウザーやスマートフォンでも利用できます。</p>
+      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">よくある質問</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>リストは当社のサーバーを通りますか？</summary>
+          <div class="risposta">
+            <p>読み込みやファイルの作成では、通りません。ブラウザーがMicrosoftから直接リストを受け取り、ここで処理します。ページのコードが接続できる先は<code>login.microsoftonline.com</code>と<code>graph.microsoft.com</code>だけです{{#google}}（Google ToDo リストを選んだ場合は<code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code>も）{{/google}}。これはページの<code>connect-src</code>というルールで、ブラウザーが守らせます。コードは公開しています。<a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">GitHubで読めます</a>。</p>
+            <p>{{app}}を選んだ場合は、確定した時点でリストがあなたのアカウントに入ります。そこで書くほかのノートと同じです。</p>
+            <p>ご自分でも確かめられます。F12キーを押してネットワークのタブを開き、ページがリストを読み込む間の通信を追ってみてください。</p>
+          </div>
+        </details>
+        <details>
+          <summary>このページは私のアカウントで何ができますか？</summary>
+          <div class="risposta"><p>To Doのタスクを読むことだけです。変更も削除もできず、メールや連絡先、ファイルは見えません。メールで見えるのは、フラグを付けたものだけで、To Doに表示されるとおりの内容です。アクセス権は読み込みが終わるまでこのタブに保持され、終わると破棄されます。許可はMicrosoftアカウントからいつでも取り消せます。個人用アカウントは<code>microsoft.com/consent</code>、職場や学校のアカウントは<code>myapps.microsoft.com</code>です。</p></div>
+        </details>
+        <details>
+          <summary>タスクの件数に上限はありますか？</summary>
+          <div class="risposta"><p>読み込みとダウンロードに上限はなく、料金もかかりません。タスクが何千件もあると、Microsoftが少しずつ送ってくるため、読み込みに数分かかります。ページは開いたままにしてください。{{app}}に一度に入るのは20,000件までです。それより多い場合は、先に一部のリストを選び、残りはそのあとで選んでください。</p></div>
+        </details>
+        <details>
+          <summary>添付ファイルの一部がありません。</summary>
+          <div class="risposta"><p>25MBを超える添付ファイル、合計1GBを超えた分、Microsoftが読み取りを許可しないものは、元の場所に残ります。To Doからダウンロードしてください。ファイル名は完全なコピーに記載されます。</p></div>
+        </details>
+        <details>
+          <summary>スマートフォンでも使えますか？</summary>
+          <div class="risposta"><p>はい、最近のブラウザーならどれでも使えます。ただしGoogle カレンダーにはパソコンが必要です。スマートフォンではGoogleがファイルを読み込めないためです。</p></div>
+        </details>
+        <details>
+          <summary>Microsoft公式の書き出し方法は出ないのですか？</summary>
+          <div class="risposta"><p>Microsoftは2027年6月30日までに用意すると約束していますが、時期も形式も明らかにしていません。待ちたい方は待っても大丈夫です。このページは、今すぐリストを持ち出したい方や、すぐに別のプログラムへ移したい方のためのものです。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "ja-JP",
+    "entro": "Microsoftにサインインしています…",
+    "leggo": "リストを読み込んでいます：{liste}件中{fatte}件",
+    "aspetto": "Microsoftから少し待つよう求められました。{n}秒後に自動で再開します。",
+    "attivita": "{n}件のタスク",
+    "attivitaUno": "1件のタスク",
+    "allegati": "{n}件の添付ファイル",
+    "allegatiUno": "1件の添付ファイル",
+    "liste": "{n}件のリスト",
+    "listeUno": "1件のリスト",
+    "saltati": "添付ファイル{n}件はMicrosoftに残りました（大きすぎるか読み取れないため）。ファイル名は書き出したファイルに記載されています。",
+    "saltatiUno": "添付ファイル1件はMicrosoftに残りました（大きすぎるか読み取れないため）。ファイル名は書き出したファイルに記載されています。",
+    "mancate": "次のリストはMicrosoftが読み取りを許可しなかったため、ここにはありません：{liste}",
+    "corte": "とても長いメモ{n}件は短くして移します。全文は「完全なコピー」に入っています。",
+    "corteUno": "とても長いメモ1件は短くして移します。全文は「完全なコピー」に入っています。",
+    "annullato": "読み込みを中止しました。いつでもやり直せます。",
+    "sonoFinte": "これはサンプルのリストで、あなたのものではありません。ファイルはダウンロードして開けます。", "titoloFinte": "リストはこのように表示されます。", "scaricato": "ダウンロードしました：{nome}。この端末のダウンロードにあります。", "tuttoFatto": "選んだリストに未完了のタスクがありません。ほかのリストを選ぶか、完了済みのタスクにもチェックを入れてください。",
+    "condivisa": "共有",
+    "daFareFatte": "未完了{a}件、完了済み{b}件",
+    "fatteAnche": "完了済みのタスクも持っていく（{n}件）",
+    "tutte": "すべて選択",
+    "nessuna": "すべて解除",
+    "porti": "持っていくのは{liste}、{attivita}です。",
+    "sceltaVuota": "リストを1つ以上選んでください。",
+    "copia": "コピー",
+    "copiato": "コピーしました",
+    "nonCopiato": "コピーできませんでした。テキストを選択してコピーしてください",
+    "icsNiente": "選んだタスクには期限もリマインダーもないため、カレンダーには何も入りません。",
+    "icsSenza": "日付のないタスク{n}件はカレンダーに入りません。Excelでも書き出しておきましょう。",
+    "icsSenzaUno": "日付のないタスク1件はカレンダーに入りません。Excelでも書き出しておきましょう。",
+    "parte": "パート{n}／{tot}",
+    "troppe": "リストが多すぎて、この方法では渡せません。zipをダウンロードして、{{app}}で「ノートをここに持ってくる」を選び、続けてMicrosoft To Doを選んでください。",
+    "conAllegati": "添付ファイルを移せるのはzipだけです。zipをダウンロードして、{{app}}で「ノートをここに持ってくる」を選び、続けてMicrosoft To Doを選んでください。",
+    "googleTasto": "Googleでサインインしてリストを持っていく",
+    "googleTastoRiprendi": "再開",
+    "googleFinestra": "Googleのウィンドウが開きました。アカウントを選んで、タスクの作成を許可してください。",
+    "googleAvanti": "Google ToDo リストに移しています：{tot}件中{fatte}件。ページは開いたままにしてください。",
+    "googleFatto": "完了：Google ToDo リストに{liste}、合計{tot}項目を移しました。",
+    "googleFermo": "中止しました。",
+    "googleRiprendi": "{tot}件中{fatte}件は移し終えています。再開すると続きから始まり、重複はできません。このページは開いたままにしてください。再読み込みすると、最初からやり直しになります。",
+    "permessoDato": "許可しました。組織のメンバーはサインインして、自分のリストを持ち出せます。",
+    "messaggio": "こんにちは。Microsoft To Doが2027年6月30日で終了します。一緒に使っていたリストは{liste}です。この無料ページで自分の分のコピーを持ち出せます。どこで続けるかは、そのあと相談しましょう：{pagina}",
+    "messaggioAdmin": "お疲れさまです。Microsoft To Doが2027年6月30日に終了する前に、自分のリストを持ち出したいと考えています。{{app}}のツールが求める許可はTasks.Readひとつだけです。サインインした本人のタスクを読むだけで、何も変更しません。私たちのアカウントでは管理者の承認が必要です。こちらから承認できます：{permesso}\n\nツールと説明はこちら：{pagina}",
+    "errori": {
+      "rifiutato": "アクセスが許可されなかったため、リストは読み込んでいません。",
+      "amministratore": "この職場または学校アカウントでは、管理者の許可がないとリストを読み込めません。すぐ上に、管理者に送るメッセージを用意しています。",
+      "permessoNegato": "組織への許可は与えられませんでした。",
+      "accesso": "Microsoftへのサインインに失敗したか、有効期限が切れました。もう一度お試しください。",
+      "casella": "このMicrosoftアカウントには、読み込めるTo Doのリストがありません。別のアカウントでTo Doを使っている場合は、そちらでサインインしてください。",
+      "rete": "Microsoftに接続できません。通信環境を確認して、もう一度お試しください。",
+      "server": "Microsoftが正しく応答していません。数分後にもう一度お試しください。",
+      "richiesta": "Microsoftがリクエストを処理できませんでした。数分後にもう一度お試しください。",
+      "memoria": "このブラウザーでは、ページをまたいでサインイン情報を保持できません（データを遮断するプライベートウィンドウを使っているのかもしれません）。通常のウィンドウでお試しください。",
+      "troppo": "このブラウザーで扱うにはzipが大きすぎます。表とテキストをダウンロードするか、パソコンでもう一度お試しください。",
+      "finestra": "ブラウザーがGoogleのウィンドウをブロックしました。このサイトのポップアップを許可して、もう一度お試しください。",
+      "rifiutatoGoogle": "Googleの許可が得られなかったため、新しく作成したものはありません。",
+      "permessoGoogle": "タスクを作成する許可がありません。もう一度試して、Googleのウィンドウでその許可のチェックを入れたままにしてください。",
+      "accessoGoogle": "Googleへのサインインの有効期限が切れたか、失敗しました。",
+      "quotaGoogle": "本日はこのツールからのタスクをGoogleがこれ以上受け付けません。明日もう一度お試しください。Excelとカレンダーは今も使えます。",
+      "google": "Googleが正しく応答していません。数分後にもう一度お試しください。"
+    },
+    "separatore": ",",
+    "colonne": ["リスト", "タスク", "状態", "重要", "期限", "リマインダー", "繰り返し", "ステップ", "メモ", "カテゴリ", "作成日", "完了日", "リンク", "添付ファイル"],
+    "colonneListe": ["リスト", "未完了", "完了", "共有"],
+    "foglioAttivita": "タスク",
+    "foglioListe": "リスト",
+    "condivisaDaTe": "自分が共有",
+    "condivisaDaAltri": "ほかの人から共有",
+    "stati": { "notStarted": "未着手", "inProgress": "進行中", "completed": "完了", "waitingOnOthers": "待機中", "deferred": "延期" },
+    "si": "はい",
+    "ripete": { "daily": ["毎日", "{n}日ごと"], "weekly": ["毎週", "{n}週間ごと"], "absoluteMonthly": ["毎月", "{n}か月ごと"], "relativeMonthly": ["毎月", "{n}か月ごと"], "absoluteYearly": ["毎年", "{n}年ごと"], "relativeYearly": ["毎年", "{n}年ごと"] },
+    "giorni": { "monday": "月", "tuesday": "火", "wednesday": "水", "thursday": "木", "friday": "金", "saturday": "土", "sunday": "日" },
+    "posti": { "first": "第1", "second": "第2", "third": "第3", "fourth": "第4", "last": "最終" },
+    "senzaNome": "名前のないリスト",
+    "senzaTitolo": "タイトルのないタスク",
+    "vuota": "空のリスト",
+    "scadenza": "期限",
+    "promemoria": "リマインダー",
+    "siRipete": "繰り返し",
+    "importante": "重要",
+    "allegatiRimasti": "添付ファイル（完全なコピーに収録）：",
+    "allegatoIgnoto": "添付ファイル（Microsoftから名前を取得できません）",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "microsoft-to-do-lists",
+    "nomeCsv": "lists.csv",
+    "nomeMd": "lists.md",
+    "esempio": [
+      { "nome": "家のこと", "condivisa": true, "attivita": [
+        { "titolo": "買い物", "tra": 1, "ora": "18:00", "passi": ["パン", "牛乳", "コーヒー"], "importante": true },
+        { "titolo": "家賃を払う", "tra": 5, "ogni": "absoluteMonthly", "nota": "共同口座から振り込み。" },
+        { "titolo": "古紙を出す", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "水道業者に電話する", "fatta": true }
+      ] },
+      { "nome": "仕事", "attivita": [
+        { "titolo": "会議の準備", "tra": 3, "ora": "09:00", "passi": ["今月の数字", "議題"] },
+        { "titolo": "陽子さんに返信する" }
+      ] },
+      { "nome": "読みたい本", "attivita": [
+        { "titolo": "吾輩は猫である" },
+        { "titolo": "雪国" }
+      ] }
+    ]
+  }</script>
+</main>

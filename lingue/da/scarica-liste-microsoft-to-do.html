@@ -1,0 +1,325 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">Gratis værktøj</span>
+      <h1>Dine lister fra Microsoft To Do – derhen, hvor du vil have dem.</h1>
+      <p>Til Excel, din kalender, {{#google}}Google Huskeliste, {{/google}}Apples Påmindelser eller {{app}}. Det er gratis, og du skal ikke installere noget.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft har meddelt</a>, at To Do-appsene lukkes den 30. juni 2027.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="Tag dine lister med">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">Log ind med den konto, du bruger til To Do</p>
+          <p class="tenue">Microsofts side åbnes. Du siger ja og kommer selv tilbage hertil.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Log ind med Microsoft</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Hent også de vedhæftede filer (tager længere tid)</label>
+          <button type="button" class="trasloco-testo" data-esempio>Se først, hvordan det virker, med eksempellister</button>
+          <p class="lettore-garanzia"><b>Dine lister går fra Microsoft til din browser.</b> Siden beder kun Microsoft om én tilladelse, nemlig at læse dine opgaver, og gør det hele klar her: de går ikke gennem vores server. <a href="#controlla">Sådan kan du tjekke det</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Det beder Microsoft dig om</summary>
+              <p>Appens navn, {{app}}, og kun én tilladelse: at læse dine opgaver. Ingen mail, kontakter eller filer og intet, der kan ændre listerne.</p>
+              <p>Ved siden af navnet kan der stå „ikke bekræftet“. Det skriver Microsoft, når dem, der har lavet appen, ikke er tilmeldt Microsofts program for partnervirksomheder.</p>
+            </details>
+            <details data-lavoro>
+              <summary>Har du en arbejds- eller skolekonto?</summary>
+              <p>Så er det den, der administrerer kontiene, der bestemmer, og som regel skal vedkommende give tilladelse én gang for alle. Bliver du stoppet, når du logger ind, så send vedkommende denne besked.</p>
+              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Besked til den, der administrerer kontiene" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>Kopiér beskeden</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="Læste lister" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>Stop</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">Her er dine lister.</h2>
+          <p class="tenue" data-riassunto></p>
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Log ind med Microsoft</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. Hvilke vil du have med?</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. Hvor skal de hen?</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>alt på sin plads</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>eller Google Sheets</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>Kalender</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Huskeliste</b><small>med trinene</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Påmindelser</b><small>fra Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+              <p>Lister, trin, forfaldsdatoer, påmindelser, gentagelser og noter kommer på plads igen, både på computeren og på telefonen. {{app}} åbnes i browseren: du opretter en{{#gratis}} gratis{{/gratis}} konto eller logger ind på din egen, ser, hvad der kommer med, og bekræfter.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Tag listerne med til {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Log ind med Microsoft</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>Download zip-filen</button>
+              <p class="piccolo tenue" data-solo-vere>Listerne går til {{app}} inde i denne browser og forlader den ikke. Hvis du ikke henter dem, sletter {{app}} dem, første gang det åbnes efter to timer. Når du bekræfter, gemmes noterne på din {{app}}-konto.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>En fil med én opgave pr. række: forfaldsdatoer og påmindelser er rigtige datoer, og filtrene er allerede slået til. Listerne står på det andet ark. Filen kan også åbnes i Google Sheets, LibreOffice og Numbers.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Download til Excel (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>Hver uafsluttet opgave med en forfaldsdato eller påmindelse bliver til en aftale, og dem, der gentages, bliver ved med at gentages. Noter, trin og links står i beskrivelsen.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">Download kalenderen (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google Kalender</b> kan kun læse filen på en computer: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=da" rel="noopener">sådan gør du, i Googles hjælp</a>.</li>
+                <li><b>Apples Kalender:</b> åbn den downloadede fil, og vælg, hvilken kalender den skal ind i.</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/da-dk/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">sådan gør du, i Microsofts hjælp</a>.</li>
+              </ul>
+              <p class="piccolo tenue">Det er en god idé at lave en ny kalender kun til dem: fortryder du, sletter du den, og din egen er, som den var.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>Lister, opgaver, trin, noter, forfaldsdatoer og flueben kommer med i samme rækkefølge. Google Huskeliste gemmer dagen, men ikke klokkeslættet, og gentagelser skal sættes op igen i hånden: klokkeslæt og gentagelse står skrevet i noterne.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Log ind med Google, og tag listerne med</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Log ind med Microsoft</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Opgaver overført til Google" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>Stop</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Åbn Google Huskeliste</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>Listerne går fra din browser til Google uden at komme forbi os. Har du allerede en liste med samme navn, bliver den ikke rørt: den nye kommer til at hedde “… (To Do)”.</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>Påmindelser kan ikke åbne nogen form for fil, så her må du kopiere og sætte ind, én liste ad gangen.</p>
+              <p class="lettore-avviso">Sådan virker det på Mac fra macOS 27. På iPhone og med ældre systemer bliver alle linjerne i én påmindelse.</p>
+              <ol class="trasloco-passi">
+                <li>Opret en liste med samme navn i Påmindelser, og start en ny påmindelse i den.</li>
+                <li>Tryk på “Kopiér” ud for listen herunder.</li>
+                <li>Gå tilbage til Påmindelser, og sæt ind i den nye påmindelse: hver linje bliver til en påmindelse.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>Forfaldsdatoer, klokkeslæt og gentagelser står skrevet ved siden af titlen, og noterne kommer ikke med. Har du brug for datoer, der giver besked, tager filen til Apples Kalender dem alle med på én gang.</p>
+              <p class="piccolo tenue">Microsoft har også selv en vej: føj kontoen til din iPhone, så dukker opgaverne op i Påmindelser. De ligger dog stadig på Microsoft-kontoen: vil du beholde dem efter lukningen, skal du flytte dem til en liste, der er din egen. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Microsofts vejledning, på engelsk</a></p>
+            </div>
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>Delte du dem med nogen?</h3>
+            <p>Disse var delte: <b data-condivise-nomi></b>. Ingen fil kan tage personerne med: I henter hver jeres kopi og deler dem så igen det nye sted. Send denne besked til dem, der brugte listerne sammen med dig.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="Besked til dem, du delte lister med" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>Kopiér beskeden</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>Send</button>
+            </div>
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>Gem også en komplet kopi</h3>
+            <p>Alle lister med alt, hvad Microsoft giver om hver opgave, også de fuldførte og de vedhæftede filer. Det koster et klik, og om et år er du måske glad for at have den.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>Komplet kopi (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>Regneark (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>Tekst (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>Start forfra med en anden konto</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">Hvad kommer med, og hvorhen</h2>
+        <p>Hvert program gemmer noget forskelligt. Her kan du se, hvad der bliver tilbage af dine opgaver i hvert af dem.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">Hvad</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">Kalender</th>{{#google}}<th scope="col">Google Huskeliste</th>{{/google}}<th scope="col">Apples Påmindelser</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lister</th><td class="si">ja</td><td>i en kolonne</td><td>i beskrivelsen</td>{{#google}}<td class="si">ja</td>{{/google}}<td>én ad gangen</td></tr>
+            <tr><th scope="row">Forfaldsdato</th><td class="si">ja</td><td class="si">ja</td><td class="si">ja</td>{{#google}}<td>dagen, uden tid</td>{{/google}}<td>skrevet i titlen</td></tr>
+            <tr><th scope="row">Påmindelse med tid</th><td class="si">ja</td><td>dato og tid</td><td class="si">ja, til rette tid</td>{{#google}}<td>skrevet i noterne</td>{{/google}}<td>skrevet i titlen</td></tr>
+            <tr><th scope="row">Gentagelser</th><td class="si">ja</td><td>skrevet ud</td><td class="si">ja</td>{{#google}}<td>skrevet i noterne</td>{{/google}}<td>skrevet i titlen</td></tr>
+            <tr><th scope="row">Trin</th><td class="si">ja, med flueben</td><td>i en kolonne</td><td>i beskrivelsen</td>{{#google}}<td class="si">ja, med flueben</td>{{/google}}<td>på egne linjer</td></tr>
+            <tr><th scope="row">Noter</th><td class="si">ja</td><td class="si">ja</td><td>i beskrivelsen</td>{{#google}}<td class="si">ja</td>{{/google}}<td class="no">nej</td></tr>
+            <tr><th scope="row">Vigtig</th><td class="si">ja</td><td class="si">ja</td><td>i beskrivelsen</td>{{#google}}<td>skrevet i noterne</td>{{/google}}<td>skrevet i titlen</td></tr>
+            <tr><th scope="row">Opgaver uden dato</th><td class="si">ja</td><td class="si">ja</td><td class="no">nej</td>{{#google}}<td class="si">ja</td>{{/google}}<td class="si">ja</td></tr>
+            <tr><th scope="row">Fuldførte opgaver</th><td class="si">ja</td><td class="si">ja</td><td class="no">nej</td>{{#google}}<td class="si">ja</td>{{/google}}<td class="no">nej</td></tr>
+            <tr><th scope="row">Vedhæftede filer</th><td class="si">ja</td><td>navnet</td><td>navnet</td>{{#google}}<td>navnet</td>{{/google}}<td class="no">nej</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">“Min dag”, listegrupper, din egen rækkefølge og navnet på den, en opgave er tildelt til, kommer ikke med nogen steder: Microsoft giver dem ikke til nogen app.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">Leder du efter et nyt sted til dine gøremål?</h2>
+      <p>{{app}} er dette websteds{{#gratis}} gratis{{/gratis}} program: lister og forfaldsdatoer, huskesedler på skrivebordet og påmindelser, du skriver, som du taler. På computeren virker det også uden internet, og du kan bruge det i browseren og på telefonen.</p>
+      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">Ofte stillede spørgsmål</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>Går mine lister gennem jeres server?</summary>
+          <div class="risposta">
+            <p>Ikke når de læses, og filerne gøres klar. Din browser henter dem direkte hos Microsoft og arbejder her. Sidens kode kan kun oprette forbindelse til <code>login.microsoftonline.com</code> og <code>graph.microsoft.com</code>{{#google}} og til <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code>, hvis du vælger Google Huskeliste{{/google}}: det er sidens <code>connect-src</code>-regel, og browseren håndhæver den. Koden er offentlig: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">læs den på GitHub</a>.</p>
+            <p>Vælger du {{app}}, kommer listerne ind på din konto, når du bekræfter, ligesom alle andre noter, du skriver der.</p>
+            <p>Du kan selv se efter: tryk på F12, åbn fanen Netværk, og følg forespørgslerne, mens siden læser listerne.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Hvad kan siden gøre med min konto?</summary>
+          <div class="risposta"><p>Kun læse opgaverne i To Do: den kan hverken ændre eller slette dem, og den kan ikke se din mail, dine kontakter eller dine filer. Af dine mails ser den kun dem, du har markeret med flag, sådan som To Do viser dem. Adgangen bliver i denne fane, indtil læsningen er færdig, og så smides den væk. Du kan altid fjerne tilladelsen på din Microsoft-konto: på <code>microsoft.com/consent</code> for personlige konti og på <code>myapps.microsoft.com</code> for arbejds- eller skolekonti.</p></div>
+        </details>
+        <details>
+          <summary>Er der en grænse for antallet af opgaver?</summary>
+          <div class="risposta"><p>Ikke når du læser og downloader dem, og der er ikke noget at betale. Med mange tusinde opgaver tager læsningen nogle minutter, fordi Microsoft udleverer dem lidt ad gangen: lad siden stå åben. {{app}} tager op til 20.000 ad gangen: har du flere, så vælg først en del af listerne og derefter resten.</p></div>
+        </details>
+        <details>
+          <summary>Der mangler nogle vedhæftede filer.</summary>
+          <div class="risposta"><p>Vedhæftede filer på over 25 MB, dem ud over 1 GB i alt og dem, Microsoft ikke giver lov til at læse, bliver, hvor de er: download dem fra To Do. I den komplette kopi står deres navne.</p></div>
+        </details>
+        <details>
+          <summary>Virker det på telefonen?</summary>
+          <div class="risposta"><p>Ja, i alle nyere browsere. Til Google Kalender skal du bruge en computer, for Google importerer ikke filer på telefonen.</p></div>
+        </details>
+        <details>
+          <summary>Kommer Microsoft ikke med sin egen måde at eksportere på?</summary>
+          <div class="risposta"><p>Microsoft har lovet en inden den 30. juni 2027 uden at sige hvornår eller i hvilket format. Du kan vente på den, hvis du vil: denne side er til dem, der vil have listerne med nu eller have dem direkte over i et andet program.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "da-DK",
+    "entro": "Logger ind hos Microsoft…",
+    "leggo": "Læser listerne: {fatte} af {liste}",
+    "aspetto": "Microsoft beder os vente: jeg fortsætter selv om {n} sekunder.",
+    "attivita": "{n} opgaver",
+    "attivitaUno": "1 opgave",
+    "allegati": "{n} vedhæftede filer",
+    "allegatiUno": "1 vedhæftet fil",
+    "liste": "{n} lister",
+    "listeUno": "1 liste",
+    "saltati": "{n} vedhæftede filer blev hos Microsoft (for store eller kan ikke læses): deres navne står i filerne.",
+    "saltatiUno": "1 vedhæftet fil blev hos Microsoft (for stor eller kan ikke læses): navnet står i filerne.",
+    "mancate": "Microsoft lod os ikke læse disse lister, så de mangler her: {liste}.",
+    "corte": "{n} meget lange noter kommer over i forkortet form: i den komplette kopi er de hele.",
+    "corteUno": "1 meget lang note kommer over i forkortet form: i den komplette kopi er den hel.",
+    "annullato": "Læsningen er stoppet. Du kan starte igen, når du vil.",
+    "sonoFinte": "Det her er eksempellister, ikke dine. Du kan downloade filerne og åbne dem.", "titoloFinte": "Sådan ser listerne ud.", "scaricato": "Downloadet: {nome}. Du finder filen under overførsler på denne enhed.", "tuttoFatto": "Der er ikke mere at gøre på de valgte lister: vælg andre, eller tag også de fuldførte opgaver med.",
+    "condivisa": "delt",
+    "daFareFatte": "{a} at gøre, {b} fuldført",
+    "fatteAnche": "Tag også de fuldførte opgaver med ({n})",
+    "tutte": "Vælg alle",
+    "nessuna": "Fravælg alle",
+    "porti": "Du tager {liste}, {attivita} med.",
+    "sceltaVuota": "Vælg mindst én liste.",
+    "copia": "Kopiér",
+    "copiato": "Kopieret",
+    "nonCopiato": "Ikke kopieret: markér teksten, og kopiér den",
+    "icsNiente": "Ingen af de valgte opgaver har en forfaldsdato eller påmindelse: der ville ikke komme noget i kalenderen.",
+    "icsSenza": "{n} opgaver har ingen dato og kommer ikke i kalenderen: tag dem også med i Excel.",
+    "icsSenzaUno": "1 opgave har ingen dato og kommer ikke i kalenderen: tag den også med i Excel.",
+    "parte": "Del {n} af {tot}",
+    "troppe": "Dine lister er for mange til at blive overført på denne måde. Download zip-filen, vælg “Tag dine noter med” i {{app}}, og vælg derefter Microsoft To Do.",
+    "conAllegati": "Vedhæftede filer kommer kun med i zip-filen: download den, vælg “Tag dine noter med” i {{app}}, og vælg derefter Microsoft To Do.",
+    "googleTasto": "Log ind med Google, og tag listerne med",
+    "googleTastoRiprendi": "Fortsæt",
+    "googleFinestra": "Googles vindue er åbnet: vælg kontoen, og giv tilladelse til at oprette opgaverne.",
+    "googleAvanti": "Overfører til Google Huskeliste: {fatte} af {tot}. Lad siden stå åben.",
+    "googleFatto": "Færdig: {liste} i Google Huskeliste, {tot} punkter i alt.",
+    "googleFermo": "Stoppet.",
+    "googleRiprendi": "{fatte} af {tot} er allerede kommet over: når du fortsætter, går det videre derfra, uden dubletter. Lad denne side stå åben: hvis du genindlæser den, begynder det hele forfra.",
+    "permessoDato": "Tilladelsen er givet: nu kan folk i din organisation logge ind og tage deres lister med.",
+    "messaggio": "Hej! Microsoft To Do lukker den 30. juni 2027, og vi har brugt disse lister sammen: {liste}. Med denne gratis side kan du hente din egen kopi, og så finder vi ud af, hvor vi fortsætter: {pagina}",
+    "messaggioAdmin": "Hej, jeg vil gerne have mine lister fra Microsoft To Do med, inden det lukker den 30. juni 2027. Værktøjet {{app}} beder kun om én tilladelse, Tasks.Read: det læser opgaverne for den, der logger ind, og ændrer ingenting. For vores konti skal en administrator godkende det, her: {permesso}\n\nVærktøjet, med forklaringer: {pagina}",
+    "errori": {
+      "rifiutato": "Du sagde nej til adgangen: listerne blev ikke læst.",
+      "amministratore": "Denne arbejds- eller skolekonto giver ikke lov til at læse listerne uden tilladelse fra den, der administrerer den. Lige herover ligger en færdig besked, du kan sende til vedkommende.",
+      "permessoNegato": "Tilladelsen for organisationen blev ikke givet.",
+      "accesso": "Login hos Microsoft mislykkedes eller er udløbet. Prøv igen.",
+      "casella": "Denne Microsoft-konto har ingen To Do-lister at læse. Bruger du To Do med en anden konto, så log ind med den.",
+      "rete": "Jeg kan ikke få forbindelse til Microsoft. Tjek din internetforbindelse, og prøv igen.",
+      "server": "Microsoft svarer ikke, som det skal. Prøv igen om et par minutter.",
+      "richiesta": "Microsoft forstod ikke forespørgslen. Prøv igen om et par minutter.",
+      "memoria": "Browseren vil ikke huske dit login fra den ene side til den næste (måske er du i et privat vindue, hvor data er blokeret). Prøv igen i et almindeligt vindue.",
+      "troppo": "Zip-filen er for stor til denne browser. Download regnearket og teksten, eller prøv igen fra en computer.",
+      "finestra": "Browseren blokerede Googles vindue. Tillad pop op-vinduer for dette websted, og prøv igen.",
+      "rifiutatoGoogle": "Google gav ikke tilladelse: der er ikke oprettet noget nyt.",
+      "permessoGoogle": "Tilladelsen til at oprette opgaver mangler: prøv igen, og lad fluebenet ved den tilladelse stå i Googles vindue.",
+      "accessoGoogle": "Login hos Google er udløbet eller mislykkedes.",
+      "quotaGoogle": "Google tager ikke imod flere opgaver fra dette værktøj i dag. Prøv igen i morgen; Excel og kalenderen virker i mellemtiden.",
+      "google": "Google svarer ikke, som det skal. Prøv igen om et par minutter."
+    },
+    "separatore": ";",
+    "colonne": ["Liste", "Opgave", "Status", "Vigtig", "Forfaldsdato", "Påmindelse", "Gentages", "Trin", "Noter", "Kategorier", "Oprettet", "Fuldført", "Links", "Vedhæftede filer"],
+    "colonneListe": ["Liste", "At gøre", "Fuldført", "Delt"],
+    "foglioAttivita": "Opgaver",
+    "foglioListe": "Lister",
+    "condivisaDaTe": "Delt af dig",
+    "condivisaDaAltri": "Delt med dig",
+    "stati": { "notStarted": "At gøre", "inProgress": "I gang", "completed": "Fuldført", "waitingOnOthers": "Afventer", "deferred": "Udskudt" },
+    "si": "Ja",
+    "ripete": { "daily": ["hver dag", "hver {n}. dag"], "weekly": ["hver uge", "hver {n}. uge"], "absoluteMonthly": ["hver måned", "hver {n}. måned"], "relativeMonthly": ["hver måned", "hver {n}. måned"], "absoluteYearly": ["hvert år", "hvert {n}. år"], "relativeYearly": ["hvert år", "hvert {n}. år"] },
+    "giorni": { "monday": "man", "tuesday": "tir", "wednesday": "ons", "thursday": "tor", "friday": "fre", "saturday": "lør", "sunday": "søn" },
+    "posti": { "first": "første", "second": "anden", "third": "tredje", "fourth": "fjerde", "last": "sidste" },
+    "senzaNome": "Liste uden navn",
+    "senzaTitolo": "Opgave uden titel",
+    "vuota": "Tom liste",
+    "scadenza": "forfalder",
+    "promemoria": "påmindelse",
+    "siRipete": "gentages",
+    "importante": "vigtig",
+    "allegatiRimasti": "Vedhæftede filer, i den komplette kopi:",
+    "allegatoIgnoto": "vedhæftet fil (Microsoft oplyser ikke navnet)",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "microsoft-to-do-lister",
+    "nomeCsv": "lister.csv",
+    "nomeMd": "lister.md",
+    "esempio": [
+      { "nome": "Hjemme", "condivisa": true, "attivita": [
+        { "titolo": "Købe ind", "tra": 1, "ora": "18:00", "passi": ["Rugbrød", "Mælk", "Kaffe"], "importante": true },
+        { "titolo": "Betale husleje", "tra": 5, "ogni": "absoluteMonthly", "nota": "Overførsel fra fælleskontoen." },
+        { "titolo": "Sætte pap og papir ud", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "Ringe til vvs-manden", "fatta": true }
+      ] },
+      { "nome": "Arbejde", "attivita": [
+        { "titolo": "Forberede mødet", "tra": 3, "ora": "09:00", "passi": ["Månedens tal", "Dagsorden"] },
+        { "titolo": "Svare Mette" }
+      ] },
+      { "nome": "Bøger, jeg vil læse", "attivita": [
+        { "titolo": "Frøken Smillas fornemmelse for sne" },
+        { "titolo": "Den afrikanske farm" }
+      ] }
+    ]
+  }</script>
+</main>

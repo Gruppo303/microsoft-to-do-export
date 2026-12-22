@@ -1,0 +1,477 @@
+/* Il trasloco da Microsoft To Do (/scarica-liste-microsoft-to-do e le pagine sorelle).
+   Colori, forme e spazi vengono da sito.css; qui c'è solo ciò che ha questa pagina. */
+.trasloco .lettore-zona {
+  gap: 12px;
+}
+/* Cinque destinazioni in fila chiedono più posto del testo. */
+.contenitore.trasloco-largo {
+  max-width: 940px;
+}
+.trasloco-largo .lettore-zona,
+.trasloco-largo .lettore-stato {
+  max-width: 712px;
+  margin-inline: auto;
+}
+.trasloco-largo .lettore-pulsanti {
+  justify-content: flex-start;
+}
+.trasloco-largo .lettore-pulsanti > * {
+  flex: 0 1 auto;
+}
+.trasloco-testo {
+  min-height: 44px;
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: var(--giallo-inchiostro);
+  font: 600 1rem/1.3 var(--font);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.trasloco-testo:hover {
+  color: var(--inchiostro);
+}
+.trasloco-dubbi {
+  width: 100%;
+  margin-top: 12px;
+  border-top: 1px solid var(--bordo);
+  text-align: start;
+}
+.trasloco-dubbi details {
+  border-bottom: 1px solid var(--bordo);
+}
+.trasloco-dubbi details:last-child {
+  border-bottom: 0;
+}
+.trasloco-dubbi summary {
+  padding: 14px 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.trasloco-dubbi p {
+  margin: 0 4px 12px;
+}
+.trasloco-dubbi .secondario {
+  margin: 0 4px 16px;
+}
+.trasloco-messaggio {
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--bordo-forte);
+  border-radius: 12px;
+  background: var(--sfondo);
+  color: var(--inchiostro);
+  font: 1rem/1.5 var(--font);
+  resize: vertical;
+  field-sizing: content;
+}
+.trasloco-messaggio:focus {
+  outline: 3px solid var(--anello);
+  outline-offset: 1px;
+}
+.trasloco-avanza {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin: 12px 0;
+  appearance: none;
+  border: 0;
+  border-radius: 5px;
+  background: var(--carta);
+  overflow: hidden;
+}
+.trasloco-avanza::-webkit-progress-bar {
+  background: var(--carta);
+}
+.trasloco-avanza::-webkit-progress-value {
+  border-radius: 5px;
+  background: var(--giallo);
+  transition: width 0.3s var(--curva);
+}
+.trasloco-avanza::-moz-progress-bar {
+  border-radius: 5px;
+  background: var(--giallo);
+}
+.trasloco [hidden] {
+  display: none;
+}
+/* I rimandi nel testo si riconoscono come rimandi, e il punto dopo non va a capo da solo. */
+main p .collegamento,
+main li .collegamento {
+  display: inline;
+  color: var(--giallo-inchiostro);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+main p .collegamento:hover,
+main li .collegamento:hover {
+  color: var(--inchiostro);
+}
+h1:lang(ja) {
+  word-break: auto-phrase;
+}
+.trasloco .lettore-garanzia {
+  margin: 8px 0 0;
+  font-size: 1rem;
+  text-align: start;
+}
+.trasloco-finte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.trasloco-finte span {
+  flex: 1 1 260px;
+}
+.trasloco-fatto {
+  color: var(--verde);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.trasloco-pannello h4 {
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+}
+
+/* Le liste lette: quali e dove. */
+.trasloco-esito {
+  margin-top: 0;
+  /* La testata fissa non copre il titolo quando la pagina ci arriva. */
+  scroll-margin-top: 96px;
+  padding: 28px;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio-grande);
+  background: var(--foglio);
+  box-shadow: var(--ombra-2);
+}
+.trasloco-esito .lettore-riassunto {
+  margin-bottom: 4px;
+}
+.trasloco-esito > p {
+  margin: 0;
+}
+.trasloco-esito > .lettore-avviso {
+  margin-top: 16px;
+}
+.trasloco-passo {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--bordo);
+}
+.trasloco-passo h3 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+.trasloco-passo p {
+  margin: 0 0 12px;
+}
+.trasloco-testa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.trasloco-testa h3 {
+  margin: 0;
+}
+.trasloco-elenco {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 6px 12px;
+  max-height: 344px;
+  margin: 8px -8px 12px;
+  padding: 0 8px;
+  overflow-y: auto;
+}
+.trasloco .trasloco-lista {
+  display: flex;
+  margin: 0;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--sfondo);
+  cursor: pointer;
+}
+.trasloco-lista:hover {
+  background: var(--carta);
+}
+.trasloco-lista:focus-within {
+  outline: 3px solid var(--anello);
+  outline-offset: -1px;
+}
+.trasloco-lista input,
+.trasloco-fatte input,
+.trasloco .lettore-zona input[type='checkbox'] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--inchiostro);
+}
+.trasloco .lettore-zona label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 1rem;
+  text-align: start;
+  cursor: pointer;
+}
+.trasloco-nome {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trasloco-segno {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--nota-azzurra);
+  font-size: 0.8125rem;
+}
+.trasloco-conto {
+  flex: none;
+  min-width: 1.5em;
+  color: var(--inchiostro-2);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.trasloco-fatte {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+.trasloco-mete {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+.trasloco-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 112px;
+  padding: 14px;
+  border: 1.5px solid var(--bordo-forte);
+  border-radius: 14px;
+  background: var(--foglio);
+  color: var(--inchiostro);
+  font: 1rem/1.3 var(--font);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.trasloco-meta svg {
+  width: 24px;
+  height: 24px;
+  color: var(--giallo-inchiostro);
+}
+.trasloco-meta b {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.trasloco-meta small {
+  color: var(--inchiostro-2);
+  font-size: 0.8125rem;
+}
+.trasloco-meta:hover {
+  border-color: var(--inchiostro-2);
+}
+.trasloco-meta[aria-pressed='true'] {
+  border-color: var(--inchiostro);
+  background: var(--giallo-tenue);
+  box-shadow: 0 0 0 1px var(--inchiostro);
+}
+.trasloco-pannello {
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--sfondo);
+}
+.trasloco-pannello > :last-child {
+  margin-bottom: 0;
+}
+.trasloco-pannello > .pulsante,
+.trasloco-pannello > .secondario {
+  margin: 4px 0 16px;
+}
+.trasloco-pannello .pulsante[aria-disabled='true'],
+.trasloco-pannello .pulsante:disabled {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+.trasloco-pannello .punti {
+  margin: 16px 0;
+}
+.trasloco-pannello .lettore-pulsanti {
+  margin: 12px 0;
+}
+.trasloco-pannello .lettore-pulsanti:empty {
+  display: none;
+}
+
+/* Promemoria di Apple: i passi, e le liste con il loro «Copia». */
+.trasloco-passi {
+  margin: 0 0 16px;
+  padding-inline-start: 1.4em;
+}
+.trasloco-passi li {
+  margin: 6px 0;
+}
+.trasloco-copie {
+  max-height: 344px;
+  margin: 0 0 16px;
+  padding: 0 14px;
+  border: 1px solid var(--bordo);
+  border-radius: 12px;
+  background: var(--foglio);
+  list-style: none;
+  overflow-y: auto;
+}
+.trasloco-copie:empty {
+  display: none;
+}
+.trasloco-copie li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 0;
+}
+.trasloco-copie li + li {
+  border-top: 1px solid var(--bordo);
+}
+.trasloco-copie .trasloco-nome {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.trasloco-copie .secondario {
+  flex: none;
+  min-width: 104px;
+  margin: 0;
+  justify-content: center;
+}
+
+/* Che cosa arriva, e dove. */
+.trasloco-tabella {
+  overflow-x: auto;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio-grande);
+  /* Un'ombra a destra finché c'è altro da scorrere: il primo sfondo la copre arrivati in fondo. */
+  background:
+    linear-gradient(to left, var(--foglio) 40%, transparent) right / 56px 100% no-repeat local,
+    linear-gradient(to left, rgb(0 0 0 / 0.16), transparent) right / 22px 100% no-repeat scroll,
+    var(--foglio);
+}
+.trasloco-tabella + p {
+  margin-top: 16px;
+}
+.trasloco-tabella table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.trasloco-tabella th,
+.trasloco-tabella td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--bordo);
+  text-align: start;
+  vertical-align: top;
+}
+.trasloco-tabella thead th {
+  background: var(--carta);
+  font-weight: 700;
+}
+.trasloco-tabella tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--foglio);
+  font-weight: 600;
+}
+.trasloco-tabella thead th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+}
+.trasloco-tabella tr:last-child > * {
+  border-bottom: 0;
+}
+.trasloco-tabella .si {
+  color: var(--verde);
+  font-weight: 600;
+}
+.trasloco-tabella .no {
+  color: var(--inchiostro-3);
+}
+
+@media (max-width: 640px) {
+  .pagina-titolo {
+    padding-block: 28px 12px;
+  }
+  .trasloco-tabella table {
+    min-width: 700px;
+    font-size: 0.9375rem;
+  }
+  .trasloco-tabella th,
+  .trasloco-tabella td {
+    padding: 12px 10px;
+  }
+  .trasloco-tabella tbody th {
+    min-width: 112px;
+    max-width: 128px;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .trasloco-copie .trasloco-conto {
+    display: none;
+  }
+  .trasloco-esito {
+    padding: 20px 16px;
+  }
+  .trasloco .lettore-zona {
+    padding: 28px 16px;
+  }
+  .trasloco-mete {
+    grid-template-columns: 1fr 1fr;
+  }
+  .trasloco-meta:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .trasloco-largo .lettore-pulsanti > * {
+    flex: 1 1 auto;
+  }
+  .trasloco-meta {
+    min-height: 104px;
+  }
+  .trasloco-pannello {
+    padding: 16px;
+  }
+  .trasloco-pannello > .pulsante,
+  .trasloco-pannello > .secondario {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trasloco-avanza::-webkit-progress-value,
+  .trasloco-meta {
+    transition: none;
+  }
+}

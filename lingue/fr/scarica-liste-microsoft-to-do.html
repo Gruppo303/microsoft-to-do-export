@@ -1,0 +1,325 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">Outil gratuit</span>
+      <h1>Vos listes Microsoft To Do, là où vous voulez.</h1>
+      <p>Dans Excel, dans votre agenda, {{#google}}dans Google Tasks, {{/google}}dans Rappels d’Apple ou dans {{app}}. C’est gratuit et il n’y a rien à installer.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft a annoncé</a> que les applications To Do seront retirées le 30 juin 2027.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="Emportez vos listes">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">Connectez-vous avec le compte que vous utilisez pour To Do</p>
+          <p class="tenue">La page de Microsoft s’ouvre : vous dites oui et vous revenez ici automatiquement.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Se connecter avec Microsoft</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Récupérer aussi les pièces jointes (c’est plus long)</label>
+          <button type="button" class="trasloco-testo" data-esempio>Voir d’abord comment ça marche, avec des listes d’exemple</button>
+          <p class="lettore-garanzia"><b>Vos listes vont de Microsoft à votre navigateur.</b> La page demande à Microsoft une seule autorisation, lire vos tâches, et prépare tout ici : elles ne passent pas par notre serveur. <a href="#controlla">Comment le vérifier</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Ce que Microsoft vous demande</summary>
+              <p>Le nom de l’application, {{app}}, et une seule autorisation : lire vos tâches. Ni e-mails, ni contacts, ni fichiers, et rien qui puisse modifier vos listes.</p>
+              <p>À côté du nom, il peut être écrit « Non vérifié ». Microsoft l’ajoute quand l’auteur de l’application n’est pas inscrit à son programme pour les entreprises partenaires.</p>
+            </details>
+            <details data-lavoro>
+              <summary>C’est un compte professionnel ou scolaire ?</summary>
+              <p>Dans ce cas, c’est la personne qui gère les comptes qui décide, et elle doit en général donner l’autorisation une fois pour tout le monde. Si vous êtes bloqué à la connexion, envoyez-lui ce message.</p>
+              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Message pour la personne qui gère les comptes" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>Copier le message</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="Listes lues" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>Arrêter</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">Voici vos listes.</h2>
+          <p class="tenue" data-riassunto></p>
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Se connecter avec Microsoft</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. Lesquelles emporter</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. Où les emporter</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>tout à sa place</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>ou Google Sheets</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>Agenda</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Tasks</b><small>avec les étapes</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Rappels</b><small>d’Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+              <p>Listes, étapes, échéances, rappels, répétitions et notes retrouvent leur place, sur l’ordinateur et sur le téléphone. {{app}} s’ouvre dans le navigateur : vous créez un compte{{#gratis}} gratuit{{/gratis}} ou vous vous connectez au vôtre, vous regardez ce qui arrive et vous confirmez.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Emporter les listes dans {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Se connecter avec Microsoft</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>Télécharger le zip</button>
+              <p class="piccolo tenue" data-solo-vere>Les listes passent à {{app}} dans ce navigateur, sans en sortir. Si vous ne les importez pas, {{app}} les efface à sa première ouverture après deux heures. Quand vous confirmez, les notes sont enregistrées dans votre compte {{app}}.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>Un fichier avec une tâche par ligne : les échéances et les rappels sont de vraies dates, et les filtres sont déjà activés. La deuxième feuille contient les listes. Il s’ouvre aussi avec Google Sheets, LibreOffice et Numbers.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Télécharger pour Excel (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>Chaque tâche à faire qui a une échéance ou un rappel devient un événement, et celles qui se répètent continuent de se répéter. Les notes, les étapes et les liens sont dans la description.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">Télécharger le calendrier (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google Agenda</b> ne lit le fichier que depuis un ordinateur : <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=fr" rel="noopener">la marche à suivre, dans l’aide de Google</a>.</li>
+                <li><b>Calendrier d’Apple :</b> ouvrez le fichier téléchargé et choisissez dans quel calendrier le mettre.</li>
+                <li><b>Outlook :</b> <a class="collegamento" href="https://support.microsoft.com/fr-fr/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">la marche à suivre, dans l’aide de Microsoft</a>.</li>
+              </ul>
+              <p class="piccolo tenue">Mieux vaut créer un nouvel agenda, réservé à ces tâches : si vous changez d’avis, vous le supprimez et le vôtre reste comme avant.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>Les listes, les tâches, les étapes, les notes, les échéances et les cases cochées arrivent dans le même ordre. Google Tasks garde le jour mais pas l’heure, et les répétitions sont à recréer à la main : vous trouverez l’heure et la répétition écrites dans les notes.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Se connecter avec Google et emporter les listes</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Se connecter avec Microsoft</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Tâches envoyées dans Google" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>Arrêter</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Ouvrir Google Tasks</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>Les listes vont de votre navigateur à Google sans passer par nous. Si vous avez déjà une liste du même nom, elle n’est pas touchée : la nouvelle s’appelle « … (To Do) ».</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>Rappels n’ouvre aucun type de fichier : ici, on copie et on colle, une liste à la fois.</p>
+              <p class="lettore-avviso">Cela fonctionne ainsi sur Mac, à partir de macOS 27. Sur iPhone et avec les systèmes précédents, toutes les lignes restent dans un seul rappel.</p>
+              <ol class="trasloco-passi">
+                <li>Dans Rappels, créez une liste du même nom et, à l’intérieur, un nouveau rappel.</li>
+                <li>Ci-dessous, cliquez sur « Copier » à côté de la liste.</li>
+                <li>Revenez dans Rappels, collez dans le nouveau rappel et chaque ligne devient un rappel.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>Les échéances, les heures et les répétitions restent écrites à côté du titre, et les notes ne suivent pas. S’il vous faut des dates qui vous alertent, le fichier pour le Calendrier d’Apple les apporte toutes d’un coup.</p>
+              <p class="piccolo tenue">Microsoft propose aussi une solution : vous ajoutez le compte à votre iPhone et les tâches apparaissent dans Rappels. Elles restent toutefois dans le compte Microsoft : pour les garder après la fermeture, il faut les déplacer dans une liste à vous. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Le guide de Microsoft, en anglais</a></p>
+            </div>
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>Vous les partagiez avec quelqu’un ?</h3>
+            <p>Ces listes étaient partagées : <b data-condivise-nomi></b>. Aucun fichier ne peut emporter les personnes avec lui : chacun récupère sa copie, puis vous les partagez de nouveau au nouvel endroit. Envoyez ce message à ceux qui les utilisaient avec vous.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="Message pour les personnes avec qui vous partagiez les listes" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>Copier le message</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>Envoyer</button>
+            </div>
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>Gardez aussi une copie complète</h3>
+            <p>Toutes vos listes avec tout ce que Microsoft fournit pour chaque tâche, y compris les tâches terminées et les pièces jointes. Cela prend un clic, et dans un an vous serez peut-être content de l’avoir.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>Copie complète (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>Tableau (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>Texte (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>Recommencer avec un autre compte</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">Ce qui arrive, et où</h2>
+        <p>Chaque programme conserve des choses différentes. Voici ce qui reste de vos tâches dans chacun.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">Quoi</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">Agenda</th>{{#google}}<th scope="col">Google Tasks</th>{{/google}}<th scope="col">Rappels d’Apple</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Listes</th><td class="si">oui</td><td>dans une colonne</td><td>dans la description</td>{{#google}}<td class="si">oui</td>{{/google}}<td>une par une</td></tr>
+            <tr><th scope="row">Échéance</th><td class="si">oui</td><td class="si">oui</td><td class="si">oui</td>{{#google}}<td>le jour, sans l’heure</td>{{/google}}<td>écrite dans le titre</td></tr>
+            <tr><th scope="row">Rappel avec l’heure</th><td class="si">oui</td><td>date et heure</td><td class="si">oui, à la bonne heure</td>{{#google}}<td>écrit dans les notes</td>{{/google}}<td>écrit dans le titre</td></tr>
+            <tr><th scope="row">Répétitions</th><td class="si">oui</td><td>écrites</td><td class="si">oui</td>{{#google}}<td>écrites dans les notes</td>{{/google}}<td>écrites dans le titre</td></tr>
+            <tr><th scope="row">Étapes</th><td class="si">oui, avec les coches</td><td>dans une colonne</td><td>dans la description</td>{{#google}}<td class="si">oui, avec les coches</td>{{/google}}<td>sur des lignes à part</td></tr>
+            <tr><th scope="row">Notes</th><td class="si">oui</td><td class="si">oui</td><td>dans la description</td>{{#google}}<td class="si">oui</td>{{/google}}<td class="no">non</td></tr>
+            <tr><th scope="row">Important</th><td class="si">oui</td><td class="si">oui</td><td>dans la description</td>{{#google}}<td>écrit dans les notes</td>{{/google}}<td>écrit dans le titre</td></tr>
+            <tr><th scope="row">Tâches sans date</th><td class="si">oui</td><td class="si">oui</td><td class="no">non</td>{{#google}}<td class="si">oui</td>{{/google}}<td class="si">oui</td></tr>
+            <tr><th scope="row">Tâches terminées</th><td class="si">oui</td><td class="si">oui</td><td class="no">non</td>{{#google}}<td class="si">oui</td>{{/google}}<td class="no">non</td></tr>
+            <tr><th scope="row">Pièces jointes</th><td class="si">oui</td><td>le nom</td><td>le nom</td>{{#google}}<td>le nom</td>{{/google}}<td class="no">non</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">« Ma journée », les groupes de listes, votre classement manuel et le nom de la personne à qui une tâche est attribuée sont laissés de côté partout : Microsoft ne les donne à aucune application.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">Si vous cherchez un nouvel endroit pour vos tâches</h2>
+      <p>{{app}} est le programme{{#gratis}} gratuit{{/gratis}} de ce site : listes et échéances, pense-bêtes sur le bureau, rappels écrits comme on parle. Sur l’ordinateur, il marche aussi sans internet, et vous pouvez l’utiliser dans le navigateur et sur le téléphone.</p>
+      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">Questions fréquentes</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>Mes listes passent-elles par votre serveur ?</summary>
+          <div class="risposta">
+            <p>Pour les lire et préparer les fichiers, non. Le navigateur les demande directement à Microsoft et travaille ici. Le code de la page ne peut se connecter qu’à <code>login.microsoftonline.com</code> et <code>graph.microsoft.com</code>{{#google}}, et à <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code> si vous choisissez Google Tasks{{/google}} : c’est la règle <code>connect-src</code> de la page, et le navigateur la fait respecter. Le code est public : <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">lisez-le sur GitHub</a>.</p>
+            <p>Si vous choisissez {{app}}, les listes entrent dans votre compte quand vous confirmez, comme n’importe quelle note que vous y écrivez.</p>
+            <p>Vous pouvez le vérifier vous-même : appuyez sur F12, ouvrez l’onglet réseau et suivez les requêtes pendant que la page lit les listes.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Que peut faire la page avec mon compte ?</summary>
+          <div class="risposta"><p>Seulement lire vos tâches To Do : elle ne peut ni les modifier ni les supprimer, et elle ne voit ni vos e-mails, ni vos contacts, ni vos fichiers. De vos e-mails, elle ne voit que ceux que vous avez marqués d’un indicateur, tels que To Do les affiche. L’accès reste dans cet onglet jusqu’à la fin de la lecture, puis il est supprimé. Vous pouvez retirer l’autorisation quand vous voulez depuis votre compte Microsoft : sur <code>microsoft.com/consent</code> pour les comptes personnels, sur <code>myapps.microsoft.com</code> pour les comptes professionnels ou scolaires.</p></div>
+        </details>
+        <details>
+          <summary>Le nombre de tâches est-il limité ?</summary>
+          <div class="risposta"><p>Pas pour les lire et les télécharger, et il n’y a rien à payer. Avec plusieurs milliers de tâches, la lecture prend quelques minutes, car Microsoft les fournit petit à petit : laissez la page ouverte. {{app}} en accepte jusqu’à 20 000 à la fois : si vous en avez plus, choisissez d’abord une partie des listes, puis les autres.</p></div>
+        </details>
+        <details>
+          <summary>Il manque des pièces jointes.</summary>
+          <div class="risposta"><p>Les pièces jointes de plus de 25 Mo, celles qui dépassent 1 Go au total et celles que Microsoft ne laisse pas lire restent là-bas : téléchargez-les depuis To Do. La copie complète indique leur nom.</p></div>
+        </details>
+        <details>
+          <summary>Est-ce que ça marche sur téléphone ?</summary>
+          <div class="risposta"><p>Oui, dans n’importe quel navigateur récent. Pour Google Agenda, il faut un ordinateur, car Google n’importe pas de fichiers depuis un téléphone.</p></div>
+        </details>
+        <details>
+          <summary>Microsoft ne proposera-t-il pas son propre moyen d’exporter ?</summary>
+          <div class="risposta"><p>Microsoft en a promis un avant le 30 juin 2027, sans dire quand ni dans quel format. Vous pouvez l’attendre si vous préférez : cette page est faite pour ceux qui veulent récupérer leurs listes dès maintenant, ou les mettre tout de suite dans un autre programme.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "fr-FR",
+    "entro": "Connexion à Microsoft…",
+    "leggo": "Lecture des listes : {fatte} sur {liste}",
+    "aspetto": "Microsoft demande de patienter : je reprends automatiquement dans {n} secondes.",
+    "attivita": "{n} tâches",
+    "attivitaUno": "1 tâche",
+    "allegati": "{n} pièces jointes",
+    "allegatiUno": "1 pièce jointe",
+    "liste": "{n} listes",
+    "listeUno": "1 liste",
+    "saltati": "{n} pièces jointes sont restées chez Microsoft (trop volumineuses ou illisibles) : les fichiers indiquent leur nom.",
+    "saltatiUno": "1 pièce jointe est restée chez Microsoft (trop volumineuse ou illisible) : les fichiers indiquent son nom.",
+    "mancate": "Microsoft n’a pas laissé lire ces listes, elles manquent ici : {liste}.",
+    "corte": "{n} notes très longues arrivent raccourcies : la copie complète les contient en entier.",
+    "corteUno": "1 note très longue arrive raccourcie : la copie complète la contient en entier.",
+    "annullato": "Lecture arrêtée. Vous pouvez recommencer quand vous voulez.",
+    "sonoFinte": "Ce sont des listes d’exemple, pas les vôtres. Vous pouvez télécharger les fichiers et les ouvrir.", "titoloFinte": "Voici à quoi ressemblent les listes.", "scaricato": "Téléchargé : {nome}. Vous le trouverez dans les téléchargements de cet appareil.", "tuttoFatto": "Il ne reste rien à faire dans les listes choisies : choisissez-en d’autres ou cochez aussi les tâches terminées.",
+    "condivisa": "partagée",
+    "daFareFatte": "{a} à faire, {b} terminées",
+    "fatteAnche": "Emporter aussi les tâches terminées ({n})",
+    "tutte": "Tout sélectionner",
+    "nessuna": "Tout désélectionner",
+    "porti": "Vous emportez {liste}, {attivita}.",
+    "sceltaVuota": "Choisissez au moins une liste.",
+    "copia": "Copier",
+    "copiato": "Copié",
+    "nonCopiato": "Non copié : sélectionnez le texte et copiez-le",
+    "icsNiente": "Aucune des tâches choisies n’a d’échéance ni de rappel : rien n’arriverait dans l’agenda.",
+    "icsSenza": "{n} tâches n’ont pas de date et n’entrent pas dans l’agenda : prenez-les aussi dans Excel.",
+    "icsSenzaUno": "1 tâche n’a pas de date et n’entre pas dans l’agenda : prenez-la aussi dans Excel.",
+    "parte": "Partie {n} sur {tot}",
+    "troppe": "Vous avez trop de listes pour les faire passer ainsi. Téléchargez le zip : dans {{app}}, choisissez « Apportez vos notes », puis Microsoft To Do.",
+    "conAllegati": "Les pièces jointes ne passent qu’avec le zip : téléchargez-le et, dans {{app}}, choisissez « Apportez vos notes », puis Microsoft To Do.",
+    "googleTasto": "Se connecter avec Google et emporter les listes",
+    "googleTastoRiprendi": "Reprendre",
+    "googleFinestra": "La fenêtre de Google s’est ouverte : choisissez le compte et autorisez la création des tâches.",
+    "googleAvanti": "Envoi dans Google Tasks : {fatte} sur {tot}. Laissez la page ouverte.",
+    "googleFatto": "Terminé : {liste} dans Google Tasks, {tot} éléments en tout.",
+    "googleFermo": "Arrêté.",
+    "googleRiprendi": "{fatte} sur {tot} sont déjà arrivés : quand vous reprendrez, l’envoi repartira de là, sans doublons. Laissez cette page ouverte : si vous la rechargez, tout recommence depuis le début.",
+    "permessoDato": "Autorisation donnée : les membres de votre organisation peuvent maintenant se connecter et emporter leurs listes.",
+    "messaggio": "Bonjour ! Microsoft To Do ferme le 30 juin 2027, et nous utilisions ces listes ensemble : {liste}. Avec cette page gratuite, vous pouvez récupérer votre copie, puis nous déciderons où continuer : {pagina}",
+    "messaggioAdmin": "Bonjour, je voudrais récupérer mes listes Microsoft To Do avant la fermeture, le 30 juin 2027. L’outil {{app}} demande une seule autorisation, Tasks.Read : il lit les tâches de la personne qui se connecte et ne modifie rien. Pour nos comptes, un administrateur doit l’autoriser, ici : {permesso}\n\nL’outil, avec les explications : {pagina}",
+    "errori": {
+      "rifiutato": "Vous avez refusé la connexion : les listes n’ont pas été lues.",
+      "amministratore": "Ce compte professionnel ou scolaire ne permet pas de lire les listes sans l’autorisation de la personne qui le gère. Un message prêt à lui envoyer se trouve juste au-dessus.",
+      "permessoNegato": "L’autorisation pour l’organisation n’a pas été donnée.",
+      "accesso": "La connexion à Microsoft a échoué ou a expiré. Réessayez.",
+      "casella": "Ce compte Microsoft n’a aucune liste To Do à lire. Si vous utilisez To Do avec un autre compte, connectez-vous avec celui-là.",
+      "rete": "Je n’arrive pas à joindre Microsoft. Vérifiez la connexion et réessayez.",
+      "server": "Microsoft ne répond pas comme il faut. Réessayez dans quelques minutes.",
+      "richiesta": "Microsoft n’a pas compris la demande. Réessayez dans quelques minutes.",
+      "memoria": "Le navigateur ne permet pas de mémoriser la connexion d’une page à l’autre (vous êtes peut-être dans une fenêtre privée qui bloque les données). Réessayez dans une fenêtre normale.",
+      "troppo": "Le zip est trop volumineux pour ce navigateur. Téléchargez le tableau et le texte, ou réessayez depuis un ordinateur.",
+      "finestra": "Le navigateur a bloqué la fenêtre de Google. Autorisez les fenêtres pop-up pour ce site et réessayez.",
+      "rifiutatoGoogle": "Google n’a pas donné l’autorisation : rien de nouveau n’a été créé.",
+      "permessoGoogle": "Il manque l’autorisation de créer les tâches : réessayez et, dans la fenêtre de Google, laissez cette case cochée.",
+      "accessoGoogle": "La connexion à Google a expiré ou a échoué.",
+      "quotaGoogle": "Pour aujourd’hui, Google n’accepte plus de tâches venant de cet outil. Réessayez demain ; en attendant, Excel et l’agenda fonctionnent.",
+      "google": "Google ne répond pas comme il faut. Réessayez dans quelques minutes."
+    },
+    "separatore": ";",
+    "colonne": ["Liste", "Tâche", "État", "Important", "Échéance", "Rappel", "Se répète", "Étapes", "Notes", "Catégories", "Créée le", "Terminée le", "Liens", "Pièces jointes"],
+    "colonneListe": ["Liste", "À faire", "Terminées", "Partagée"],
+    "foglioAttivita": "Tâches",
+    "foglioListe": "Listes",
+    "condivisaDaTe": "Partagée par vous",
+    "condivisaDaAltri": "Partagée avec vous",
+    "stati": { "notStarted": "À faire", "inProgress": "En cours", "completed": "Terminée", "waitingOnOthers": "En attente", "deferred": "Reportée" },
+    "si": "Oui",
+    "ripete": { "daily": ["tous les jours", "tous les {n} jours"], "weekly": ["toutes les semaines", "toutes les {n} semaines"], "absoluteMonthly": ["tous les mois", "tous les {n} mois"], "relativeMonthly": ["tous les mois", "tous les {n} mois"], "absoluteYearly": ["tous les ans", "tous les {n} ans"], "relativeYearly": ["tous les ans", "tous les {n} ans"] },
+    "giorni": { "monday": "lun.", "tuesday": "mar.", "wednesday": "mer.", "thursday": "jeu.", "friday": "ven.", "saturday": "sam.", "sunday": "dim." },
+    "posti": { "first": "premier", "second": "deuxième", "third": "troisième", "fourth": "quatrième", "last": "dernier" },
+    "senzaNome": "Liste sans nom",
+    "senzaTitolo": "Tâche sans titre",
+    "vuota": "Liste vide",
+    "scadenza": "échéance le",
+    "promemoria": "rappel",
+    "siRipete": "se répète",
+    "importante": "important",
+    "allegatiRimasti": "Pièces jointes, dans la copie complète :",
+    "allegatoIgnoto": "pièce jointe (Microsoft ne donne pas son nom)",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "listes-microsoft-to-do",
+    "nomeCsv": "listes.csv",
+    "nomeMd": "listes.md",
+    "esempio": [
+      { "nome": "Maison", "condivisa": true, "attivita": [
+        { "titolo": "Faire les courses", "tra": 1, "ora": "18:00", "passi": ["Pain", "Lait", "Café"], "importante": true },
+        { "titolo": "Payer le loyer", "tra": 5, "ogni": "absoluteMonthly", "nota": "Virement depuis le compte commun." },
+        { "titolo": "Sortir le bac à papier", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "Appeler le plombier", "fatta": true }
+      ] },
+      { "nome": "Travail", "attivita": [
+        { "titolo": "Préparer la réunion", "tra": 3, "ora": "09:00", "passi": ["Chiffres du mois", "Ordre du jour"] },
+        { "titolo": "Répondre à Camille" }
+      ] },
+      { "nome": "Livres à lire", "attivita": [
+        { "titolo": "Bonjour tristesse" },
+        { "titolo": "La Place" }
+      ] }
+    ]
+  }</script>
+</main>

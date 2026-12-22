@@ -1,0 +1,325 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">Nástroj zdarma</span>
+      <h1>Vaše seznamy z Microsoft To Do tam, kam chcete.</h1>
+      <p>Do Excelu, do kalendáře, {{#google}}do Úkolů Google, {{/google}}do Připomínek od Applu nebo do {{app}}. Je to zdarma a nic se neinstaluje.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft oznámil</a>, že aplikace To Do skončí 30. června 2027.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="Vezměte si své seznamy s sebou">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">Přihlaste se účtem, se kterým používáte To Do</p>
+          <p class="tenue">Otevře se stránka Microsoftu: udělíte souhlas a vrátíte se automaticky sem.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Přihlásit se přes Microsoft</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Stáhnout i přílohy (potrvá to déle)</label>
+          <button type="button" class="trasloco-testo" data-esempio>Nejdřív se na ukázkových seznamech podívejte, jak to funguje</button>
+          <p class="lettore-garanzia"><b>Seznamy jdou od Microsoftu rovnou do vašeho prohlížeče.</b> Stránka žádá Microsoft o jediné oprávnění, číst vaše úkoly, a všechno připraví tady: přes náš server seznamy neprocházejí. <a href="#controlla">Jak si to ověřit</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>O co vás Microsoft požádá</summary>
+              <p>Uvidíte název aplikace, {{app}}, a jediné oprávnění: čtení vašich úkolů. Žádnou poštu, kontakty ani soubory a nic, čím by se daly seznamy měnit.</p>
+              <p>Vedle názvu může být napsáno „neověřeno“. Microsoft to tam uvádí, když tvůrce aplikace není přihlášený do jeho programu pro partnerské firmy.</p>
+            </details>
+            <details data-lavoro>
+              <summary>Máte pracovní nebo školní účet?</summary>
+              <p>Tam rozhoduje ten, kdo účty spravuje, a obvykle musí dát souhlas jednou pro všechny. Pokud vás přihlášení zastaví, pošlete mu tuto zprávu.</p>
+              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Zpráva pro správce účtů" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>Zkopírovat zprávu</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="Přečtené seznamy" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>Zastavit</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">Tady jsou vaše seznamy.</h2>
+          <p class="tenue" data-riassunto></p>
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Přihlásit se přes Microsoft</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. Které přenést</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. Kam je přenést</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>všechno na svém místě</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>nebo Tabulky Google</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>Kalendář</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Úkoly Google</b><small>s kroky</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Připomínky</b><small>od Applu</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+              <p>Seznamy, kroky, termíny, připomenutí, opakování i poznámky se vrátí na své místo, v počítači i v telefonu. V prohlížeči se otevře {{app}}: založíte si {{#gratis}}bezplatný {{/gratis}}účet nebo se přihlásíte ke svému, zkontrolujete, co přibude, a potvrdíte.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Přenést seznamy do {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Přihlásit se přes Microsoft</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>Stáhnout zip</button>
+              <p class="piccolo tenue" data-solo-vere>Seznamy přejdou do {{app}} uvnitř tohoto prohlížeče a neopustí ho. Pokud je nepřenesete, {{app}} je smaže při prvním otevření po dvou hodinách. Po potvrzení se poznámky uloží do vašeho účtu {{app}}.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>Jeden soubor s jedním úkolem na každém řádku: termíny a připomenutí jsou skutečná data a filtry jsou už zapnuté. Na druhém listu jsou seznamy. Otevřete ho i v Tabulkách Google, LibreOffice a Numbers.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Stáhnout pro Excel (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>Z každého nedokončeného úkolu s termínem nebo připomenutím se stane událost a opakované úkoly se opakují dál. Poznámky, kroky a odkazy jsou v popisu.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">Stáhnout kalendář (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Kalendář Google</b> umí tento soubor načíst jen v počítači: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=cs" rel="noopener">jak na to, v nápovědě Googlu</a>.</li>
+                <li><b>Kalendář od Applu:</b> otevřete stažený soubor a vyberte, do kterého kalendáře ho přidat.</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/cs-cz/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">jak na to, v nápovědě Microsoftu</a>.</li>
+              </ul>
+              <p class="piccolo tenue">Vyplatí se založit nový kalendář jen pro tyto události: když si to rozmyslíte, smažete ho a ten váš zůstane, jak byl.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>Přenesou se seznamy, úkoly, kroky, poznámky, termíny i odškrtnutí, ve stejném pořadí. Úkoly Google uchovají den, ale ne čas, a opakování je potřeba nastavit ručně: čas a opakování najdete zapsané v poznámkách.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Přihlásit se přes Google a přenést seznamy</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Přihlásit se přes Microsoft</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Úkoly přenesené do Googlu" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>Zastavit</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Otevřít Úkoly Google</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>Seznamy jdou z vašeho prohlížeče do Googlu, aniž by prošly přes nás. Pokud už máte seznam se stejným názvem, zůstane beze změny: nový se bude jmenovat „… (To Do)“.</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>Připomínky neotevřou žádný soubor, takže tady se kopíruje a vkládá, po jednom seznamu.</p>
+              <p class="lettore-avviso">Takhle to funguje na Macu, od macOS 27. Na iPhonu a ve starších systémech zůstanou všechny řádky v jediné připomínce.</p>
+              <ol class="trasloco-passi">
+                <li>V Připomínkách vytvořte seznam se stejným názvem a v něm novou připomínku.</li>
+                <li>Tady níže stiskněte u seznamu „Kopírovat“.</li>
+                <li>Vraťte se do Připomínek, vložte text do nové připomínky a z každého řádku se stane samostatná připomínka.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>Termíny, časy a opakování zůstanou zapsané vedle názvu a poznámky se nepřenesou. Pokud potřebujete data s upozorněním, soubor pro Kalendář od Applu je přenese všechna najednou.</p>
+              <p class="piccolo tenue">Existuje i cesta od Microsoftu: přidáte účet do iPhonu a úkoly se objeví v Připomínkách. Zůstávají ale v účtu Microsoft: abyste o ně po ukončení To Do nepřišli, přesuňte je do vlastního seznamu. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Návod od Microsoftu, v angličtině</a></p>
+            </div>
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>Sdíleli jste je s někým?</h3>
+            <p>Tyto seznamy byly sdílené: <b data-condivise-nomi></b>. Lidi žádný soubor nepřenese: každý si odnese svou kopii a na novém místě je pak znovu nasdílíte. Pošlete tuto zprávu těm, kdo je používali s vámi.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="Zpráva pro ty, se kterými jste seznamy sdíleli" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>Zkopírovat zprávu</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>Odeslat</button>
+            </div>
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>Nechte si i úplnou kopii</h3>
+            <p>Všechny seznamy se vším, co Microsoft o každém úkolu poskytuje, včetně dokončených úkolů a příloh. Stojí to jedno kliknutí a za rok se vám může hodit.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>Úplná kopie (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>Tabulka (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>Text (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>Začít znovu s jiným účtem</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">Co se přenese a kam</h2>
+        <p>Každý program uchovává něco jiného. Tady je, co z vašich úkolů v kterém zůstane.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">Co</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">Kalendář</th>{{#google}}<th scope="col">Úkoly Google</th>{{/google}}<th scope="col">Připomínky od Applu</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Seznamy</th><td class="si">ano</td><td>ve sloupci</td><td>v popisu</td>{{#google}}<td class="si">ano</td>{{/google}}<td>po jednom</td></tr>
+            <tr><th scope="row">Termín</th><td class="si">ano</td><td class="si">ano</td><td class="si">ano</td>{{#google}}<td>den, bez času</td>{{/google}}<td>zapsaný v názvu</td></tr>
+            <tr><th scope="row">Připomenutí s časem</th><td class="si">ano</td><td>datum a čas</td><td class="si">ano, ve správný čas</td>{{#google}}<td>zapsané v poznámkách</td>{{/google}}<td>zapsané v názvu</td></tr>
+            <tr><th scope="row">Opakování</th><td class="si">ano</td><td>vypsané</td><td class="si">ano</td>{{#google}}<td>zapsané v poznámkách</td>{{/google}}<td>zapsané v názvu</td></tr>
+            <tr><th scope="row">Kroky</th><td class="si">ano, s odškrtnutím</td><td>ve sloupci</td><td>v popisu</td>{{#google}}<td class="si">ano, s odškrtnutím</td>{{/google}}<td>na samostatných řádcích</td></tr>
+            <tr><th scope="row">Poznámky</th><td class="si">ano</td><td class="si">ano</td><td>v popisu</td>{{#google}}<td class="si">ano</td>{{/google}}<td class="no">ne</td></tr>
+            <tr><th scope="row">Důležité</th><td class="si">ano</td><td class="si">ano</td><td>v popisu</td>{{#google}}<td>zapsané v poznámkách</td>{{/google}}<td>zapsané v názvu</td></tr>
+            <tr><th scope="row">Úkoly bez data</th><td class="si">ano</td><td class="si">ano</td><td class="no">ne</td>{{#google}}<td class="si">ano</td>{{/google}}<td class="si">ano</td></tr>
+            <tr><th scope="row">Dokončené úkoly</th><td class="si">ano</td><td class="si">ano</td><td class="no">ne</td>{{#google}}<td class="si">ano</td>{{/google}}<td class="no">ne</td></tr>
+            <tr><th scope="row">Přílohy</th><td class="si">ano</td><td>název</td><td>název</td>{{#google}}<td>název</td>{{/google}}<td class="no">ne</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">„Můj den“, skupiny seznamů, ruční řazení a jméno člověka, kterému je úkol přiřazený, se nepřenesou nikam: Microsoft je neposkytuje žádné aplikaci.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">Pokud hledáte nové místo pro své úkoly</h2>
+      <p>{{app}} je {{#gratis}}bezplatný {{/gratis}}program od tohoto webu: seznamy a termíny, lepicí poznámky na ploše, připomenutí psaná tak, jak se mluví. V počítači funguje i bez internetu a můžete ho používat také v prohlížeči a v telefonu.</p>
+      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">Časté otázky</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>Procházejí moje seznamy přes váš server?</summary>
+          <div class="risposta">
+            <p>Ne, ani při čtení, ani při přípravě souborů. Prohlížeč si je vyžádá přímo od Microsoftu a zpracuje je tady. Kód stránky se smí připojit jen k <code>login.microsoftonline.com</code> a <code>graph.microsoft.com</code>{{#google}}, a pokud zvolíte Úkoly Google, také k <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code>{{/google}}: to je pravidlo <code>connect-src</code> této stránky a na jeho dodržování dohlíží prohlížeč. Kód je veřejný: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">přečtěte si ho na GitHubu</a>.</p>
+            <p>Pokud zvolíte {{app}}, seznamy se po potvrzení uloží do vašeho účtu, stejně jako každá poznámka, kterou tam napíšete.</p>
+            <p>Můžete se podívat sami: stiskněte F12, otevřete kartu Síť a sledujte požadavky, zatímco stránka čte seznamy.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Co může stránka dělat s mým účtem?</summary>
+          <div class="risposta"><p>Jen číst úkoly z To Do: nemůže je měnit ani mazat a nevidí poštu, kontakty ani soubory. Z e-mailů vidí jen ty, které jste označili příznakem, tak jak je ukazuje To Do. Přístup zůstává v této kartě prohlížeče, dokud čtení neskončí, a pak se zahodí. Oprávnění můžete kdykoli odebrat ve svém účtu Microsoft: u osobních účtů na <code>microsoft.com/consent</code>, u pracovních nebo školních na <code>myapps.microsoft.com</code>.</p></div>
+        </details>
+        <details>
+          <summary>Je počet úkolů omezený?</summary>
+          <div class="risposta"><p>Při čtení a stahování ne a nic se neplatí. Při mnoha tisících úkolů trvá čtení několik minut, protože Microsoft je vydává po částech: nechte stránku otevřenou. Do {{app}} se jich najednou vejde až 20 000: pokud jich máte víc, vyberte nejdřív část seznamů a potom ostatní.</p></div>
+        </details>
+        <details>
+          <summary>Chybí některé přílohy.</summary>
+          <div class="risposta"><p>Přílohy větší než 25 MB, přílohy nad celkový limit 1 GB a ty, které Microsoft nedovolí přečíst, zůstávají tam: stáhněte si je z To Do. V úplné kopii najdete jejich názvy.</p></div>
+        </details>
+        <details>
+          <summary>Funguje to v telefonu?</summary>
+          <div class="risposta"><p>Ano, v každém aktuálním prohlížeči. Pro Kalendář Google je potřeba počítač, protože v telefonu Google soubory neimportuje.</p></div>
+        </details>
+        <details>
+          <summary>Nenabídne Microsoft vlastní způsob exportu?</summary>
+          <div class="risposta"><p>Slíbil ho před 30. červnem 2027, ale neřekl kdy ani v jakém formátu. Jestli chcete, můžete na něj počkat: tato stránka je pro ty, kdo si chtějí seznamy odnést hned, nebo je rovnou přenést do jiného programu.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "cs-CZ",
+    "entro": "Přihlašování k Microsoftu…",
+    "leggo": "Čtu seznamy: {fatte} z {liste}",
+    "aspetto": "Microsoft žádá o chvíli strpení: za {n} s budu sám pokračovat.",
+    "attivita": "{n} úkolů",
+    "attivitaUno": "1 úkol",
+    "attivitaPochi": "{n} úkoly", "allegati": "{n} příloh",
+    "allegatiUno": "1 příloha",
+    "allegatiPochi": "{n} přílohy", "liste": "{n} seznamů",
+    "listeUno": "1 seznam",
+    "listePochi": "{n} seznamy", "saltati": "{n} příloh zůstalo u Microsoftu (jsou příliš velké nebo je nelze přečíst): v souborech najdete jejich názvy.",
+    "saltatiUno": "1 příloha zůstala u Microsoftu (je příliš velká nebo ji nelze přečíst): v souborech najdete její název.",
+    "saltatiPochi": "{n} přílohy zůstaly u Microsoftu (jsou příliš velké nebo je nelze přečíst): v souborech najdete jejich názvy.", "mancate": "Microsoft nedovolil přečíst tyto seznamy, tady chybí: {liste}.",
+    "corte": "{n} velmi dlouhých poznámek dorazí zkráceně: celé jsou v úplné kopii.",
+    "corteUno": "1 velmi dlouhá poznámka dorazí zkráceně: celá je v úplné kopii.",
+    "cortePochi": "{n} velmi dlouhé poznámky dorazí zkráceně: celé jsou v úplné kopii.", "annullato": "Čtení zastaveno. Můžete začít znovu, kdykoli budete chtít.",
+    "sonoFinte": "Tohle jsou ukázkové seznamy, ne vaše. Soubory si můžete stáhnout a otevřít.", "titoloFinte": "Takhle seznamy vypadají.", "scaricato": "Staženo: {nome}. Najdete ho mezi staženými soubory v tomto zařízení.", "tuttoFatto": "Ve vybraných seznamech už není co dělat: vyberte jiné, nebo přidejte i dokončené úkoly.",
+    "condivisa": "sdílený",
+    "daFareFatte": "nedokončené: {a}, dokončené: {b}",
+    "fatteAnche": "Přenést i dokončené úkoly ({n})",
+    "tutte": "Vybrat všechny",
+    "nessuna": "Zrušit výběr",
+    "porti": "Přenášíte: {liste}, {attivita}.",
+    "sceltaVuota": "Vyberte aspoň jeden seznam.",
+    "copia": "Kopírovat",
+    "copiato": "Zkopírováno",
+    "nonCopiato": "Nezkopírováno: označte text a zkopírujte ho",
+    "icsNiente": "Žádný z vybraných úkolů nemá termín ani připomenutí: v kalendáři by se nic neobjevilo.",
+    "icsSenza": "{n} úkolů nemá datum a do kalendáře se nedostane: stáhněte si je i pro Excel.",
+    "icsSenzaUno": "1 úkol nemá datum a do kalendáře se nedostane: stáhněte si ho i pro Excel.",
+    "icsSenzaPochi": "{n} úkoly nemají datum a do kalendáře se nedostanou: stáhněte si je i pro Excel.", "parte": "Část {n} z {tot}",
+    "troppe": "Seznamů je na přenos tímto způsobem příliš mnoho. Stáhněte zip: v {{app}} zvolte „Přeneste sem své poznámky“ a pak Microsoft To Do.",
+    "conAllegati": "Přílohy se přenesou jen se zipem: stáhněte ho a v {{app}} zvolte „Přeneste sem své poznámky“ a pak Microsoft To Do.",
+    "googleTasto": "Přihlásit se přes Google a přenést seznamy",
+    "googleTastoRiprendi": "Pokračovat",
+    "googleFinestra": "Otevřelo se okno Googlu: vyberte účet a povolte vytváření úkolů.",
+    "googleAvanti": "Přenáším do Úkolů Google: {fatte} z {tot}. Nechte stránku otevřenou.",
+    "googleFatto": "Hotovo: {liste} v Úkolech Google, celkem položek: {tot}.",
+    "googleFermo": "Zastaveno.",
+    "googleRiprendi": "Už je přeneseno {fatte} z {tot}: po pokračování se naváže odtud, bez duplicit. Nechte tuto stránku otevřenou: když ji znovu načtete, začne se od začátku.",
+    "permessoDato": "Souhlas udělen: lidé z vaší organizace se teď mohou přihlásit a odnést si své seznamy.",
+    "messaggio": "Ahoj! Microsoft To Do 30. června 2027 končí a tyhle seznamy jsme používali společně: {liste}. Na této bezplatné stránce si stáhneš svou kopii a pak se domluvíme, kde budeme pokračovat: {pagina}",
+    "messaggioAdmin": "Dobrý den, chci si odnést své seznamy z Microsoft To Do, než 30. června 2027 skončí. Nástroj {{app}} žádá o jediné oprávnění, Tasks.Read: čte úkoly toho, kdo se přihlásí, a nic nemění. U našich účtů ho musí schválit správce, a to zde: {permesso}\n\nNástroj i s vysvětlením: {pagina}",
+    "errori": {
+      "rifiutato": "Přístup byl odmítnut: seznamy se nepřečetly.",
+      "amministratore": "Tento pracovní nebo školní účet nedovolí seznamy přečíst bez souhlasu správce. Nahoře je připravená zpráva, kterou mu můžete poslat.",
+      "permessoNegato": "Souhlas za organizaci nebyl udělen.",
+      "accesso": "Přihlášení k Microsoftu se nezdařilo nebo vypršelo. Zkuste to znovu.",
+      "casella": "V tomto účtu Microsoft nejsou žádné seznamy To Do k přečtení. Pokud používáte To Do s jiným účtem, přihlaste se jím.",
+      "rete": "Nedaří se mi spojit s Microsoftem. Zkontrolujte připojení a zkuste to znovu.",
+      "server": "Microsoft neodpovídá, jak by měl. Zkuste to znovu za několik minut.",
+      "richiesta": "Microsoft požadavku neporozuměl. Zkuste to znovu za několik minut.",
+      "memoria": "Prohlížeč nedovolí zapamatovat přihlášení mezi stránkami (možná jste v anonymním okně se zablokovanými daty). Zkuste to znovu v běžném okně.",
+      "troppo": "Zip je pro tento prohlížeč příliš velký. Stáhněte si tabulku a text, nebo to zkuste znovu v počítači.",
+      "finestra": "Prohlížeč zablokoval okno Googlu. Povolte tomuto webu vyskakovací okna a zkuste to znovu.",
+      "rifiutatoGoogle": "Google oprávnění neudělil: nic nového se nevytvořilo.",
+      "permessoGoogle": "Chybí oprávnění vytvářet úkoly: zkuste to znovu a v okně Googlu nechte toto oprávnění zaškrtnuté.",
+      "accessoGoogle": "Přihlášení ke Googlu vypršelo nebo se nezdařilo.",
+      "quotaGoogle": "Google dnes od tohoto nástroje další úkoly nepřijme. Zkuste to zítra; Excel a kalendář mezitím fungují.",
+      "google": "Google neodpovídá, jak by měl. Zkuste to znovu za několik minut."
+    },
+    "separatore": ";",
+    "colonne": ["Seznam", "Úkol", "Stav", "Důležité", "Termín", "Připomenutí", "Opakování", "Kroky", "Poznámky", "Kategorie", "Vytvořeno", "Dokončeno", "Odkazy", "Přílohy"],
+    "colonneListe": ["Seznam", "Nedokončené", "Dokončené", "Sdílený"],
+    "foglioAttivita": "Úkoly",
+    "foglioListe": "Seznamy",
+    "condivisaDaTe": "Sdílený vámi",
+    "condivisaDaAltri": "Sdílený s vámi",
+    "stati": { "notStarted": "Nezahájeno", "inProgress": "Probíhá", "completed": "Dokončeno", "waitingOnOthers": "Čeká se", "deferred": "Odloženo" },
+    "si": "Ano",
+    "ripete": { "daily": ["každý den", "každých {n} dní", "každé {n} dny"], "weekly": ["každý týden", "každých {n} týdnů", "každé {n} týdny"], "absoluteMonthly": ["každý měsíc", "každých {n} měsíců", "každé {n} měsíce"], "relativeMonthly": ["každý měsíc", "každých {n} měsíců", "každé {n} měsíce"], "absoluteYearly": ["každý rok", "každých {n} let", "každé {n} roky"], "relativeYearly": ["každý rok", "každých {n} let", "každé {n} roky"] },
+    "giorni": { "monday": "po", "tuesday": "út", "wednesday": "st", "thursday": "čt", "friday": "pá", "saturday": "so", "sunday": "ne" },
+    "posti": { "first": "první", "second": "druhý", "third": "třetí", "fourth": "čtvrtý", "last": "poslední" },
+    "senzaNome": "Seznam bez názvu",
+    "senzaTitolo": "Úkol bez názvu",
+    "vuota": "Prázdný seznam",
+    "scadenza": "termín:",
+    "promemoria": "připomenutí",
+    "siRipete": "opakuje se",
+    "importante": "důležité",
+    "allegatiRimasti": "Přílohy, v úplné kopii:",
+    "allegatoIgnoto": "příloha (Microsoft neposkytl její název)",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "seznamy-microsoft-to-do",
+    "nomeCsv": "seznamy.csv",
+    "nomeMd": "seznamy.md",
+    "esempio": [
+      { "nome": "Domácnost", "condivisa": true, "attivita": [
+        { "titolo": "Nakoupit", "tra": 1, "ora": "18:00", "passi": ["Chleba", "Mléko", "Káva"], "importante": true },
+        { "titolo": "Zaplatit nájem", "tra": 5, "ogni": "absoluteMonthly", "nota": "Převodem ze společného účtu." },
+        { "titolo": "Vynést papír", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "Zavolat instalatéra", "fatta": true }
+      ] },
+      { "nome": "Práce", "attivita": [
+        { "titolo": "Připravit poradu", "tra": 3, "ora": "09:00", "passi": ["Čísla za měsíc", "Program porady"] },
+        { "titolo": "Odpovědět Tereze" }
+      ] },
+      { "nome": "Knihy k přečtení", "attivita": [
+        { "titolo": "Válka s mloky" },
+        { "titolo": "Ostře sledované vlaky" }
+      ] }
+    ]
+  }</script>
+</main>

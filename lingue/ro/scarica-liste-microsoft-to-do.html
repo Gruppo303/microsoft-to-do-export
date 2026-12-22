@@ -1,0 +1,325 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">Instrument gratuit</span>
+      <h1>Listele tale din Microsoft To Do, unde vrei tu.</h1>
+      <p>În Excel, în calendar, {{#google}}în Google Tasks, {{/google}}în Mementouri de la Apple sau în {{app}}. E gratuit și nu instalezi nimic.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft a anunțat</a> că aplicațiile To Do se retrag pe 30 iunie 2027.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="Ia-ți listele cu tine">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">Intră cu contul pe care îl folosești în To Do</p>
+          <p class="tenue">Se deschide pagina de la Microsoft: spui da și te întorci aici automat.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Intră cu Microsoft</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Ia și atașamentele (durează mai mult)</label>
+          <button type="button" class="trasloco-testo" data-esempio>Vezi întâi cum merge, cu liste de exemplu</button>
+          <p class="lettore-garanzia"><b>Listele merg de la Microsoft direct în browserul tău.</b> Pagina îi cere Microsoft o singură permisiune, să îți citească sarcinile, și pregătește totul aici: nimic nu trece prin serverul nostru. <a href="#controlla">Cum verifici</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Ce îți cere Microsoft</summary>
+              <p>Numele aplicației, {{app}}, și o singură permisiune: să îți citească sarcinile. Fără e-mail, contacte sau fișiere și nimic care să poată schimba listele.</p>
+              <p>Lângă nume poate scrie „neverificat”. Microsoft pune asta când cel care a făcut aplicația nu e înscris în programul său pentru companii partenere.</p>
+            </details>
+            <details data-lavoro>
+              <summary>Ai un cont de serviciu sau de școală?</summary>
+              <p>Acolo decide cel care administrează conturile și de obicei trebuie să dea permisiunea o dată pentru toți. Dacă te oprește la intrare, trimite-i mesajul acesta.</p>
+              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Mesaj pentru administratorul conturilor" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>Copiază mesajul</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="Liste citite" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>Oprește</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">Iată listele tale.</h2>
+          <p class="tenue" data-riassunto></p>
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Intră cu Microsoft</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. Pe care le iei</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. Unde le duci</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>totul la locul lui</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>sau Foi de calcul Google</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>Calendar</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Tasks</b><small>cu pași cu tot</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Mementouri</b><small>de la Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+              <p>Listele, pașii, termenele, mementourile, repetările și notele ajung la locul lor, pe computer și pe telefon. {{app}} se deschide în browser: îți faci un cont{{#gratis}} gratuit{{/gratis}} sau intri în al tău, te uiți ce urmează să vină și confirmi.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Du listele în {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Intră cu Microsoft</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>Descarcă zipul</button>
+              <p class="piccolo tenue" data-solo-vere>Listele trec în {{app}} în interiorul acestui browser, fără să iasă din el. Dacă nu le aduci, {{app}} le șterge prima dată când se deschide după două ore. Când confirmi, notițele se salvează în contul tău {{app}}.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>Un fișier cu câte o sarcină pe rând: termenele și mementourile sunt date adevărate, iar filtrele sunt deja activate. În a doua foaie sunt listele. Se deschide și cu Foi de calcul Google, LibreOffice și Numbers.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Descarcă pentru Excel (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>Fiecare sarcină nefinalizată care are termen sau memento devine un eveniment, iar cele care se repetă continuă să se repete. Notele, pașii și linkurile sunt în descriere.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">Descarcă calendarul (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google Calendar</b> citește fișierul doar de pe computer: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=ro" rel="noopener">cum se face, în ghidul Google</a>.</li>
+                <li><b>Calendar de la Apple:</b> deschide fișierul descărcat și alege în ce calendar să-l pui.</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/ro-ro/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">cum se face, în ghidul Microsoft</a>.</li>
+              </ul>
+              <p class="piccolo tenue">E bine să faci un calendar nou, doar pentru ele: dacă te răzgândești, îl ștergi și al tău rămâne cum era.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>Ajung listele, sarcinile, pașii, notele, termenele și bifele, în aceeași ordine. Google Tasks păstrează ziua, dar nu și ora, iar repetările le setezi din nou de mână: ora și repetarea le găsești scrise în note.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Intră cu Google și du listele</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Intră cu Microsoft</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Sarcini duse în Google" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>Oprește</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Deschide Google Tasks</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>Listele merg din browserul tău la Google, fără să treacă pe la noi. Dacă ai deja o listă cu același nume, nu ne atingem de ea: cea nouă se numește „… (To Do)”.</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>Mementouri nu deschide niciun fel de fișier, așa că aici copiezi și lipești, câte o listă pe rând.</p>
+              <p class="lettore-avviso">Merge așa pe Mac, de la macOS 27. Pe iPhone și cu sistemele mai vechi, toate rândurile rămân într-un singur memento.</p>
+              <ol class="trasloco-passi">
+                <li>În Mementouri creează o listă cu același nume și, în ea, un memento nou.</li>
+                <li>Apasă mai jos „Copiază” lângă listă.</li>
+                <li>Întoarce-te în Mementouri, lipește în mementoul nou și fiecare rând devine un memento.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>Termenele, orele și repetările rămân scrise lângă titlu, iar notele nu trec. Dacă ai nevoie de date care să te anunțe, fișierul pentru Calendar de la Apple le aduce pe toate deodată.</p>
+              <p class="piccolo tenue">Mai există și calea Microsoft: adaugi contul pe iPhone și sarcinile apar în Mementouri. Ele rămân însă în contul Microsoft: ca să le păstrezi după închidere, mută-le într-o listă a ta. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Ghidul Microsoft, în engleză</a></p>
+            </div>
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>Le împărțeai cu cineva?</h3>
+            <p>Erau partajate: <b data-condivise-nomi></b>. Niciun fișier nu mută și oamenii: fiecare își ia copia lui, apoi le partajați din nou în locul nou. Trimite mesajul acesta celor care le foloseau cu tine.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="Mesaj pentru cei cu care împărțeai listele" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>Copiază mesajul</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>Trimite</button>
+            </div>
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>Păstrează și o copie completă</h3>
+            <p>Toate listele, cu tot ce dă Microsoft despre fiecare sarcină, inclusiv cele finalizate și atașamentele. Costă un clic, iar peste un an s-ar putea să o vrei.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>Copie completă (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>Tabel (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>Text (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>Începe din nou cu alt cont</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">Ce ajunge și unde</h2>
+        <p>Fiecare program păstrează alte lucruri. Iată ce rămâne din sarcinile tale în fiecare.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">Ce</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">Calendar</th>{{#google}}<th scope="col">Google Tasks</th>{{/google}}<th scope="col">Mementouri de la Apple</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Liste</th><td class="si">da</td><td>într-o coloană</td><td>în descriere</td>{{#google}}<td class="si">da</td>{{/google}}<td>una câte una</td></tr>
+            <tr><th scope="row">Termen</th><td class="si">da</td><td class="si">da</td><td class="si">da</td>{{#google}}<td>ziua, fără oră</td>{{/google}}<td>scris în titlu</td></tr>
+            <tr><th scope="row">Memento cu oră</th><td class="si">da</td><td>data și ora</td><td class="si">da, la ora corectă</td>{{#google}}<td>scris în note</td>{{/google}}<td>scris în titlu</td></tr>
+            <tr><th scope="row">Repetări</th><td class="si">da</td><td>scrise</td><td class="si">da</td>{{#google}}<td>scrise în note</td>{{/google}}<td>scrise în titlu</td></tr>
+            <tr><th scope="row">Pași</th><td class="si">da, cu bifele</td><td>într-o coloană</td><td>în descriere</td>{{#google}}<td class="si">da, cu bifele</td>{{/google}}<td>rânduri separate</td></tr>
+            <tr><th scope="row">Note</th><td class="si">da</td><td class="si">da</td><td>în descriere</td>{{#google}}<td class="si">da</td>{{/google}}<td class="no">nu</td></tr>
+            <tr><th scope="row">Important</th><td class="si">da</td><td class="si">da</td><td>în descriere</td>{{#google}}<td>scris în note</td>{{/google}}<td>scris în titlu</td></tr>
+            <tr><th scope="row">Sarcini fără dată</th><td class="si">da</td><td class="si">da</td><td class="no">nu</td>{{#google}}<td class="si">da</td>{{/google}}<td class="si">da</td></tr>
+            <tr><th scope="row">Sarcini finalizate</th><td class="si">da</td><td class="si">da</td><td class="no">nu</td>{{#google}}<td class="si">da</td>{{/google}}<td class="no">nu</td></tr>
+            <tr><th scope="row">Atașamente</th><td class="si">da</td><td>numele</td><td>numele</td>{{#google}}<td>numele</td>{{/google}}<td class="no">nu</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">„Ziua mea”, grupurile de liste, ordinea aranjată de tine și numele celui căruia îi e atribuită o sarcină nu ajung nicăieri: Microsoft nu le dă niciunei aplicații.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">Dacă îți cauți un loc nou pentru lucrurile de făcut</h2>
+      <p>{{app}} este programul de pe acest site{{#gratis}}, gratuit{{/gratis}}: liste și termene, notițe lipicioase pe desktop, mementouri scrise cum vorbești. Pe computer merge și fără internet și îl poți folosi din browser și de pe telefon.</p>
+      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">Întrebări frecvente</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>Listele mele trec prin serverul vostru?</summary>
+          <div class="risposta">
+            <p>Ca să le citim și să pregătim fișierele, nu. Browserul le cere direct de la Microsoft și lucrează aici. Codul paginii se poate conecta doar la <code>login.microsoftonline.com</code> și <code>graph.microsoft.com</code>{{#google}}, și la <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code> dacă alegi Google Tasks{{/google}}: e regula <code>connect-src</code> a paginii, iar browserul o aplică. Codul este public: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">citește-l pe GitHub</a>.</p>
+            <p>Dacă alegi {{app}}, listele intră în contul tău când confirmi, ca orice notiță pe care o scrii acolo.</p>
+            <p>Poți verifica și singur: apasă F12, deschide fila de rețea și urmărește cererile în timp ce pagina citește listele.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Ce poate face pagina cu contul meu?</summary>
+          <div class="risposta"><p>Doar să citească sarcinile din To Do: nu le poate modifica sau șterge și nu vede e-mailul, contactele sau fișierele. Dintre e-mailuri le vede doar pe cele pe care le-ai semnalizat, așa cum le arată To Do. Accesul rămâne în această filă până se termină citirea, apoi e aruncat. Permisiunea o retragi când vrei din contul Microsoft: pentru conturile personale de la <code>microsoft.com/consent</code>, pentru cele de serviciu sau de școală de la <code>myapps.microsoft.com</code>.</p></div>
+        </details>
+        <details>
+          <summary>Există o limită de sarcini?</summary>
+          <div class="risposta"><p>Pentru citire și descărcare nu, și nu ai nimic de plătit. Cu multe mii de sarcini, citirea durează câteva minute, pentru că Microsoft le dă puțin câte puțin: lasă pagina deschisă. În {{app}} intră până la 20.000 o dată: dacă ai mai multe, alege întâi o parte din liste și apoi restul.</p></div>
+        </details>
+        <details>
+          <summary>Lipsesc atașamente.</summary>
+          <div class="risposta"><p>Atașamentele mai mari de 25 MB, cele care depășesc 1 GB în total și cele pe care Microsoft nu le lasă citite rămân acolo: descarcă-le din To Do. În copia completă le găsești numele.</p></div>
+        </details>
+        <details>
+          <summary>Merge de pe telefon?</summary>
+          <div class="risposta"><p>Da, în orice browser recent. Pentru Google Calendar îți trebuie un computer, pentru că de pe telefon Google nu importă fișiere.</p></div>
+        </details>
+        <details>
+          <summary>Nu va oferi Microsoft un mod propriu de export?</summary>
+          <div class="risposta"><p>L-a promis până la 30 iunie 2027, fără să spună când sau în ce format. Dacă preferi, îl poți aștepta: pagina asta e pentru cine vrea să-și ia listele acum sau să le ducă direct în alt program.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "ro-RO",
+    "entro": "Intru în Microsoft…",
+    "leggo": "Citesc listele: {fatte} din {liste}",
+    "aspetto": "Microsoft cere să așteptăm: reîncep singur după {n} s.",
+    "attivita": "sarcini: {n}",
+    "attivitaUno": "1 sarcină",
+    "allegati": "atașamente: {n}",
+    "allegatiUno": "1 atașament",
+    "liste": "liste: {n}",
+    "listeUno": "1 listă",
+    "saltati": "Atașamente rămase la Microsoft (prea mari sau imposibil de citit): {n}. Numele lor sunt în fișiere.",
+    "saltatiUno": "1 atașament a rămas la Microsoft (prea mare sau imposibil de citit): numele lui e în fișiere.",
+    "mancate": "Microsoft nu a lăsat să fie citite aceste liste, aici lipsesc: {liste}.",
+    "corte": "Note foarte lungi care ajung scurtate: {n}. Întregi sunt în copia completă.",
+    "corteUno": "1 notă foarte lungă ajunge scurtată: întreagă este în copia completă.",
+    "annullato": "Am oprit citirea. Poți începe din nou când vrei.",
+    "sonoFinte": "Acestea sunt liste de exemplu, nu ale tale. Fișierele le poți descărca și deschide.", "titoloFinte": "Așa arată listele.", "scaricato": "Descărcat: {nome}. Îl găsești în descărcările acestui dispozitiv.", "tuttoFatto": "În listele alese nu mai e nimic de făcut: alege altele sau bifează și sarcinile finalizate.",
+    "condivisa": "partajată",
+    "daFareFatte": "De făcut: {a}, finalizate: {b}",
+    "fatteAnche": "Ia și sarcinile finalizate ({n})",
+    "tutte": "Alege toate",
+    "nessuna": "Deselectează tot",
+    "porti": "Iei cu tine – {liste}, {attivita}.",
+    "sceltaVuota": "Alege cel puțin o listă.",
+    "copia": "Copiază",
+    "copiato": "Copiat",
+    "nonCopiato": "Nu s-a copiat: selectează textul și copiază-l",
+    "icsNiente": "Niciuna dintre sarcinile alese nu are termen sau memento: în calendar nu ar ajunge nimic.",
+    "icsSenza": "Sarcini fără dată, care nu intră în calendar: {n}. Ia-le și în Excel.",
+    "icsSenzaUno": "1 sarcină nu are dată și nu intră în calendar: ia-o și în Excel.",
+    "parte": "Partea {n} din {tot}",
+    "troppe": "Ai prea multe liste ca să treacă așa. Descarcă zipul: în {{app}} alege „Adu aici notițele tale”, apoi Microsoft To Do.",
+    "conAllegati": "Atașamentele trec doar cu zipul: descarcă-l și în {{app}} alege „Adu aici notițele tale”, apoi Microsoft To Do.",
+    "googleTasto": "Intră cu Google și du listele",
+    "googleTastoRiprendi": "Reia",
+    "googleFinestra": "S-a deschis fereastra Google: alege contul și dă permisiunea de a crea sarcini.",
+    "googleAvanti": "Duc în Google Tasks: {fatte} din {tot}. Lasă pagina deschisă.",
+    "googleFatto": "Gata, sunt în Google Tasks – {liste}. Elemente în total: {tot}.",
+    "googleFermo": "Oprit.",
+    "googleRiprendi": "Au ajuns deja {fatte} din {tot}: când reiei, continui de acolo, fără dubluri. Lasă deschisă această pagină: dacă o reîncarci, totul începe de la capăt.",
+    "permessoDato": "Permisiune acordată: acum oamenii din organizația ta pot intra și își pot lua listele.",
+    "messaggio": "Salut! Microsoft To Do se închide pe 30 iunie 2027, iar listele acestea le foloseam împreună: {liste}. Cu pagina asta gratuită îți poți lua copia ta, apoi hotărâm unde continuăm: {pagina}",
+    "messaggioAdmin": "Bună, aș vrea să îmi iau listele din Microsoft To Do înainte să se închidă, pe 30 iunie 2027. Instrumentul {{app}} cere o singură permisiune, Tasks.Read: citește sarcinile celui care intră și nu schimbă nimic. Pentru conturile noastre trebuie să îl aprobe un administrator, de aici: {permesso}\n\nInstrumentul, cu explicații: {pagina}",
+    "errori": {
+      "rifiutato": "Ai refuzat accesul: listele nu au fost citite.",
+      "amministratore": "Acest cont de serviciu sau de școală nu lasă listele citite fără permisiunea celui care îl administrează. Mai sus ai un mesaj gata de trimis.",
+      "permessoNegato": "Permisiunea pentru organizație nu a fost dată.",
+      "accesso": "Intrarea în Microsoft nu a reușit sau a expirat. Încearcă din nou.",
+      "casella": "Acest cont Microsoft nu are liste To Do de citit. Dacă folosești To Do cu alt cont, intră cu acela.",
+      "rete": "Nu pot ajunge la Microsoft. Verifică conexiunea și încearcă din nou.",
+      "server": "Microsoft nu răspunde cum ar trebui. Încearcă din nou peste câteva minute.",
+      "richiesta": "Microsoft nu a înțeles cererea. Încearcă din nou peste câteva minute.",
+      "memoria": "Browserul nu lasă pagina să țină minte intrarea de la o pagină la alta (poate ești într-o fereastră privată care blochează datele). Încearcă într-o fereastră normală.",
+      "troppo": "Zipul e prea mare pentru acest browser. Descarcă tabelul și textul sau încearcă de pe un computer.",
+      "finestra": "Browserul a blocat fereastra Google. Permite ferestrele pop-up pentru acest site și încearcă din nou.",
+      "rifiutatoGoogle": "Google nu a dat permisiunea: nu s-a creat nimic nou.",
+      "permessoGoogle": "Lipsește permisiunea de a crea sarcini: încearcă din nou și, în fereastra Google, lasă bifată acea permisiune.",
+      "accessoGoogle": "Intrarea în Google a expirat sau nu a reușit.",
+      "quotaGoogle": "Pentru azi, Google nu mai primește sarcini de la acest instrument. Încearcă mâine; între timp, Excel și calendarul funcționează.",
+      "google": "Google nu răspunde cum ar trebui. Încearcă din nou peste câteva minute."
+    },
+    "separatore": ";",
+    "colonne": ["Listă", "Sarcină", "Stare", "Important", "Termen", "Memento", "Se repetă", "Pași", "Note", "Categorii", "Creată", "Finalizată", "Linkuri", "Atașamente"],
+    "colonneListe": ["Listă", "De făcut", "Finalizate", "Partajată"],
+    "foglioAttivita": "Sarcini",
+    "foglioListe": "Liste",
+    "condivisaDaTe": "Partajată de tine",
+    "condivisaDaAltri": "Partajată cu tine",
+    "stati": { "notStarted": "De făcut", "inProgress": "În curs", "completed": "Finalizată", "waitingOnOthers": "În așteptare", "deferred": "Amânată" },
+    "si": "Da",
+    "ripete": { "daily": ["în fiecare zi", "la fiecare {n} zile"], "weekly": ["în fiecare săptămână", "la fiecare {n} săptămâni"], "absoluteMonthly": ["în fiecare lună", "la fiecare {n} luni"], "relativeMonthly": ["în fiecare lună", "la fiecare {n} luni"], "absoluteYearly": ["în fiecare an", "la fiecare {n} ani"], "relativeYearly": ["în fiecare an", "la fiecare {n} ani"] },
+    "giorni": { "monday": "lun", "tuesday": "mar", "wednesday": "mie", "thursday": "joi", "friday": "vin", "saturday": "sâm", "sunday": "dum" },
+    "posti": { "first": "prima", "second": "a doua", "third": "a treia", "fourth": "a patra", "last": "ultima" },
+    "senzaNome": "Listă fără nume",
+    "senzaTitolo": "Sarcină fără titlu",
+    "vuota": "Listă goală",
+    "scadenza": "termen",
+    "promemoria": "memento",
+    "siRipete": "se repetă",
+    "importante": "important",
+    "allegatiRimasti": "Atașamente, în copia completă:",
+    "allegatoIgnoto": "atașament (Microsoft nu îi dă numele)",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "liste-microsoft-to-do",
+    "nomeCsv": "liste.csv",
+    "nomeMd": "liste.md",
+    "esempio": [
+      { "nome": "Acasă", "condivisa": true, "attivita": [
+        { "titolo": "Cumpărături", "tra": 1, "ora": "18:00", "passi": ["Pâine", "Lapte", "Cafea"], "importante": true },
+        { "titolo": "Plătit chiria", "tra": 5, "ogni": "absoluteMonthly", "nota": "Transfer din contul comun." },
+        { "titolo": "Dus hârtia la reciclat", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "Sunat instalatorul", "fatta": true }
+      ] },
+      { "nome": "Serviciu", "attivita": [
+        { "titolo": "Pregătit ședința", "tra": 3, "ora": "09:00", "passi": ["Cifrele lunii", "Ordinea de zi"] },
+        { "titolo": "Răspuns Ioanei" }
+      ] },
+      { "nome": "Cărți de citit", "attivita": [
+        { "titolo": "Enigma Otiliei" },
+        { "titolo": "Maitreyi" }
+      ] }
+    ]
+  }</script>
+</main>

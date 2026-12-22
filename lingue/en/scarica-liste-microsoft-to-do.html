@@ -1,0 +1,325 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">Free tool</span>
+      <h1>Your Microsoft To Do lists, wherever you want them.</h1>
+      <p>In Excel, in your calendar, {{#google}}in Google Tasks, {{/google}}in Apple Reminders or in {{app}}. It’s free, and there’s nothing to install.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft has announced</a> that the To Do apps retire on June 30, 2027.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="Take your lists with you">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">Sign in with the account you use for To Do</p>
+          <p class="tenue">Microsoft’s page opens. Say yes and it brings you back here.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Sign in with Microsoft</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Get the attachments too (takes longer)</label>
+          <button type="button" class="trasloco-testo" data-esempio>See how it works first, with sample lists</button>
+          <p class="lettore-garanzia"><b>Your lists go from Microsoft to your browser.</b> The page asks Microsoft for a single permission, to read your tasks, and prepares everything here: they don’t pass through our server. <a href="#controlla">How to check</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>What Microsoft asks you</summary>
+              <p>You’ll see the app’s name, {{app}}, and a single permission: reading your tasks. No email, contacts or files, and nothing that could change your lists.</p>
+              <p>Next to the name it may say “unverified”. Microsoft adds that when whoever made the app isn’t enrolled in its program for partner companies.</p>
+            </details>
+            <details data-lavoro>
+              <summary>Is it a work or school account?</summary>
+              <p>There, the person who manages the accounts decides, and usually has to give permission once for everyone. If you’re stopped when signing in, send them this message.</p>
+              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Message for whoever manages the accounts" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>Copy the message</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="Lists read" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>Stop</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">Here are your lists.</h2>
+          <p class="tenue" data-riassunto></p>
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Sign in with Microsoft</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. Which ones to take</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. Where to take them</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>everything in its place</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>or Google Sheets</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>Calendar</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Tasks</b><small>with their steps</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Reminders</b><small>by Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+              <p>Lists, steps, due dates, reminders, repeats and notes go back where they belong, on your computer and your phone. {{app}} opens in your browser: create {{#gratis}}a free {{/gratis}}account or sign in to yours, check what’s coming in and confirm.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Take the lists to {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Sign in with Microsoft</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>Download the zip</button>
+              <p class="piccolo tenue" data-solo-vere>The lists go to {{app}} inside this browser, without leaving it. If you don’t bring them in, {{app}} deletes them the first time it’s opened after two hours. When you confirm, the notes are saved in your {{app}} account.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>One file with a task on each row: due dates and reminders are real dates, and the filters are already on. The second sheet has your lists. It also opens in Google Sheets, LibreOffice and Numbers.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Download for Excel (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>Every open task with a due date or a reminder becomes an event, and the ones that repeat keep repeating. Notes, steps and links are in the description.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">Download the calendar (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google Calendar</b> only reads the file on a computer: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=en" rel="noopener">how to do it, in Google’s help</a>.</li>
+                <li><b>Apple Calendar:</b> open the downloaded file and choose which calendar to put it in.</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/en-us/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">how to do it, in Microsoft’s help</a>.</li>
+              </ul>
+              <p class="piccolo tenue">A new calendar just for these is a good idea: if you change your mind, delete it and yours stays as it was.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>Lists, tasks, steps, notes, due dates and checkmarks arrive in the same order. Google Tasks keeps the day but not the time, and repeats have to be set again by hand: you’ll find the time and the repeat written in the notes.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Sign in with Google and take the lists</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Sign in with Microsoft</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Tasks taken to Google" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>Stop</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Open Google Tasks</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>The lists go from your browser to Google without passing through us. If you already have a list with the same name it isn’t touched: the new one is called “… (To Do)”.</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>Reminders doesn’t open any kind of file, so here it’s copy and paste, one list at a time.</p>
+              <p class="lettore-avviso">It works this way on a Mac, from macOS 27 on. On an iPhone and with earlier systems the lines all stay in a single reminder.</p>
+              <ol class="trasloco-passi">
+                <li>In Reminders, make a list with the same name and start a new reminder in it.</li>
+                <li>Press “Copy” next to the list below.</li>
+                <li>Go back to Reminders and paste into the new reminder: each line becomes a reminder.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>Due dates, times and repeats stay written next to the title, and notes don’t come along. If you need dates that alert you, the file for Apple Calendar brings them all at once.</p>
+              <p class="piccolo tenue">There’s a Microsoft route too: add your account to your iPhone and the tasks show up in Reminders. They stay in the Microsoft account though: to keep them after To Do closes, move them to a list of your own. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Microsoft’s guide</a></p>
+            </div>
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>Were you sharing them with someone?</h3>
+            <p>These were shared: <b data-condivise-nomi></b>. No file can carry the people over: each of you takes your own copy, then you share them again in the new place. Send this message to the people who used them with you.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="Message for the people who shared the lists with you" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>Copy the message</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>Send</button>
+            </div>
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>Keep a full copy too</h3>
+            <p>All your lists, with everything Microsoft gives for each task, including completed ones and attachments. It takes one click, and a year from now you might want it.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>Full copy (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>Spreadsheet (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>Text (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>Start again with another account</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">What arrives, and where</h2>
+        <p>Every program keeps different things. Here’s what each one keeps of your tasks.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">What</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">Calendar</th>{{#google}}<th scope="col">Google Tasks</th>{{/google}}<th scope="col">Apple Reminders</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lists</th><td class="si">yes</td><td>in a column</td><td>in the description</td>{{#google}}<td class="si">yes</td>{{/google}}<td>one at a time</td></tr>
+            <tr><th scope="row">Due date</th><td class="si">yes</td><td class="si">yes</td><td class="si">yes</td>{{#google}}<td>the day, no time</td>{{/google}}<td>written in the title</td></tr>
+            <tr><th scope="row">Reminder with a time</th><td class="si">yes</td><td>date and time</td><td class="si">yes, at the right time</td>{{#google}}<td>written in the notes</td>{{/google}}<td>written in the title</td></tr>
+            <tr><th scope="row">Repeats</th><td class="si">yes</td><td>written out</td><td class="si">yes</td>{{#google}}<td>written in the notes</td>{{/google}}<td>written in the title</td></tr>
+            <tr><th scope="row">Steps</th><td class="si">yes, with their ticks</td><td>in a column</td><td>in the description</td>{{#google}}<td class="si">yes, with their ticks</td>{{/google}}<td>on lines of their own</td></tr>
+            <tr><th scope="row">Notes</th><td class="si">yes</td><td class="si">yes</td><td>in the description</td>{{#google}}<td class="si">yes</td>{{/google}}<td class="no">no</td></tr>
+            <tr><th scope="row">Important</th><td class="si">yes</td><td class="si">yes</td><td>in the description</td>{{#google}}<td>written in the notes</td>{{/google}}<td>written in the title</td></tr>
+            <tr><th scope="row">Tasks with no date</th><td class="si">yes</td><td class="si">yes</td><td class="no">no</td>{{#google}}<td class="si">yes</td>{{/google}}<td class="si">yes</td></tr>
+            <tr><th scope="row">Completed tasks</th><td class="si">yes</td><td class="si">yes</td><td class="no">no</td>{{#google}}<td class="si">yes</td>{{/google}}<td class="no">no</td></tr>
+            <tr><th scope="row">Attachments</th><td class="si">yes</td><td>the name</td><td>the name</td>{{#google}}<td>the name</td>{{/google}}<td class="no">no</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">“My Day”, list groups, your manual order and the name of the person a task is assigned to are left out everywhere: Microsoft doesn’t give them to any app.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">If you’re looking for a new home for your to-dos</h2>
+      <p>{{app}} is the {{#gratis}}free {{/gratis}}program from this site: lists and due dates, sticky notes on your desktop, reminders written the way you talk. On your computer it works without internet too, and you can use it in your browser and on your phone.</p>
+      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">Frequently asked questions</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>Do my lists go through your server?</summary>
+          <div class="risposta">
+            <p>Not to read them or prepare the files. Your browser asks Microsoft for them directly and does the work here. The page’s code can only connect to <code>login.microsoftonline.com</code> and <code>graph.microsoft.com</code>{{#google}}, and to <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code> if you choose Google Tasks{{/google}}: that’s the page’s <code>connect-src</code> rule, and the browser enforces it. The code is public: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">read it on GitHub</a>.</p>
+            <p>If you choose {{app}}, the lists go into your account when you confirm, like any note you write there.</p>
+            <p>You can see for yourself: press F12, open the network tab and follow the requests while the page reads your lists.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What can the page do with my account?</summary>
+          <div class="risposta"><p>Only read your To Do tasks: it can’t change or delete them, and it doesn’t see your mailbox, contacts or files. Of your email it only sees the messages you flagged, the way To Do shows them. The access stays in this tab until the reading is done, then it’s thrown away. You can remove the permission whenever you like from your Microsoft account: at <code>microsoft.com/consent</code> for personal accounts, at <code>myapps.microsoft.com</code> for work or school ones.</p></div>
+        </details>
+        <details>
+          <summary>Is there a limit on tasks?</summary>
+          <div class="risposta"><p>Not for reading and downloading them, and there’s nothing to pay. With many thousands of tasks the reading takes a few minutes, because Microsoft hands them out a few at a time: keep the page open. {{app}} takes up to 20,000 at a time: if you have more, choose some of the lists first and the others after.</p></div>
+        </details>
+        <details>
+          <summary>Some attachments are missing.</summary>
+          <div class="risposta"><p>Attachments over 25 MB, those beyond 1 GB in total and those Microsoft won’t let the page read stay there: download them from To Do. The full copy lists their names.</p></div>
+        </details>
+        <details>
+          <summary>Does it work on a phone?</summary>
+          <div class="risposta"><p>Yes, in any recent browser. For Google Calendar you need a computer, because Google doesn’t import files on a phone.</p></div>
+        </details>
+        <details>
+          <summary>Won’t Microsoft offer its own way to export?</summary>
+          <div class="risposta"><p>It has promised one before June 30, 2027, without saying when or in what format. You can wait for it if you prefer: this page is for people who want their lists now, or want to move them straight into another program.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "en-US",
+    "entro": "Signing in to Microsoft…",
+    "leggo": "Reading your lists: {fatte} of {liste}",
+    "aspetto": "Microsoft asks us to wait: starting again on its own in {n} seconds.",
+    "attivita": "{n} tasks",
+    "attivitaUno": "1 task",
+    "allegati": "{n} attachments",
+    "allegatiUno": "1 attachment",
+    "liste": "{n} lists",
+    "listeUno": "1 list",
+    "saltati": "{n} attachments stayed on Microsoft (too large or not readable): the files list their names.",
+    "saltatiUno": "1 attachment stayed on Microsoft (too large or not readable): the files list its name.",
+    "mancate": "Microsoft didn’t let us read these lists, so they’re missing here: {liste}.",
+    "corte": "{n} very long notes arrive shortened: the full copy has them whole.",
+    "corteUno": "1 very long note arrives shortened: the full copy has it whole.",
+    "annullato": "Reading stopped. You can start again whenever you like.",
+    "sonoFinte": "These are sample lists, not yours. You can download the files and open them.", "titoloFinte": "Here’s how your lists will look.", "scaricato": "Downloaded: {nome}. You’ll find it in this device’s downloads.", "tuttoFatto": "There’s nothing left to do in the lists you chose: choose others, or tick completed tasks too.",
+    "condivisa": "shared",
+    "daFareFatte": "{a} to do, {b} completed",
+    "fatteAnche": "Take completed tasks too ({n})",
+    "tutte": "Select all",
+    "nessuna": "Clear all",
+    "porti": "You’re taking {liste}, {attivita}.",
+    "sceltaVuota": "Choose at least one list.",
+    "copia": "Copy",
+    "copiato": "Copied",
+    "nonCopiato": "Not copied: select the text and copy it",
+    "icsNiente": "None of the tasks you chose has a due date or a reminder: nothing would arrive in the calendar.",
+    "icsSenza": "{n} tasks have no date and don’t go into the calendar: take them in Excel too.",
+    "icsSenzaUno": "1 task has no date and doesn’t go into the calendar: take it in Excel too.",
+    "parte": "Part {n} of {tot}",
+    "troppe": "You have too many lists to pass them this way. Download the zip: in {{app}} choose “Bring your notes here”, then Microsoft To Do.",
+    "conAllegati": "Attachments only travel with the zip: download it, and in {{app}} choose “Bring your notes here”, then Microsoft To Do.",
+    "googleTasto": "Sign in with Google and take the lists",
+    "googleTastoRiprendi": "Resume",
+    "googleFinestra": "Google’s window has opened: choose the account and give permission to create tasks.",
+    "googleAvanti": "Taking to Google Tasks: {fatte} of {tot}. Keep the page open.",
+    "googleFatto": "Done: {liste} in Google Tasks, {tot} items in all.",
+    "googleFermo": "Stopped.",
+    "googleRiprendi": "{fatte} of {tot} have already arrived: when you resume it goes on from there, with no duplicates. Keep this page open: if you reload it, everything starts over.",
+    "permessoDato": "Permission given: people in your organization can now sign in and take their lists with them.",
+    "messaggio": "Hi! Microsoft To Do closes on June 30, 2027, and we used these lists together: {liste}. With this free page you can take your own copy, then we’ll decide where to carry on: {pagina}",
+    "messaggioAdmin": "Hi, I’d like to take my Microsoft To Do lists with me before it closes on June 30, 2027. The {{app}} tool asks for a single permission, Tasks.Read: it reads the tasks of whoever signs in and changes nothing. For our accounts an administrator has to approve it, here: {permesso}\n\nThe tool, with the details: {pagina}",
+    "errori": {
+      "rifiutato": "You said no to the sign-in: your lists were not read.",
+      "amministratore": "This work or school account doesn’t let the lists be read without permission from whoever manages it. There’s a message ready to send them just above.",
+      "permessoNegato": "The permission for the organization was not given.",
+      "accesso": "The Microsoft sign-in didn’t work or has expired. Try again.",
+      "casella": "This Microsoft account has no To Do lists to read. If you use To Do with another account, sign in with that one.",
+      "rete": "I can’t reach Microsoft. Check your connection and try again.",
+      "server": "Microsoft isn’t answering as it should. Try again in a few minutes.",
+      "richiesta": "Microsoft didn’t understand the request. Try again in a few minutes.",
+      "memoria": "The browser won’t let the page remember the sign-in from one page to the next (you may be in a private window that blocks data). Try again in a normal window.",
+      "troppo": "The zip is too large for this browser. Download the spreadsheet and the text, or try again from a computer.",
+      "finestra": "The browser blocked Google’s window. Allow pop-ups for this site and try again.",
+      "rifiutatoGoogle": "Google didn’t give permission: nothing new was created.",
+      "permessoGoogle": "The permission to create tasks is missing: try again and, in Google’s window, leave that permission checked.",
+      "accessoGoogle": "The Google sign-in has expired or didn’t work.",
+      "quotaGoogle": "Google won’t accept any more tasks from this tool today. Try again tomorrow; Excel and the calendar work in the meantime.",
+      "google": "Google isn’t answering as it should. Try again in a few minutes."
+    },
+    "separatore": ",",
+    "colonne": ["List", "Task", "Status", "Important", "Due date", "Reminder", "Repeats", "Steps", "Notes", "Categories", "Created", "Completed", "Links", "Attachments"],
+    "colonneListe": ["List", "To do", "Completed", "Shared"],
+    "foglioAttivita": "Tasks",
+    "foglioListe": "Lists",
+    "condivisaDaTe": "Shared by you",
+    "condivisaDaAltri": "Shared with you",
+    "stati": { "notStarted": "To do", "inProgress": "In progress", "completed": "Completed", "waitingOnOthers": "Waiting", "deferred": "Deferred" },
+    "si": "Yes",
+    "ripete": { "daily": ["every day", "every {n} days"], "weekly": ["every week", "every {n} weeks"], "absoluteMonthly": ["every month", "every {n} months"], "relativeMonthly": ["every month", "every {n} months"], "absoluteYearly": ["every year", "every {n} years"], "relativeYearly": ["every year", "every {n} years"] },
+    "giorni": { "monday": "Mon", "tuesday": "Tue", "wednesday": "Wed", "thursday": "Thu", "friday": "Fri", "saturday": "Sat", "sunday": "Sun" },
+    "posti": { "first": "first", "second": "second", "third": "third", "fourth": "fourth", "last": "last" },
+    "senzaNome": "Untitled list",
+    "senzaTitolo": "Untitled task",
+    "vuota": "Empty list",
+    "scadenza": "due",
+    "promemoria": "reminder",
+    "siRipete": "repeats",
+    "importante": "important",
+    "allegatiRimasti": "Attachments, in the full copy:",
+    "allegatoIgnoto": "attachment (Microsoft does not give its name)",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "microsoft-to-do-lists",
+    "nomeCsv": "lists.csv",
+    "nomeMd": "lists.md",
+    "esempio": [
+      { "nome": "Home", "condivisa": true, "attivita": [
+        { "titolo": "Groceries", "tra": 1, "ora": "18:00", "passi": ["Bread", "Milk", "Coffee"], "importante": true },
+        { "titolo": "Pay the rent", "tra": 5, "ogni": "absoluteMonthly", "nota": "Transfer from the joint account." },
+        { "titolo": "Take out the recycling", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "Call the plumber", "fatta": true }
+      ] },
+      { "nome": "Work", "attivita": [
+        { "titolo": "Prepare the meeting", "tra": 3, "ora": "09:00", "passi": ["Numbers for the month", "Agenda"] },
+        { "titolo": "Reply to Julia" }
+      ] },
+      { "nome": "Books to read", "attivita": [
+        { "titolo": "Middlemarch" },
+        { "titolo": "The Left Hand of Darkness" }
+      ] }
+    ]
+  }</script>
+</main>

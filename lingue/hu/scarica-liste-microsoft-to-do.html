@@ -1,0 +1,325 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">Ingyenes eszköz</span>
+      <h1>A Microsoft To Do listáid oda kerülnek, ahová szeretnéd.</h1>
+      <p>Excelbe, a naptáradba, {{#google}}a Google Tasksba, {{/google}}az Apple Emlékeztetőkbe vagy a {{app}} alkalmazásba. Ingyenes, és semmit sem kell telepíteni.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">A Microsoft bejelentette</a>, hogy a To Do alkalmazások 2027. június 30-án megszűnnek.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="Vidd magaddal a listáidat">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">Jelentkezz be azzal a fiókkal, amellyel a To Dót használod</p>
+          <p class="tenue">Megnyílik a Microsoft oldala: igent mondasz, és magától visszakerülsz ide.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Bejelentkezés Microsofttal</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Töltsd le a mellékleteket is (tovább tart)</label>
+          <button type="button" class="trasloco-testo" data-esempio>Előbb nézd meg mintalistákon, hogyan működik</button>
+          <p class="lettore-garanzia"><b>A listák a Microsofttól a te böngésződbe kerülnek.</b> Az oldal egyetlen engedélyt kér a Microsofttól, a feladataid olvasását, és mindent itt készít el: a listák nem mennek át a mi szerverünkön. <a href="#controlla">Így ellenőrizheted</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Mit kér tőled a Microsoft</summary>
+              <p>Az alkalmazás nevét látod, {{app}}, és egyetlen engedélyt: a feladataid olvasását. Se levelezés, se névjegyek, se fájlok, és semmi, amivel a listákat módosítani lehetne.</p>
+              <p>A név mellett az állhat, hogy „nem ellenőrzött”. A Microsoft akkor írja ki, ha az alkalmazás készítője nem vesz részt a partnercégeknek szóló programjában.</p>
+            </details>
+            <details data-lavoro>
+              <summary>Munkahelyi vagy iskolai fiókod van?</summary>
+              <p>Ott a fiókok kezelője dönt, és általában egyszer, mindenki számára kell megadnia az engedélyt. Ha a bejelentkezés megállít, küldd el neki ezt az üzenetet.</p>
+              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Üzenet a fiókok kezelőjének" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>Üzenet másolása</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="Beolvasott listák" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>Leállítás</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">Íme a listáid.</h2>
+          <p class="tenue" data-riassunto></p>
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Bejelentkezés Microsofttal</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. Melyeket viszed</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. Hová viszed őket</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>minden a helyén</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>vagy Google Táblázatok</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>Naptár</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Tasks</b><small>a lépésekkel</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Emlékeztetők</b><small>az Apple-től</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+              <p>A listák, lépések, határidők, emlékeztetők, ismétlődések és jegyzetek visszakerülnek a helyükre, számítógépen és telefonon. A böngészőben megnyílik a {{app}}: létrehozol egy {{#gratis}}ingyenes {{/gratis}}fiókot, vagy belépsz a sajátodba, megnézed, mi érkezik, és megerősíted.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Listák átvitele ide: {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Bejelentkezés Microsofttal</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>Zip letöltése</button>
+              <p class="piccolo tenue" data-solo-vere>A listák ezen a böngészőn belül kerülnek át a {{app}} alkalmazásba, és nem hagyják el. Ha nem hozod át őket, a {{app}} két óra elteltével az első megnyitáskor törli őket. Amikor megerősíted, a jegyzetek a {{app}} fiókodba mentődnek.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>Egyetlen fájl, soronként egy feladattal: a határidők és emlékeztetők valódi dátumok, a szűrők pedig már be vannak kapcsolva. A második munkalapon a listák vannak. Megnyílik Google Táblázatokkal, LibreOffice-szal és Numbersszel is.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Letöltés Excelhez (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>Minden elvégzetlen feladatból, amelynek határideje vagy emlékeztetője van, esemény lesz, az ismétlődők pedig továbbra is ismétlődnek. A jegyzetek, lépések és linkek a leírásban vannak.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">Naptár letöltése (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>A Google Naptár</b> csak számítógépen olvassa be a fájlt: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=hu" rel="noopener">így kell, a Google súgójában</a>.</li>
+                <li><b>Apple Naptár:</b> nyisd meg a letöltött fájlt, és válaszd ki, melyik naptárba kerüljön.</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/hu-hu/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">így kell, a Microsoft súgójában</a>.</li>
+              </ul>
+              <p class="piccolo tenue">Érdemes új naptárat létrehozni csak ezeknek: ha meggondolod magad, törlöd, és a sajátod olyan marad, amilyen volt.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>A listák, feladatok, lépések, jegyzetek, határidők és pipák ugyanabban a sorrendben érkeznek meg. A Google Tasks a napot megtartja, az időpontot nem, az ismétlődést pedig kézzel kell újra beállítani: az időpontot és az ismétlődést a jegyzetekben találod leírva.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Bejelentkezés Google-lal és a listák átvitele</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Bejelentkezés Microsofttal</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="A Google-ba átvitt feladatok" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>Leállítás</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Google Tasks megnyitása</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>A listák a böngésződből mennek a Google-hoz, rajtunk keresztül nem. Ha már van ilyen nevű listád, ahhoz nem nyúlunk: az új neve „… (To Do)” lesz.</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>Az Emlékeztetők semmilyen fájlt nem nyit meg, ezért itt másolni és beilleszteni kell, listánként.</p>
+              <p class="lettore-avviso">Ez Macen működik így, a macOS 27-től. iPhone-on és a korábbi rendszereken a sorok mind egyetlen emlékeztetőben maradnak.</p>
+              <ol class="trasloco-passi">
+                <li>Az Emlékeztetőkben hozz létre egy ugyanilyen nevű listát, benne pedig egy új emlékeztetőt.</li>
+                <li>Itt lent nyomd meg a lista melletti „Másolás” gombot.</li>
+                <li>Menj vissza az Emlékeztetőkbe, illeszd be az új emlékeztetőbe, és minden sorból külön emlékeztető lesz.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>A határidők, időpontok és ismétlődések a cím mellé írva maradnak meg, a jegyzetek pedig nem kerülnek át. Ha figyelmeztető dátumokra van szükséged, az Apple Naptárhoz való fájl egyszerre átviszi mindet.</p>
+              <p class="piccolo tenue">A Microsoftnak is van egy megoldása: hozzáadod a fiókot az iPhone-hoz, és a feladatok megjelennek az Emlékeztetőkben. Ezek viszont a Microsoft-fiókban maradnak: hogy a To Do megszűnése után is meglegyenek, tedd át őket egy saját listába. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">A Microsoft útmutatója, angolul</a></p>
+            </div>
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>Megosztottad őket valakivel?</h3>
+            <p>Ezek megosztott listák voltak: <b data-condivise-nomi></b>. A résztvevőket egyetlen fájl sem viszi át: mindenki elviszi a saját példányát, aztán az új helyen újra megosztjátok egymással. Küldd el ezt az üzenetet azoknak, akik veled együtt használták a listákat.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="Üzenet azoknak, akikkel megosztottad a listákat" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>Üzenet másolása</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>Küldés</button>
+            </div>
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>Tarts meg egy teljes másolatot is</h3>
+            <p>Minden lista mindazzal, amit a Microsoft az egyes feladatokról átad, az elvégzettekkel és a mellékletekkel együtt. Egy kattintás az egész, és egy év múlva még jól jöhet.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>Teljes másolat (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>Táblázat (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>Szöveg (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>Újrakezdés másik fiókkal</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">Mi érkezik meg, és hová</h2>
+        <p>Minden program mást őriz meg. Itt látod, melyikben mi marad meg a feladataidból.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">Mi</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">Naptár</th>{{#google}}<th scope="col">Google Tasks</th>{{/google}}<th scope="col">Apple Emlékeztetők</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Listák</th><td class="si">igen</td><td>egy oszlopban</td><td>a leírásban</td>{{#google}}<td class="si">igen</td>{{/google}}<td>egyenként</td></tr>
+            <tr><th scope="row">Határidő</th><td class="si">igen</td><td class="si">igen</td><td class="si">igen</td>{{#google}}<td>a nap, időpont nélkül</td>{{/google}}<td>a címbe írva</td></tr>
+            <tr><th scope="row">Emlékeztető időponttal</th><td class="si">igen</td><td>dátum és idő</td><td class="si">igen, a kellő időben</td>{{#google}}<td>a jegyzetekbe írva</td>{{/google}}<td>a címbe írva</td></tr>
+            <tr><th scope="row">Ismétlődés</th><td class="si">igen</td><td>szövegesen</td><td class="si">igen</td>{{#google}}<td>a jegyzetekbe írva</td>{{/google}}<td>a címbe írva</td></tr>
+            <tr><th scope="row">Lépések</th><td class="si">igen, a pipákkal</td><td>egy oszlopban</td><td>a leírásban</td>{{#google}}<td class="si">igen, a pipákkal</td>{{/google}}<td>külön sorokban</td></tr>
+            <tr><th scope="row">Jegyzetek</th><td class="si">igen</td><td class="si">igen</td><td>a leírásban</td>{{#google}}<td class="si">igen</td>{{/google}}<td class="no">nem</td></tr>
+            <tr><th scope="row">Fontos</th><td class="si">igen</td><td class="si">igen</td><td>a leírásban</td>{{#google}}<td>a jegyzetekbe írva</td>{{/google}}<td>a címbe írva</td></tr>
+            <tr><th scope="row">Dátum nélküli feladatok</th><td class="si">igen</td><td class="si">igen</td><td class="no">nem</td>{{#google}}<td class="si">igen</td>{{/google}}<td class="si">igen</td></tr>
+            <tr><th scope="row">Elvégzett feladatok</th><td class="si">igen</td><td class="si">igen</td><td class="no">nem</td>{{#google}}<td class="si">igen</td>{{/google}}<td class="no">nem</td></tr>
+            <tr><th scope="row">Mellékletek</th><td class="si">igen</td><td>a neve</td><td>a neve</td>{{#google}}<td>a neve</td>{{/google}}<td class="no">nem</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">A „Mai nap”, a listacsoportok, a kézi sorrend és annak a neve, akihez egy feladat hozzá van rendelve, sehová sem kerül át: a Microsoft ezeket egyetlen alkalmazásnak sem adja át.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">Ha új helyet keresel a teendőidnek</h2>
+      <p>A {{app}} ennek az oldalnak a {{#gratis}}ingyenes {{/gratis}}programja: listák és határidők, cetlik az asztalon, emlékeztetők úgy leírva, ahogy beszélsz. A számítógépen internet nélkül is működik, és használhatod böngészőben és telefonon is.</p>
+      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">Gyakori kérdések</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>A listáim átmennek a ti szervereteken?</summary>
+          <div class="risposta">
+            <p>A beolvasásukhoz és a fájlok elkészítéséhez nem. A böngésző közvetlenül a Microsofttól kéri le őket, és itt dolgozza fel. Az oldal kódja csak a <code>login.microsoftonline.com</code> és a <code>graph.microsoft.com</code> címhez kapcsolódhat{{#google}}, illetve a <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code> címhez, ha a Google Taskst választod{{/google}}: ez az oldal <code>connect-src</code> szabálya, és a böngésző tartatja be. A kód nyilvános: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">olvasd el a GitHubon</a>.</p>
+            <p>Ha a {{app}} alkalmazást választod, a listák a megerősítéskor kerülnek a fiókodba, mint bármelyik ott írt jegyzet.</p>
+            <p>Magad is megnézheted: nyomd meg az F12-t, nyisd meg a Hálózat lapot, és kövesd a kéréseket, miközben az oldal beolvassa a listákat.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Mit tehet az oldal a fiókommal?</summary>
+          <div class="risposta"><p>Csak olvashatja a To Do feladatait: nem módosíthatja és nem törölheti őket, és nem látja a leveleidet, névjegyeidet vagy fájljaidat. Az e-mailek közül csak a megjelölteket látja, úgy, ahogy a To Do mutatja őket. A hozzáférés ezen a böngészőlapon marad, amíg a beolvasás véget nem ér, aztán törlődik. Az engedélyt bármikor visszavonhatod a Microsoft-fiókodban: személyes fióknál a <code>microsoft.com/consent</code>, munkahelyi vagy iskolai fióknál a <code>myapps.microsoft.com</code> címen.</p></div>
+        </details>
+        <details>
+          <summary>Van korlátja a feladatok számának?</summary>
+          <div class="risposta"><p>A beolvasásnál és a letöltésnél nincs, és fizetni sem kell semmit. Sok ezer feladatnál a beolvasás néhány percig tart, mert a Microsoft részletekben adja át őket: hagyd nyitva az oldalt. A {{app}} egyszerre legfeljebb 20 000-et fogad: ha több van, válaszd ki előbb a listák egy részét, aztán a többit.</p></div>
+        </details>
+        <details>
+          <summary>Hiányzik néhány melléklet.</summary>
+          <div class="risposta"><p>A 25 MB-nál nagyobb mellékletek, az összesen 1 GB fölöttiek, és azok, amelyeket a Microsoft nem enged beolvasni, ott maradnak: töltsd le őket a To Dóból. A nevüket a teljes másolatban találod.</p></div>
+        </details>
+        <details>
+          <summary>Telefonon is működik?</summary>
+          <div class="risposta"><p>Igen, bármelyik friss böngészőben. A Google Naptárhoz számítógép kell, mert telefonon a Google nem importál fájlokat.</p></div>
+        </details>
+        <details>
+          <summary>A Microsoft nem ad majd saját exportálási lehetőséget?</summary>
+          <div class="risposta"><p>Megígérte 2027. június 30. előttre, de nem mondta meg, mikor és milyen formátumban. Ha szeretnéd, megvárhatod: ez az oldal azoknak szól, akik már most el akarják vinni a listáikat, vagy azonnal át akarják tenni egy másik programba.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "hu-HU",
+    "entro": "Bejelentkezés a Microsofthoz…",
+    "leggo": "Listák beolvasása: {fatte} / {liste}",
+    "aspetto": "A Microsoft várakozást kér: {n} másodperc múlva magától folytatom.",
+    "attivita": "{n} feladat",
+    "attivitaUno": "1 feladat",
+    "allegati": "{n} melléklet",
+    "allegatiUno": "1 melléklet",
+    "liste": "{n} lista",
+    "listeUno": "1 lista",
+    "saltati": "{n} melléklet a Microsoftnál maradt (túl nagy vagy nem olvasható): a nevüket a fájlokban találod.",
+    "saltatiUno": "1 melléklet a Microsoftnál maradt (túl nagy vagy nem olvasható): a nevét a fájlokban találod.",
+    "mancate": "A Microsoft nem engedte beolvasni ezeket a listákat, itt hiányoznak: {liste}.",
+    "corte": "{n} nagyon hosszú jegyzet rövidítve érkezik: teljes egészében a teljes másolatban vannak.",
+    "corteUno": "1 nagyon hosszú jegyzet rövidítve érkezik: teljes egészében a teljes másolatban van.",
+    "annullato": "A beolvasás leállt. Bármikor újrakezdheted.",
+    "sonoFinte": "Ezek mintalisták, nem a tieid. A fájlokat letöltheted és megnyithatod.", "titoloFinte": "Így néznek ki a listák.", "scaricato": "Letöltve: {nome}. Az eszköz letöltései között találod.", "tuttoFatto": "A kiválasztott listákon nincs több tennivaló: válassz másikat, vagy jelöld be az elvégzett feladatokat is.",
+    "condivisa": "megosztott",
+    "daFareFatte": "{a} elvégzendő, {b} elvégzett",
+    "fatteAnche": "Az elvégzett feladatokat is vidd át ({n})",
+    "tutte": "Összes kijelölése",
+    "nessuna": "Kijelölés törlése",
+    "porti": "Ezt viszed át: {liste}, {attivita}.",
+    "sceltaVuota": "Válassz ki legalább egy listát.",
+    "copia": "Másolás",
+    "copiato": "Másolva",
+    "nonCopiato": "Nem sikerült másolni: jelöld ki a szöveget, és másold le",
+    "icsNiente": "A kiválasztott feladatok egyikének sincs határideje vagy emlékeztetője: a naptárba semmi sem kerülne.",
+    "icsSenza": "{n} feladatnak nincs dátuma, ezért nem kerül be a naptárba: töltsd le őket Excelhez is.",
+    "icsSenzaUno": "1 feladatnak nincs dátuma, ezért nem kerül be a naptárba: töltsd le Excelhez is.",
+    "parte": "{n}. rész, összesen: {tot}",
+    "troppe": "Túl sok a listád ahhoz, hogy így átvidd őket. Töltsd le a zipet, a {{app}} alkalmazásban válaszd a „Hozd át a jegyzeteidet” lehetőséget, majd a Microsoft To Dót.",
+    "conAllegati": "A mellékletek csak a zippel vihetők át: töltsd le, a {{app}} alkalmazásban pedig válaszd a „Hozd át a jegyzeteidet” lehetőséget, majd a Microsoft To Dót.",
+    "googleTasto": "Bejelentkezés Google-lal és a listák átvitele",
+    "googleTastoRiprendi": "Folytatás",
+    "googleFinestra": "Megnyílt a Google ablaka: válaszd ki a fiókot, és engedélyezd a feladatok létrehozását.",
+    "googleAvanti": "Átvitel a Google Tasksba: {fatte} / {tot}. Hagyd nyitva az oldalt.",
+    "googleFatto": "Kész: {liste} a Google Tasksban, összesen {tot} tétel.",
+    "googleFermo": "Leállítva.",
+    "googleRiprendi": "Már megérkezett: {fatte} / {tot}. Ha folytatod, innen megy tovább, duplák nélkül. Hagyd nyitva ezt az oldalt: ha újratöltöd, minden elölről kezdődik.",
+    "permessoDato": "Az engedély megadva: a szervezeted tagjai most már bejelentkezhetnek, és elvihetik a listáikat.",
+    "messaggio": "Szia! A Microsoft To Do 2027. június 30-án megszűnik, és ezeket a listákat együtt használtuk: {liste}. Ezen az ingyenes oldalon elviheted a saját példányodat, aztán eldöntjük, hol folytatjuk: {pagina}",
+    "messaggioAdmin": "Szia! Szeretném elvinni a Microsoft To Do listáimat, mielőtt a szolgáltatás 2027. június 30-án megszűnik. A {{app}} eszköz egyetlen engedélyt kér, a Tasks.Read engedélyt: a bejelentkező feladatait olvassa, és semmit sem módosít. A mi fiókjainknál egy rendszergazdának kell jóváhagynia, itt: {permesso}\n\nAz eszköz a magyarázatokkal: {pagina}",
+    "errori": {
+      "rifiutato": "Nemet mondtál a hozzáférésre: a listákat nem olvastuk be.",
+      "amministratore": "Ez a munkahelyi vagy iskolai fiók nem engedi beolvasni a listákat a kezelője engedélye nélkül. Feljebb találsz egy kész üzenetet, amelyet elküldhetsz neki.",
+      "permessoNegato": "A szervezetre vonatkozó engedélyt nem adták meg.",
+      "accesso": "A Microsoft-bejelentkezés nem sikerült vagy lejárt. Próbáld újra.",
+      "casella": "Ebben a Microsoft-fiókban nincsenek beolvasható To Do listák. Ha a To Dót másik fiókkal használod, azzal jelentkezz be.",
+      "rete": "Nem érem el a Microsoftot. Ellenőrizd a kapcsolatot, és próbáld újra.",
+      "server": "A Microsoft nem úgy válaszol, ahogy kellene. Próbáld újra néhány perc múlva.",
+      "richiesta": "A Microsoft nem értette a kérést. Próbáld újra néhány perc múlva.",
+      "memoria": "A böngésző nem engedi megjegyezni a bejelentkezést az oldalak között (lehet, hogy privát ablakban vagy, letiltott adatokkal). Próbáld újra egy normál ablakban.",
+      "troppo": "A zip túl nagy ehhez a böngészőhöz. Töltsd le a táblázatot és a szöveget, vagy próbáld újra számítógépen.",
+      "finestra": "A böngésző letiltotta a Google ablakát. Engedélyezd a felugró ablakokat ezen az oldalon, és próbáld újra.",
+      "rifiutatoGoogle": "A Google nem adta meg az engedélyt: semmi új nem jött létre.",
+      "permessoGoogle": "Hiányzik a feladatok létrehozásához szükséges engedély: próbáld újra, és a Google ablakában hagyd bejelölve ezt az engedélyt.",
+      "accessoGoogle": "A Google-bejelentkezés lejárt vagy nem sikerült.",
+      "quotaGoogle": "A Google ma már nem fogad több feladatot ettől az eszköztől. Próbáld újra holnap; addig az Excel és a naptár működik.",
+      "google": "A Google nem úgy válaszol, ahogy kellene. Próbáld újra néhány perc múlva."
+    },
+    "separatore": ";",
+    "colonne": ["Lista", "Feladat", "Állapot", "Fontos", "Határidő", "Emlékeztető", "Ismétlődés", "Lépések", "Jegyzetek", "Kategóriák", "Létrehozva", "Elvégezve", "Linkek", "Mellékletek"],
+    "colonneListe": ["Lista", "Elvégzendő", "Elvégzett", "Megosztott"],
+    "foglioAttivita": "Feladatok",
+    "foglioListe": "Listák",
+    "condivisaDaTe": "Te osztottad meg",
+    "condivisaDaAltri": "Veled megosztva",
+    "stati": { "notStarted": "Elvégzendő", "inProgress": "Folyamatban", "completed": "Elvégezve", "waitingOnOthers": "Várakozik", "deferred": "Elhalasztva" },
+    "si": "Igen",
+    "ripete": { "daily": ["naponta", "{n} naponta"], "weekly": ["hetente", "{n} hetente"], "absoluteMonthly": ["havonta", "{n} havonta"], "relativeMonthly": ["havonta", "{n} havonta"], "absoluteYearly": ["évente", "{n} évente"], "relativeYearly": ["évente", "{n} évente"] },
+    "giorni": { "monday": "H", "tuesday": "K", "wednesday": "Sze", "thursday": "Cs", "friday": "P", "saturday": "Szo", "sunday": "V" },
+    "posti": { "first": "első", "second": "második", "third": "harmadik", "fourth": "negyedik", "last": "utolsó" },
+    "senzaNome": "Névtelen lista",
+    "senzaTitolo": "Cím nélküli feladat",
+    "vuota": "Üres lista",
+    "scadenza": "határidő:",
+    "promemoria": "emlékeztető",
+    "siRipete": "ismétlődik",
+    "importante": "fontos",
+    "allegatiRimasti": "Mellékletek, a teljes másolatban:",
+    "allegatoIgnoto": "melléklet (a Microsoft nem adja meg a nevét)",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "microsoft-to-do-listak",
+    "nomeCsv": "listak.csv",
+    "nomeMd": "listak.md",
+    "esempio": [
+      { "nome": "Otthon", "condivisa": true, "attivita": [
+        { "titolo": "Bevásárlás", "tra": 1, "ora": "18:00", "passi": ["Kenyér", "Tej", "Kávé"], "importante": true },
+        { "titolo": "Lakbér befizetése", "tra": 5, "ogni": "absoluteMonthly", "nota": "Átutalás a közös számláról." },
+        { "titolo": "Papírhulladék kivitele", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "Vízvezeték-szerelő felhívása", "fatta": true }
+      ] },
+      { "nome": "Munka", "attivita": [
+        { "titolo": "Megbeszélés előkészítése", "tra": 3, "ora": "09:00", "passi": ["A havi számok", "Napirend"] },
+        { "titolo": "Válasz Annának" }
+      ] },
+      { "nome": "Elolvasandó könyvek", "attivita": [
+        { "titolo": "A Pál utcai fiúk" },
+        { "titolo": "Az ajtó" }
+      ] }
+    ]
+  }</script>
+</main>
