@@ -1,0 +1,116 @@
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+iOS-27-2 iPhone 18 Pro
+xcodebuild: 0
+Test Case '-[PhoneUITests.PhoneUITests test1Lines]' started.
+PHONE 40-lines-1-list
+PHONE 40-lines-2-new
+PHONE   Cell, 0x1138f3ac0, {{0.0, 168.0}, {402.0, 110.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/6EDFD212-B7D8-4FFD-8270-1DB45B2DF482>', label: 'Incomplete'
+PHONE   TextField, 0x1138f0280, {{54.0, 178.0}, {298.0, 22.0}}, label: 'Title', Keyboard Focused
+PHONE   Other, 0x1138f1b80, {{54.0, 202.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x10aebe300, {{54.0, 204.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE 40-lines-3-menu
+PHONE   Cell, 0x10984f200, {{0.0, 168.0}, {402.0, 110.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/6EDFD212-B7D8-4FFD-8270-1DB45B2DF482>', label: 'Incomplete'
+PHONE   TextField, 0x10984d540, {{54.0, 178.0}, {298.0, 22.0}}, label: 'Title', Keyboard Focused
+PHONE   Other, 0x10ae275c0, {{54.0, 202.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x10ae27ac0, {{54.0, 204.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE   Cell, 0x1134f1180, {{0.0, 168.0}, {402.0, 110.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/6EDFD212-B7D8-4FFD-8270-1DB45B2DF482>', label: 'Incomplete'
+PHONE   TextField, 0x1134f1680, {{54.0, 178.0}, {298.0, 22.0}}, label: 'Title', Keyboard Focused
+PHONE   Other, 0x1134f1cc0, {{54.0, 202.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x1134f2f80, {{54.0, 204.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE   Cell, 0x10aec6800, {{24.0, 291.3}, {234.0, 77.0}}
+PHONE   Cell, 0x10aec6bc0, {{16.0, 379.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10aec7ac0, {{16.0, 421.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10aec4780, {{16.0, 484.3}, {250.0, 42.0}}
+PHONE   Cell, 0x1138f3200, {{16.0, 547.3}, {250.0, 42.0}}
+PHONE   Cell, 0x1138f2f80, {{16.0, 589.3}, {250.0, 42.0}}
+PHONE   MenuItem, 0x113d488c0, {{20.0, 215.0}, {70.3, 44.0}}, label: 'Paste'
+PHONE   MenuItem, 0x113d49040, {{90.3, 215.0}, {83.0, 44.0}}, label: 'AutoFill'
+PHONE 40-lines-4-pasted
+PHONE   Cell, 0x10aebb200, {{0.0, 168.0}, {402.0, 152.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/6EDFD212-B7D8-4FFD-8270-1DB45B2DF482>', label: 'Incomplete'
+PHONE   TextField, 0x10aebb340, {{54.0, 178.0}, {298.0, 66.0}}, label: 'Title', value: Milk
+PHONE   Other, 0x10ae2df40, {{54.0, 244.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x10ae2e080, {{54.0, 246.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE   Cell, 0x10984fc00, {{0.0, 168.0}, {402.0, 152.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/6EDFD212-B7D8-4FFD-8270-1DB45B2DF482>', label: 'Incomplete'
+PHONE   TextField, 0x10984e300, {{54.0, 178.0}, {298.0, 66.0}}, label: 'Title', value: Milk
+PHONE   Other, 0x10aebd540, {{54.0, 244.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x10aebfc00, {{54.0, 246.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE   Cell, 0x1134f3840, {{24.0, 291.3}, {234.0, 77.0}}
+PHONE   Cell, 0x1134f12c0, {{16.0, 379.3}, {250.0, 42.0}}
+PHONE   Cell, 0x1134f0780, {{16.0, 421.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10aec4000, {{16.0, 484.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10aec5b80, {{16.0, 547.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10aec7840, {{16.0, 589.3}, {250.0, 42.0}}
+PHONE 40-lines-5-done
+PHONE   Cell, 0x11474b5c0, {{0.0, 168.0}, {402.0, 152.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/6EDFD212-B7D8-4FFD-8270-1DB45B2DF482>', label: 'Incomplete'
+PHONE   TextField, 0x11474aa80, {{54.0, 178.0}, {298.0, 66.0}}, label: 'Title', value: Milk
+PHONE   Other, 0x114749680, {{54.0, 244.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x114749540, {{54.0, 246.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE   Cell, 0x11474fe80, {{0.0, 168.0}, {402.0, 152.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/6EDFD212-B7D8-4FFD-8270-1DB45B2DF482>', label: 'Incomplete'
+PHONE   TextField, 0x11474e800, {{54.0, 178.0}, {298.0, 66.0}}, label: 'Title', value: Milk
+PHONE   Other, 0x11474f840, {{54.0, 244.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x11474df40, {{54.0, 246.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE   Cell, 0x10aec6800, {{24.0, 291.3}, {234.0, 77.0}}
+PHONE   Cell, 0x10aec6bc0, {{16.0, 379.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10aec4500, {{16.0, 421.3}, {250.0, 42.0}}
+PHONE   Cell, 0x1134f17c0, {{16.0, 484.3}, {250.0, 42.0}}
+PHONE   Cell, 0x1134f26c0, {{16.0, 547.3}, {250.0, 42.0}}
+PHONE   Cell, 0x1134f0a00, {{16.0, 589.3}, {250.0, 42.0}}
+Test Case '-[PhoneUITests.PhoneUITests test1Lines]' passed (193.986 seconds).
+Test Case '-[PhoneUITests.PhoneUITests test2More]' started.
+PHONE 41-more-1-list
+PHONE 41-more-2-new
+PHONE   Cell, 0x1149243c0, {{0.0, 168.0}, {402.0, 110.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/B59D5819-72BB-4D9F-8585-65F27865331C>', label: 'Incomplete'
+PHONE   TextField, 0x114924dc0, {{54.0, 178.0}, {298.0, 22.0}}, label: 'Title', Keyboard Focused
+PHONE   Other, 0x1149261c0, {{54.0, 202.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x114926300, {{54.0, 204.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE 41-more-3-menu
+PHONE   Cell, 0x113d4bc00, {{0.0, 168.0}, {402.0, 110.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/B59D5819-72BB-4D9F-8585-65F27865331C>', label: 'Incomplete'
+PHONE   TextField, 0x113d4b480, {{54.0, 178.0}, {298.0, 22.0}}, label: 'Title', Keyboard Focused
+PHONE   Other, 0x114927840, {{54.0, 202.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x114927d40, {{54.0, 204.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE   Cell, 0x114928640, {{0.0, 168.0}, {402.0, 110.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/B59D5819-72BB-4D9F-8585-65F27865331C>', label: 'Incomplete'
+PHONE   TextField, 0x114929b80, {{54.0, 178.0}, {298.0, 22.0}}, label: 'Title', Keyboard Focused
+PHONE   Other, 0x11492a6c0, {{54.0, 202.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x114929040, {{54.0, 204.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE   Cell, 0x10ae25a40, {{24.0, 291.3}, {234.0, 77.0}}
+PHONE   Cell, 0x10ae252c0, {{16.0, 379.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10ae26580, {{16.0, 421.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10ae26440, {{16.0, 484.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10ae261c0, {{16.0, 547.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10ae25b80, {{16.0, 589.3}, {250.0, 42.0}}
+PHONE   MenuItem, 0x11492c3c0, {{20.0, 215.0}, {70.3, 44.0}}, label: 'Paste'
+PHONE   MenuItem, 0x11492cb40, {{90.3, 215.0}, {83.0, 44.0}}, label: 'AutoFill'
+PHONE 41-more-4-pasted
+PHONE   Cell, 0x11492b340, {{0.0, 168.0}, {402.0, 130.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/B59D5819-72BB-4D9F-8585-65F27865331C>', label: 'Incomplete'
+PHONE   TextField, 0x114928640, {{54.0, 178.0}, {298.0, 44.0}}, label: 'Title', value: Apples
+PHONE   Other, 0x114928780, {{54.0, 222.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x11492a940, {{54.0, 224.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE   Cell, 0x10ae26300, {{0.0, 168.0}, {402.0, 130.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/B59D5819-72BB-4D9F-8585-65F27865331C>', label: 'Incomplete'
+PHONE   TextField, 0x10ae257c0, {{54.0, 178.0}, {298.0, 44.0}}, label: 'Title', value: Apples
+PHONE   Other, 0x114931900, {{54.0, 222.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x114930640, {{54.0, 224.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE   Cell, 0x114931cc0, {{24.0, 291.3}, {234.0, 77.0}}
+PHONE   Cell, 0x10aebde00, {{16.0, 379.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10aebe300, {{16.0, 421.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10aebc640, {{16.0, 484.3}, {250.0, 42.0}}
+PHONE   Cell, 0x114942080, {{16.0, 547.3}, {250.0, 42.0}}
+PHONE   Cell, 0x114943e80, {{16.0, 589.3}, {250.0, 42.0}}
+PHONE 41-more-5-done
+PHONE   Cell, 0x114903840, {{0.0, 168.0}, {402.0, 130.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/B59D5819-72BB-4D9F-8585-65F27865331C>', label: 'Incomplete'
+PHONE   TextField, 0x10aeb9f40, {{54.0, 178.0}, {298.0, 44.0}}, label: 'Title', value: Apples
+PHONE   Other, 0x10aeb8dc0, {{54.0, 222.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x10aeba1c0, {{54.0, 224.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE   Cell, 0x114942bc0, {{0.0, 168.0}, {402.0, 130.0}}, identifier: '<x-apple-reminderkit://REMCDReminder/B59D5819-72BB-4D9F-8585-65F27865331C>', label: 'Incomplete'
+PHONE   TextField, 0x114942080, {{54.0, 178.0}, {298.0, 44.0}}, label: 'Title', value: Apples
+PHONE   Other, 0x10aebc640, {{54.0, 222.0}, {332.0, 21.0}}, identifier: 'Cell content stack view'
+PHONE   TextField, 0x10aebe6c0, {{54.0, 224.0}, {332.0, 18.0}}, identifier: 'Notes text view', label: 'Notes', placeholderValue: 'Add Note'
+PHONE   Cell, 0x114930a00, {{24.0, 291.3}, {234.0, 77.0}}
+PHONE   Cell, 0x114930500, {{16.0, 379.3}, {250.0, 42.0}}
+PHONE   Cell, 0x114931b80, {{16.0, 421.3}, {250.0, 42.0}}
+PHONE   Cell, 0x114930140, {{16.0, 484.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10ae26940, {{16.0, 547.3}, {250.0, 42.0}}
+PHONE   Cell, 0x10ae24640, {{16.0, 589.3}, {250.0, 42.0}}
+Test Case '-[PhoneUITests.PhoneUITests test2More]' passed (163.727 seconds).
+** TEST SUCCEEDED **
