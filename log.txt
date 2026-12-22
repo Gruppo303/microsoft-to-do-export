@@ -1,0 +1,180 @@
+
+=== this Mac (12:41:03)
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+arm64
+System Integrity Protection status: disabled.
+Xcode 27.1
+runner
+
+=== permissions (12:41:03)
+allowed:
+  /usr/bin/osascript
+  /bin/bash
+  /bin/sh
+  /bin/zsh
+  /usr/libexec/sshd-keygen-wrapper
+  /usr/libexec/sshd-session
+  /tmp/dump
+  /opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python
+  /usr/bin/sudo
+  /Users/runner/actions-runner/cached/bin/Runner.Worker
+  /Users/runner/actions-runner/cached/bin/Runner.Listener
+  /opt/hca/hosted-compute-agent
+  com.apple.ScriptEditor2
+  com.apple.Terminal
+  com.apple.reminders
+  com.apple.iCal
+Traceback (most recent call last):
+  File "/Users/runner/work/microsoft-to-do-export/microsoft-to-do-export/mac/grant.py", line 49, in <module>
+    con = sqlite3.connect(sys.argv[1])
+sqlite3.OperationalError: unable to open database file
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 0
+CALENDAR Calendar - 0
+CALENDAR Birthdays - 0
+CALENDAR US Holidays - 97
+button Allow of window 1 of application process UserNotificationCenter
+button Allow Full Access of window 1 of application process UserNotificationCenter
+Finder
+
+=== Reminders: first screens (12:41:29)
+
+=== a file with to-dos (.ics, VTODO) opened with Reminders, the question about iCloud set aside (12:41:39)
+open: 0
+[picture 03-todos-with-reminders]
+ button 2 of toolbar 1 of window Reminders of application process Reminders
+ button 3 of toolbar 1 of window Reminders of application process Reminders
+ button 1 of text field 1 of group 1 of toolbar 1 of window Reminders of application process Reminders
+ button 1 of window Reminders of application process Reminders
+ button 2 of window Reminders of application process Reminders
+ group 1 of button 2 of window Reminders of application process Reminders
+ button 3 of window Reminders of application process Reminders
+ sheet 1 of window Reminders of application process Reminders
+ static text Enable iCloud Syncing? of sheet 1 of window Reminders of application process Reminders
+ enable Reminders syncing for your Apple Account in Settings. of sheet 1 of window Reminders of application process Reminders
+ button Open System Settings of sheet 1 of window Reminders of application process Reminders
+ button Not Now of sheet 1 of window Reminders of application process Reminders
+button Not Now of sheet 1 of window Reminders of application process Reminders
+64:120: execution error: System Events got an error: Can’t get button 1 of window 1 of process "Reminders" whose name = "Not Now". Invalid index. (-1719)
+[picture 04-todos-not-now]
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 0
+CALENDAR Calendar - 0
+CALENDAR Birthdays - 0
+CALENDAR US Holidays - 97
+[picture 05-todos-again]
+64:131: execution error: System Events got an error: Can’t get sheet 1 of window 1 of process "Reminders". Invalid index. (-1719)
+64:120: execution error: System Events got an error: Can’t get button 1 of window 1 of process "Reminders" whose name = "Not Now". Invalid index. (-1719)
+[picture 06-todos-double-click]
+Finder, Reminders
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 0
+CALENDAR Calendar - 0
+CALENDAR Birthdays - 0
+CALENDAR US Holidays - 97
+
+=== the same file given to Calendar (12:42:03)
+[picture 06-todos-calendar]
+[picture 06-todos-calendar-after]
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 0
+CALENDAR Calendar - 0
+CALENDAR Birthdays - 0
+CALENDAR US Holidays - 97
+31:35: execution error: Calendar got an error: User canceled. (-128)
+
+=== lines pasted into a new reminder (12:42:15)
+64:131: execution error: System Events got an error: Can’t get sheet 1 of window 1 of process "Reminders". Invalid index. (-1719)
+64:120: execution error: System Events got an error: Can’t get button 1 of window 1 of process "Reminders" whose name = "Not Now". Invalid index. (-1719)
+[picture 07-lines]
+[picture 07-lines-after]
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 5
+  • Milk | done false | due - | alerts  | repeats  | notes 
+  • Bread | done false | due - | alerts  | repeats  | notes 
+  • Wholemeal | done false | due - | alerts  | repeats  | notes 
+  • Pay rent 5 January 2027 | done false | due - | alerts  | repeats  | notes 
+  • Call the plumber tomorrow at 5pm | done false | due - | alerts  | repeats  | notes 
+CALENDAR Calendar - 0
+CALENDAR Birthdays - 0
+CALENDAR US Holidays - 97
+
+=== a checklist in Markdown pasted into a new reminder (12:42:26)
+64:131: execution error: System Events got an error: Can’t get sheet 1 of window 1 of process "Reminders". Invalid index. (-1719)
+64:120: execution error: System Events got an error: Can’t get button 1 of window 1 of process "Reminders" whose name = "Not Now". Invalid index. (-1719)
+[picture 07-markdown]
+[picture 07-markdown-after]
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 8
+  • Milk | done false | due - | alerts  | repeats  | notes 
+  • Bread | done false | due - | alerts  | repeats  | notes 
+  • Wholemeal | done false | due - | alerts  | repeats  | notes 
+  • Pay rent 5 January 2027 | done false | due - | alerts  | repeats  | notes 
+  • Call the plumber tomorrow at 5pm | done false | due - | alerts  | repeats  | notes 
+  • - [ ] Apples | done false | due - | alerts  | repeats  | notes 
+  • - [x] Pears | done false | due - | alerts  | repeats  | notes 
+  • - [ ] Ripe ones | done false | due - | alerts  | repeats  | notes 
+CALENDAR Calendar - 0
+CALENDAR Birthdays - 0
+CALENDAR US Holidays - 97
+
+=== Apple Calendar: our file, double click (12:42:37)
+[picture 08-calendar]
+No, Yes,, missing value, missing value, missing value
+,,
+[picture 09-calendar-after]
+reminders access: true 
+calendar access: true 
+REMINDER LIST Reminders - 8
+  • Milk | done false | due - | alerts  | repeats  | notes 
+  • Bread | done false | due - | alerts  | repeats  | notes 
+  • Wholemeal | done false | due - | alerts  | repeats  | notes 
+  • Pay rent 5 January 2027 | done false | due - | alerts  | repeats  | notes 
+  • Call the plumber tomorrow at 5pm | done false | due - | alerts  | repeats  | notes 
+  • - [ ] Apples | done false | due - | alerts  | repeats  | notes 
+  • - [x] Pears | done false | due - | alerts  | repeats  | notes 
+  • - [ ] Ripe ones | done false | due - | alerts  | repeats  | notes 
+CALENDAR Calendar - 0
+CALENDAR Birthdays - 0
+CALENDAR US Holidays - 97
+
+=== Shortcuts: signing without an account (12:42:55)
+Error: The file couldn’t be opened because it isn’t in the correct format.
+sign: 1
+
+=== simulated iPhone (12:42:55)
+watchOS 27.0 (27.0 - 24R362) - com.apple.CoreSimulator.SimRuntime.watchOS-27-0
+watchOS 27.2 (27.2 - 24S118) - com.apple.CoreSimulator.SimRuntime.watchOS-27-2
+visionOS 27.0 (27.0 - 24M362) - com.apple.CoreSimulator.SimRuntime.xrOS-27-0
+visionOS 27.2 (27.2 - 24N120) - com.apple.CoreSimulator.SimRuntime.xrOS-27-2
+phone: F852F897-E237-4900-A00E-504F5C61EED1
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest xcodegen (2.49.1)
+[32m==>[0m [1mFetching downloads for: [32mxcodegen[39m[0m
+✔︎ Bottle xcodegen (2.49.1)
+xcodebuild: 0
+Test Case '-[PhoneUITests.PhoneUITests test1Lines]' started.
+PHONE picture 30-lines-pasted
+PHONE 30-lines pasted: 0 fields
+PHONE picture 30-lines-done
+PHONE 30-lines done: 0 fields
+Test Case '-[PhoneUITests.PhoneUITests test1Lines]' passed (60.559 seconds).
+Test Case '-[PhoneUITests.PhoneUITests test2Html]' started.
+PHONE picture 31-html-pasted
+PHONE 31-html pasted: 2 fields
+PHONE   TextField, 0x107b5c500, {{36.0, 157.3}, {330.0, 34.0}}, identifier: 'Quick Entry Title Field', label: 'Title', placeholderValue: 'Title', Keyboard Focused
+PHONE   TextField, 0x107b5e1c0, {{36.0, 210.3}, {330.0, 22.0}}, identifier: 'Notes text view', label: 'Notes'
+PHONE picture 31-html-done
+PHONE 31-html done: 2 fields
+PHONE   TextField, 0x1102d5540, {{36.0, 157.3}, {330.0, 34.0}}, identifier: 'Quick Entry Title Field', label: 'Title', placeholderValue: 'Title', Keyboard Focused
+PHONE   TextField, 0x1102d66c0, {{36.0, 210.3}, {330.0, 22.0}}, identifier: 'Notes text view', label: 'Notes'
+Test Case '-[PhoneUITests.PhoneUITests test2Html]' passed (63.452 seconds).
+** TEST SUCCEEDED **
