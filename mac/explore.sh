@@ -19,12 +19,24 @@ t "this Mac"
 sw_vers; uname -m; csrutil status; xcodebuild -version | head -1; stat -f %Su /dev/console
 
 t permissions
+# On macOS 27 the question about reminders appears all the same: someone has to press Allow.
+allow() {
+  for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
+    for p in UserNotificationCenter CoreServicesUIAgent; do
+      at_most 10 osascript -e "tell application \"System Events\" to tell process \"$p\" to click button \"Allow\" of window 1" 2>/dev/null
+      at_most 10 osascript -e "tell application \"System Events\" to tell process \"$p\" to click button \"Allow Full Access\" of window 1" 2>/dev/null
+    done
+    sleep 3
+  done
+}
 swiftc "$here/dump.swift" -o /tmp/dump -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker "$here/dump.plist"
 user_db="$HOME/Library/Application Support/com.apple.TCC/TCC.db"
 sudo GITHUB_ACTIONS=1 "$(command -v python3)" "$here/grant.py" "/Library/Application Support/com.apple.TCC/TCC.db" /tmp/dump | tail -30
 sudo GITHUB_ACTIONS=1 "$(command -v python3)" "$here/grant.py" "$user_db" /tmp/dump | tail -1
 sudo killall tccd 2>/dev/null; sleep 2
-dump_all
+allow >/tmp/allow.txt 2>&1 </dev/null & dump_all
+cat /tmp/allow.txt
+at_most 20 osascript -e 'tell application "System Events" to get name of every process whose visible is true'
 
 t "Reminders: first screens"
 open -a Reminders; sleep 8
@@ -46,12 +58,19 @@ open -a Calendar "$here/tasks.ics"; sleep 7; shot 06-todos-calendar
 at_most 20 osascript -e 'tell application "System Events" to key code 36'; sleep 4; shot 06-todos-calendar-after; dump_all
 at_most 20 osascript -e 'tell application "Calendar" to quit'
 
-t "many lines pasted on the list, outside any reminder"
-printf 'Milk\nBread\nPay rent 5 January 2027\nCall the plumber\n' | pbcopy
-open -a Reminders; sleep 2; not_now
-ui Reminders 'get enabled of menu item "Paste" of menu 1 of menu bar item "Edit" of menu bar 1'
-ui Reminders 'click menu item "Paste" of menu 1 of menu bar item "Edit" of menu bar 1'; sleep 3; shot 07-pasted-on-list
-dump_all
+paste_lines() { # name of the picture, text
+  printf %b "$2" | pbcopy
+  open -a Reminders; sleep 2; not_now
+  at_most 20 osascript -e 'tell application "System Events" to keystroke "n" using command down'; sleep 1
+  at_most 20 osascript -e 'tell application "System Events" to keystroke "v" using command down'; sleep 3; shot "$1"
+  at_most 20 osascript -e 'tell application "System Events" to key code 36'; sleep 1
+  at_most 20 osascript -e 'tell application "System Events" to key code 53'; sleep 2; shot "$1-after"
+  dump_all
+}
+t "lines pasted into a new reminder"
+paste_lines 07-lines 'Milk\nBread\n\tWholemeal\nPay rent 5 January 2027\nCall the plumber tomorrow at 5pm'
+t "a checklist in Markdown pasted into a new reminder"
+paste_lines 07-markdown '- [ ] Apples\n- [x] Pears\n  - [ ] Ripe ones\n'
 
 t "Apple Calendar: our file, double click"
 if [ -f "$here/calendar.ics" ]; then

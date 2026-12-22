@@ -9,7 +9,6 @@ on:
       - .github/workflows/mac.yml
 permissions:
   contents: write
-concurrency: mac
 jobs:
   mac:
     runs-on: ${{ matrix.os }}
