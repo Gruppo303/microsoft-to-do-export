@@ -1,0 +1,32 @@
+name: On a real Mac
+# Opens the calendar file with Apple's own programs and looks at what arrived. The results
+# (log and pictures) go to the "mac-results-…" branches.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - mac/**
+      - .github/workflows/mac.yml
+permissions:
+  contents: write
+concurrency: mac
+jobs:
+  mac:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, xcode-27]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - name: Look
+        run: mac/explore.sh /tmp/results
+      - name: Keep the results
+        if: always()
+        run: |
+          cd /tmp/results
+          git init -q -b "mac-results-${{ matrix.os }}"
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Results for $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "mac-results-${{ matrix.os }}"

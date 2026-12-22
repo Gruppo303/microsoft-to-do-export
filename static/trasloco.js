@@ -1,0 +1,879 @@
+/*
+ * I file del trasloco da Microsoft To Do: dalle liste lette a Excel, calendario, testo,
+ * zip, Promemoria di Apple e Spuntly.
+ *
+ * Qui non c'è rete né pagina: entrano le liste, escono i file. Le liste hanno la forma che
+ * dà Microsoft Graph (`todoTaskList` con dentro `tasks`), la stessa di todo.json: chi un
+ * giorno leggerà il file che Microsoft ha promesso di dare deve solo riportarlo a quella
+ * forma, e tutte le uscite funzionano già.
+ *
+ * Chi legge le liste e disegna la pagina è static/todo-liste.js; chi parla con Google
+ * Attività è static/trasloco-google.js. Prove in Node: apps/site/strumenti/prova-todo.mjs
+ * e prova-trasloco.mjs. Che cosa accetta ogni programma, e perché i file sono fatti così:
+ * docs/dev/trasloco-todo.md.
+ */
+(function (radice, fabbrica) {
+  'use strict';
+  var T = fabbrica();
+  if (typeof module === 'object' && module.exports) module.exports = T;
+  else if (radice) radice.SpuntlyTrasloco = T;
+})(typeof window !== 'undefined' ? window : this, function () {
+  'use strict';
+
+  var FORMATO = 'spuntly-todo-export';
+  var VERSIONE = 1;
+
+  // --- Zip (solo «stored»: niente compressione, file sempre leggibili) -----------------
+
+  var TABELLA_CRC = null;
+  function crc32(b) {
+    if (!TABELLA_CRC) {
+      TABELLA_CRC = new Uint32Array(256);
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        TABELLA_CRC[n] = c >>> 0;
+      }
+    }
+    var crc = 0xffffffff;
+    for (var i = 0; i < b.length; i++) crc = TABELLA_CRC[(crc ^ b[i]) & 0xff] ^ (crc >>> 8);
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function utf8(s) {
+    return new TextEncoder().encode(s);
+  }
+
+  /** Zip da [{ nome, dati: Uint8Array }] (nomi UTF-8, data di adesso). */
+  /** Con `aPezzi` restituisce i pezzi da dare a un Blob: niente copia unica di tutto (fino a 1 GB) in memoria. */
+  function zip(files, adesso, aPezzi) {
+    var d = adesso || new Date();
+    var ora = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xffff;
+    var giorno = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xffff;
+    var parti = [];
+    var centrale = [];
+    var pos = 0;
+    files.forEach(function (f) {
+      var nome = utf8(f.nome);
+      var crc = crc32(f.dati);
+      var loc = new DataView(new ArrayBuffer(30));
+      loc.setUint32(0, 0x04034b50, true);
+      loc.setUint16(4, 20, true);
+      loc.setUint16(6, 0x0800, true);
+      loc.setUint16(8, 0, true);
+      loc.setUint16(10, ora, true);
+      loc.setUint16(12, giorno, true);
+      loc.setUint32(14, crc, true);
+      loc.setUint32(18, f.dati.length, true);
+      loc.setUint32(22, f.dati.length, true);
+      loc.setUint16(26, nome.length, true);
+      loc.setUint16(28, 0, true);
+      var cen = new DataView(new ArrayBuffer(46));
+      cen.setUint32(0, 0x02014b50, true);
+      cen.setUint16(4, 20, true);
+      cen.setUint16(6, 20, true);
+      cen.setUint16(8, 0x0800, true);
+      cen.setUint16(10, 0, true);
+      cen.setUint16(12, ora, true);
+      cen.setUint16(14, giorno, true);
+      cen.setUint32(16, crc, true);
+      cen.setUint32(20, f.dati.length, true);
+      cen.setUint32(24, f.dati.length, true);
+      cen.setUint16(28, nome.length, true);
+      cen.setUint32(42, pos, true);
+      parti.push(new Uint8Array(loc.buffer), nome, f.dati);
+      centrale.push(new Uint8Array(cen.buffer), nome);
+      pos += 30 + nome.length + f.dati.length;
+    });
+    var inizio = pos;
+    var lung = centrale.reduce(function (a, b) {
+      return a + b.length;
+    }, 0);
+    var fine = new DataView(new ArrayBuffer(22));
+    fine.setUint32(0, 0x06054b50, true);
+    fine.setUint16(8, files.length, true);
+    fine.setUint16(10, files.length, true);
+    fine.setUint32(12, lung, true);
+    fine.setUint32(16, inizio, true);
+    var tutto = parti.concat(centrale, [new Uint8Array(fine.buffer)]);
+    if (aPezzi) return tutto;
+    var out = new Uint8Array(inizio + lung + 22);
+    var o = 0;
+    tutto.forEach(function (p) {
+      out.set(p, o);
+      o += p.length;
+    });
+    return out;
+  }
+
+  // --- Testi da quello che dà Microsoft ----------------------------------------------------
+
+  var ENTITA = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+  /** Toglie i blocchi <script>, <style> e <head> con il loro contenuto, in un passo solo (niente regex che torna indietro). */
+  function senzaBlocchi(s) {
+    var basso = s.toLowerCase();
+    var out = '';
+    var da = 0;
+    var cerca = 0;
+    for (;;) {
+      var i = basso.indexOf('<', cerca);
+      if (i < 0) break;
+      var nome = /^<(script|style|head)[\s>]/.exec(basso.slice(i, i + 8));
+      if (!nome) {
+        cerca = i + 1;
+        continue;
+      }
+      var fine = basso.indexOf('</' + nome[1], i);
+      out += s.slice(da, i);
+      if (fine < 0) return out;
+      var chiude = basso.indexOf('>', fine);
+      da = cerca = chiude < 0 ? basso.length : chiude + 1;
+    }
+    return out + s.slice(da);
+  }
+
+  /** Spazi in fondo a ogni riga tolti, in un passo solo. */
+  function senzaSpaziInFondo(s) {
+    return s
+      .split('\n')
+      .map(function (r) {
+        var n = r.length;
+        while (n > 0 && (r.charCodeAt(n - 1) === 32 || r.charCodeAt(n - 1) === 9)) n--;
+        return r.slice(0, n);
+      })
+      .join('\n');
+  }
+
+  /** Testo semplice dal corpo di un'attività (HTML o testo), senza usare il DOM. Ogni passo è lineare: un testo preparato apposta non blocca la pagina. */
+  function testoDi(body) {
+    if (!body || typeof body.content !== 'string') return '';
+    var s = body.content;
+    if (String(body.contentType).toLowerCase() === 'html') {
+      s = senzaBlocchi(s)
+        .replace(/<br[^<>]*>/gi, '\n')
+        .replace(/<\/(p|div|ul|ol|h[1-6]|tr)[^<>]*>/gi, '\n')
+        .replace(/<li[^<>]*>/gi, '\n- ')
+        .replace(/<[^<>]*>/g, '')
+        .replace(/&(#x?[0-9a-f]{1,8}|[a-z]{1,10});/gi, function (m, e) {
+          if (e[0] === '#') {
+            var n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+            return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : '';
+          }
+          return Object.prototype.hasOwnProperty.call(ENTITA, e.toLowerCase()) ? ENTITA[e.toLowerCase()] : m;
+        });
+    }
+    return senzaSpaziInFondo(s.replace(/\r\n?/g, '\n'))
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  function due(n) {
+    return (n < 10 ? '0' : '') + n;
+  }
+
+  /**
+   * Giorno di una scadenza («AAAA-MM-GG»): mezzanotte nel fuso dichiarato = quel
+   * giorno; altrimenti l'istante in UTC portato all'ora di questo computer (come il
+   * programma, crates/ar-import/src/todo.rs `due_day`).
+   */
+  function giornoDi(dtz) {
+    if (!dtz || typeof dtz.dateTime !== 'string') return '';
+    var s = dtz.dateTime;
+    if (!/^\d{4}-\d\d-\d\d/.test(s)) return '';
+    if (/T00:00(:00(\.0+)?)?$/.test(s) || s.length === 10) return s.slice(0, 10);
+    if (String(dtz.timeZone || 'UTC').toUpperCase() !== 'UTC') return s.slice(0, 10);
+    var d = new Date(s.replace(/(\.\d{3})\d*$/, '$1') + 'Z');
+    if (isNaN(d.getTime())) return s.slice(0, 10);
+    return d.getFullYear() + '-' + due(d.getMonth() + 1) + '-' + due(d.getDate());
+  }
+
+  /** Data e ora di un promemoria, all'ora di questo computer se è in UTC. */
+  function quandoDi(dtz) {
+    if (!dtz || typeof dtz.dateTime !== 'string' || !/^\d{4}-\d\d-\d\d/.test(dtz.dateTime)) return '';
+    var s = dtz.dateTime;
+    if (String(dtz.timeZone || 'UTC').toUpperCase() === 'UTC') {
+      var d = new Date(s.replace(/(\.\d{3})\d*$/, '$1') + 'Z');
+      if (!isNaN(d.getTime())) return d.getFullYear() + '-' + due(d.getMonth() + 1) + '-' + due(d.getDate()) + ' ' + due(d.getHours()) + ':' + due(d.getMinutes());
+    }
+    return s.slice(0, 10) + ' ' + s.slice(11, 16);
+  }
+
+  function ripetizioneDi(rec, t) {
+    var p = rec && rec.pattern;
+    if (!p || !p.type) return '';
+    var n = p.interval > 1 ? p.interval : 1;
+    var b = t.ripete && t.ripete[p.type];
+    var base = Array.isArray(b) ? (n === 1 ? b[0] : b[1]) : b || p.type;
+    var s = String(base).replace('{n}', n);
+    var relativa = p.type === 'relativeMonthly' || p.type === 'relativeYearly';
+    if ((p.type === 'weekly' || relativa) && p.daysOfWeek && p.daysOfWeek.length) {
+      // «ogni mese (ultimo ven)»: senza il posto la regola non si capirebbe.
+      s += ' (' + (relativa && t.posti && t.posti[p.index] ? t.posti[p.index] + ' ' : '') + p.daysOfWeek.map(function (g) {
+        return (t.giorni && t.giorni[g]) || g;
+      }).join(', ') + ')';
+    }
+    return s;
+  }
+
+  function cella(v) {
+    var s = v === undefined || v === null ? '' : String(v);
+    // Una cella che comincia con = + - @ sarebbe una formula in Excel: si neutralizza.
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    if (/[",;\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  /** CSV per Excel: una riga per attività (con BOM, così Excel legge gli accenti). */
+  function comeCsv(liste, t) {
+    var sep = t.separatore || ',';
+    var righe = [t.colonne.map(cella).join(sep)];
+    liste.forEach(function (l) {
+      (l.tasks || []).forEach(function (a) {
+        var passi = (a.checklistItems || []).map(function (c) {
+          return (c.isChecked ? '[x] ' : '[ ] ') + (c.displayName || '');
+        });
+        righe.push(
+          [
+            l.displayName || '',
+            a.title || '',
+            (t.stati && t.stati[a.status]) || a.status || '',
+            a.importance === 'high' ? t.si : '',
+            giornoDi(a.dueDateTime),
+            a.isReminderOn ? quandoDi(a.reminderDateTime) : '',
+            ripetizioneDi(a.recurrence, t),
+            passi.join('\n'),
+            testoDi(a.body),
+            (a.categories || []).join(', '),
+            (a.createdDateTime || '').slice(0, 10),
+            a.completedDateTime ? giornoDi(a.completedDateTime) : '',
+          ]
+            .map(cella)
+            .join(sep),
+        );
+      });
+    });
+    return '\ufeff' + righe.join('\r\n') + '\r\n';
+  }
+
+  /** Markdown: una sezione per lista, le attività come caselle da spuntare. */
+  function comeMarkdown(liste, t) {
+    var out = [];
+    liste.forEach(function (l) {
+      out.push('# ' + (l.displayName || t.senzaNome).replace(/\n/g, ' '));
+      out.push('');
+      var tasks = l.tasks || [];
+      if (!tasks.length) out.push('_' + t.vuota + '_', '');
+      tasks.forEach(function (a) {
+        var fatto = a.status === 'completed';
+        var dati = [];
+        var g = giornoDi(a.dueDateTime);
+        if (g) dati.push(t.scadenza + ' ' + g);
+        if (a.isReminderOn && a.reminderDateTime) dati.push(t.promemoria + ' ' + quandoDi(a.reminderDateTime));
+        var r = ripetizioneDi(a.recurrence, t);
+        if (r) dati.push(r);
+        if (a.importance === 'high') dati.push(t.importante);
+        out.push('- [' + (fatto ? 'x' : ' ') + '] ' + (a.title || '').replace(/\n/g, ' ') + (dati.length ? ' (' + dati.join(', ') + ')' : ''));
+        (a.checklistItems || []).forEach(function (c) {
+          out.push('  - [' + (c.isChecked ? 'x' : ' ') + '] ' + (c.displayName || '').replace(/\n/g, ' '));
+        });
+        var testo = testoDi(a.body);
+        if (testo) testo.split('\n').forEach(function (riga) {
+          out.push('  ' + riga);
+        });
+        (a.linkedResources || []).forEach(function (lr) {
+          if (/^https?:\/\//i.test(lr.webUrl || '')) out.push('  ' + (lr.displayName ? lr.displayName + ': ' : '') + lr.webUrl);
+        });
+        (a.attachments || []).forEach(function (f) {
+          out.push('  📎 ' + (f.name || '') + (f.file ? ' (' + f.file + ')' : ''));
+        });
+      });
+      out.push('');
+    });
+    return out.join('\n');
+  }
+  // --- Le attività, in una forma sola ----------------------------------------------------
+
+  /** Le liste scelte (`quali` = posizioni), con o senza le attività già fatte. */
+  function scegli(liste, quali, conFatte) {
+    return liste
+      .filter(function (l, i) {
+        return !quali || quali.indexOf(i) >= 0;
+      })
+      .map(function (l) {
+        return Object.assign({}, l, {
+          tasks: (l.tasks || []).filter(function (a) {
+            return conFatte || a.status !== 'completed';
+          }),
+        });
+      });
+  }
+
+  function linkDi(a) {
+    return (a.linkedResources || [])
+      .filter(function (lr) {
+        return /^https?:\/\//i.test((lr && lr.webUrl) || '');
+      })
+      .map(function (lr) {
+        return { nome: lr.displayName || '', url: lr.webUrl };
+      });
+  }
+
+  /** Promemoria acceso → { giorno: 'AAAA-MM-GG', ora: 'HH:MM', ms } all'ora di questo computer. */
+  function promemoriaDi(a) {
+    var s = a.isReminderOn ? quandoDi(a.reminderDateTime) : '';
+    if (!s) return null;
+    var ora = /^\d\d:\d\d$/.test(s.slice(11)) ? s.slice(11) : '00:00';
+    var ms = new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10), +ora.slice(0, 2), +ora.slice(3)).getTime();
+    return { giorno: s.slice(0, 10), ora: ora, ms: ms };
+  }
+
+  /** Note, passaggi e collegamenti in un testo solo: per i posti che hanno un campo note e basta. */
+  function noteDi(a, t, conPassi) {
+    var parti = [];
+    var testo = testoDi(a.body);
+    if (testo) parti.push(testo);
+    var passi = a.checklistItems || [];
+    if (conPassi && passi.length) {
+      parti.push(
+        passi
+          .map(function (c) {
+            return (c.isChecked ? '☑ ' : '☐ ') + (c.displayName || '').replace(/\s*\n\s*/g, ' ');
+          })
+          .join('\n'),
+      );
+    }
+    var link = linkDi(a).map(function (l) {
+      return (l.nome ? l.nome + ': ' : '') + l.url;
+    });
+    if (link.length) parti.push(link.join('\n'));
+    var file = (a.attachments || []).map(function (f) {
+      return f.name || '';
+    }).filter(Boolean);
+    if (file.length) parti.push(t.allegatiRimasti + ' ' + file.join(', '));
+    return parti.join('\n\n');
+  }
+
+  function titoloDi(a, t) {
+    return String(a.title || '').replace(/\s+/g, ' ').trim() || t.senzaTitolo;
+  }
+
+  /** Taglia senza spezzare un'emoji a metà. */
+  function taglia(s, max) {
+    if (s.length <= max) return s;
+    var fine = max - 1;
+    var c = s.charCodeAt(fine - 1);
+    if (c >= 0xd800 && c < 0xdc00) fine--;
+    return s.slice(0, fine) + '…';
+  }
+
+  // --- Excel (.xlsx) ----------------------------------------------------------------------
+
+  /** Testo per l'XML di un foglio: senza i caratteri che l'XML vieta, `_x0041_` compreso. */
+  function xml(v) {
+    return String(v)
+      .replace(/\r\n?/g, '\n')
+      .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '')
+      .replace(/[\ud800-\udbff](?![\udc00-\udfff])|(^|[^\ud800-\udbff])[\udc00-\udfff]/g, '$1')
+      .replace(/_(x[0-9a-f]{4}_)/gi, '_x005F_$1')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function colonna(i) {
+    return String.fromCharCode(65 + i);
+  }
+
+  /** Numero di Excel di un giorno (e di un'ora): i giorni dal 30/12/1899. */
+  function serie(giorno, ora) {
+    var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(giorno || '');
+    if (!m || +m[1] < 1901) return null;
+    var n = (Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(1899, 11, 30)) / 86400000;
+    return ora ? n + (+ora.slice(0, 2) * 60 + +ora.slice(3)) / 1440 : n;
+  }
+
+  // Stili delle celle, nell'ordine di `cellXfs` qui sotto.
+  var S = { testo: 0, titoli: 1, giorno: 2, ora: 3, fatta: 4 };
+  var STILI =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="3"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font><font><strike/><sz val="11"/><color rgb="FF6B7280"/><name val="Calibri"/><family val="2"/></font></fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F2937"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="5">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf>' +
+    '<xf numFmtId="14" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf>' +
+    '<xf numFmtId="22" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf>' +
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+
+  /** Nome di un foglio: al più 31 caratteri, senza quelli che Excel rifiuta. */
+  function nomeFoglio(s) {
+    return taglia(String(s).replace(/[\[\]:*?\/\\]/g, ' ').replace(/^'+|'+$/g, '').trim(), 31) || 'To Do';
+  }
+
+  /**
+   * La cartella di Excel: un foglio con un'attività per riga (date vere, filtri accesi,
+   * titoli fermi) e uno con le liste. Le stringhe stanno nella tabella condivisa e non
+   * nelle celle, perché Numbers e qualche lettore vecchio leggono solo quella.
+   */
+  function comeXlsx(liste, t, adesso) {
+    var indice = new Map();
+    var stringhe = [];
+    var usi = 0;
+    function testo(v, stile) {
+      var s = taglia(String(v), 32000);
+      if (!s) return null;
+      var n = indice.get(s);
+      if (n === undefined) {
+        n = stringhe.length;
+        indice.set(s, n);
+        stringhe.push('<si><t xml:space="preserve">' + xml(s) + '</t></si>');
+      }
+      usi++;
+      return { t: ' t="s"', v: n, s: stile || S.testo };
+    }
+    function data(giorno, ora) {
+      var n = serie(giorno, ora);
+      return n === null ? testo(giorno || '') : { t: '', v: n, s: ora ? S.ora : S.giorno };
+    }
+    function numero(n) {
+      return { t: '', v: n, s: S.testo };
+    }
+    function foglio(righe, larghezze) {
+      var ultima = colonna(larghezze.length - 1) + righe.length;
+      return (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:' + ultima + '"/>' +
+        '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>' +
+        '<sheetFormatPr defaultRowHeight="15"/><cols>' +
+        larghezze.map(function (w, i) {
+          return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>';
+        }).join('') +
+        '</cols><sheetData>' +
+        righe.map(function (celle, r) {
+          return (
+            '<row r="' + (r + 1) + '">' +
+            celle.map(function (c, i) {
+              return c ? '<c r="' + colonna(i) + (r + 1) + '" s="' + c.s + '"' + c.t + '><v>' + c.v + '</v></c>' : '';
+            }).join('') +
+            '</row>'
+          );
+        }).join('') +
+        '</sheetData><autoFilter ref="A1:' + ultima + '"/><pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToHeight="0"/></worksheet>'
+      );
+    }
+    function titoli(nomi) {
+      return nomi.map(function (n) {
+        return testo(n, S.titoli);
+      });
+    }
+
+    var righe = [titoli(t.colonne)];
+    liste.forEach(function (l) {
+      (l.tasks || []).forEach(function (a) {
+        var p = promemoriaDi(a);
+        righe.push([
+          testo(l.displayName || t.senzaNome),
+          testo(titoloDi(a, t), a.status === 'completed' ? S.fatta : S.testo),
+          testo((t.stati && t.stati[a.status]) || a.status || ''),
+          testo(a.importance === 'high' ? t.si : ''),
+          data(giornoDi(a.dueDateTime)),
+          p ? data(p.giorno, p.ora) : null,
+          testo(ripetizioneDi(a.recurrence, t)),
+          testo((a.checklistItems || []).map(function (c) {
+            return (c.isChecked ? '☑ ' : '☐ ') + (c.displayName || '');
+          }).join('\n')),
+          testo(testoDi(a.body)),
+          testo((a.categories || []).join(', ')),
+          data((a.createdDateTime || '').slice(0, 10)),
+          data(a.completedDateTime ? giornoDi(a.completedDateTime) : ''),
+          testo(linkDi(a).map(function (x) {
+            return x.url;
+          }).join('\n')),
+          testo((a.attachments || []).map(function (f) {
+            return f.name || '';
+          }).filter(Boolean).join('\n')),
+        ]);
+      });
+    });
+    var elenco = [titoli(t.colonneListe)].concat(
+      liste.map(function (l) {
+        var fatte = (l.tasks || []).filter(function (a) {
+          return a.status === 'completed';
+        }).length;
+        return [testo(l.displayName || t.senzaNome), numero((l.tasks || []).length - fatte), numero(fatte), testo(l.isShared ? (l.isOwner === false ? t.condivisaDaAltri : t.condivisaDaTe) : '')];
+      }),
+    );
+    var uno = foglio(righe, [22, 44, 13, 12, 13, 18, 22, 36, 48, 18, 13, 13, 32, 24]);
+    var due_ = foglio(elenco, [34, 12, 12, 30]);
+    var nomi = [nomeFoglio(t.foglioAttivita), nomeFoglio(t.foglioListe)];
+    var P = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+    var R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+    var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    return zip(
+      [
+        ['[Content_Types].xml', X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="' + P + 'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="' + P + 'worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="' + P + 'worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="' + P + 'styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="' + P + 'sharedStrings+xml"/></Types>'],
+        ['_rels/.rels', X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + R + '/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+        ['xl/workbook.xml', X + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="' + R + '"><sheets><sheet name="' + xml(nomi[0]) + '" sheetId="1" r:id="rId1"/><sheet name="' + xml(nomi[1] === nomi[0] ? nomi[1].slice(0, 29) + ' 2' : nomi[1]) + '" sheetId="2" r:id="rId2"/></sheets></workbook>'],
+        ['xl/_rels/workbook.xml.rels', X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + R + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + R + '/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="' + R + '/styles" Target="styles.xml"/><Relationship Id="rId4" Type="' + R + '/sharedStrings" Target="sharedStrings.xml"/></Relationships>'],
+        ['xl/worksheets/sheet1.xml', uno],
+        ['xl/worksheets/sheet2.xml', due_],
+        ['xl/styles.xml', STILI],
+        ['xl/sharedStrings.xml', X + '<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="' + usi + '" uniqueCount="' + stringhe.length + '">' + stringhe.join('') + '</sst>'],
+      ].map(function (f) {
+        return { nome: f[0], dati: utf8(f[1]) };
+      }),
+      adesso,
+    );
+  }
+
+  // --- Calendario (.ics) --------------------------------------------------------------------
+
+  var GIORNI = { sunday: 'SU', monday: 'MO', tuesday: 'TU', wednesday: 'WE', thursday: 'TH', friday: 'FR', saturday: 'SA' };
+  var SETTIMANA = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+  var POSTI = { first: 1, second: 2, third: 3, fourth: 4, last: -1 };
+  /** Google Calendar non importa file sopra 1 MB: più grande si divide. */
+  var MAX_ICS = 900 * 1024;
+
+  function icsTesto(s) {
+    return String(s)
+      .replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '')
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\n/g, '\\n');
+  }
+
+  /** Una riga lunga si piega ogni 75 byte, senza tagliare un carattere a metà. */
+  function piega(riga) {
+    var out = '';
+    var n = 0;
+    for (var c of riga) {
+      var p = c.codePointAt(0);
+      var b = p < 0x80 ? 1 : p < 0x800 ? 2 : p < 0x10000 ? 3 : 4;
+      if (n + b > 74) {
+        out += '\r\n ';
+        n = 1;
+      }
+      out += c;
+      n += b;
+    }
+    return out;
+  }
+
+  /** Impronta corta e sempre uguale di un codice: lo stesso promemoria importato due volte resta uno. */
+  function impronta(s) {
+    var a = 0x811c9dc5;
+    var b = 0x01000193;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      a = Math.imul(a ^ c, 0x01000193);
+      b = Math.imul(b ^ (c + i), 0x5bd1e995);
+      b ^= b >>> 15;
+    }
+    return ('0000000' + (a >>> 0).toString(16)).slice(-8) + ('0000000' + (b >>> 0).toString(16)).slice(-8);
+  }
+
+  function icsGiorno(g) {
+    return g.replace(/-/g, '');
+  }
+  function icsUtc(ms) {
+    return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  }
+  function piuGiorni(g, n) {
+    return new Date(Date.UTC(+g.slice(0, 4), +g.slice(5, 7) - 1, +g.slice(8, 10) + n)).toISOString().slice(0, 10);
+  }
+  function icsOra(ms) {
+    var d = new Date(ms);
+    return d.getFullYear() + due(d.getMonth() + 1) + due(d.getDate()) + 'T' + due(d.getHours()) + due(d.getMinutes()) + due(d.getSeconds());
+  }
+
+  /**
+   * La regola di Microsoft in RRULE, o '' se non si riesce a dire.
+   * `fine` scrive la data dell'ultima volta come la vuole l'inizio (giorno o istante).
+   */
+  function regolaDi(rec, fine) {
+    var p = rec && rec.pattern;
+    if (!p) return '';
+    var n = p.interval > 1 ? ';INTERVAL=' + Math.min(999, Math.floor(p.interval)) : '';
+    var giorni = (p.daysOfWeek || [])
+      .map(function (g) {
+        return GIORNI[g];
+      })
+      .filter(Boolean);
+    var wkst = GIORNI[p.firstDayOfWeek] ? ';WKST=' + GIORNI[p.firstDayOfWeek] : '';
+    var r;
+    var posto = POSTI[p.index] || 1;
+    // Nel mese che non ha quel giorno To Do usa l'ultimo: per il 31 lo dice -1.
+    var nelMese = p.dayOfMonth >= 31 ? -1 : p.dayOfMonth;
+    if (p.type === 'daily') r = 'FREQ=DAILY' + n;
+    else if (p.type === 'weekly') r = 'FREQ=WEEKLY' + n + (giorni.length ? ';BYDAY=' + giorni.join(',') : '') + wkst;
+    else if (p.type === 'absoluteMonthly') r = 'FREQ=MONTHLY' + n + (nelMese ? ';BYMONTHDAY=' + nelMese : '');
+    else if (p.type === 'relativeMonthly' && giorni.length) r = 'FREQ=MONTHLY' + n + (giorni.length === 1 ? ';BYDAY=' + posto + giorni[0] : ';BYDAY=' + giorni.join(',') + ';BYSETPOS=' + posto);
+    else if (p.type === 'absoluteYearly') r = 'FREQ=YEARLY' + n + (p.month && p.dayOfMonth ? ';BYMONTH=' + p.month + ';BYMONTHDAY=' + (p.month === 2 && p.dayOfMonth >= 29 ? -1 : p.dayOfMonth) : '');
+    else if (p.type === 'relativeYearly' && giorni.length && p.month) r = 'FREQ=YEARLY' + n + ';BYMONTH=' + p.month + (giorni.length === 1 ? ';BYDAY=' + posto + giorni[0] : ';BYDAY=' + giorni.join(',') + ';BYSETPOS=' + posto);
+    else return '';
+    var g = rec.range || {};
+    if (g.type === 'endDate' && /^\d{4}-\d\d-\d\d/.test(g.endDate || '') && g.endDate > '0002') r += ';UNTIL=' + fine(g.endDate.slice(0, 10));
+    else if (g.type === 'numbered' && g.numberOfOccurrences > 0) r += ';COUNT=' + Math.floor(g.numberOfOccurrences);
+    return r;
+  }
+
+  /** I cambi d'ora di questo computer fra due anni: [istante, minuti prima, minuti dopo]. */
+  function cambiDora(da, a) {
+    var scarto = function (ms) {
+      return -new Date(ms).getTimezoneOffset();
+    };
+    var out = [];
+    var t = Date.UTC(da, 0, 1);
+    var fine = Date.UTC(a, 0, 1);
+    var ora = scarto(t);
+    while (t < fine) {
+      var poi = t + 86400000;
+      var dopo = scarto(poi);
+      if (dopo !== ora) {
+        var x = t;
+        var y = poi;
+        while (y - x > 60000) {
+          var m = Math.floor((x + y) / 120000) * 60000;
+          if (scarto(m) === ora) x = m;
+          else y = m;
+        }
+        out.push([y, ora, dopo]);
+        ora = dopo;
+      }
+      t = poi;
+    }
+    return { prima: scarto(Date.UTC(da, 0, 1)), cambi: out };
+  }
+
+  function icsScarto(min) {
+    var m = Math.abs(min);
+    return (min < 0 ? '-' : '+') + due(Math.floor(m / 60)) + due(m % 60);
+  }
+
+  /**
+   * Il fuso di questo computer come lo vuole il formato, per gli orari che si ripetono: le
+   * nove restano le nove anche dopo il cambio dell'ora. Dove il cambio segue una regola
+   * («ultima domenica di marzo») si scrive la regola, se no le date una per una.
+   */
+  function fusoIcs(nome, anno) {
+    var f = cambiDora(anno - 1, anno + 20);
+    var righe = ['BEGIN:VTIMEZONE', 'TZID:' + nome];
+    function blocco(tipo, inizio, da, a, extra) {
+      righe.push('BEGIN:' + tipo, 'DTSTART:' + inizio, 'TZOFFSETFROM:' + icsScarto(da), 'TZOFFSETTO:' + icsScarto(a), 'TZNAME:GMT' + icsScarto(a));
+      if (extra) righe.push(extra);
+      righe.push('END:' + tipo);
+    }
+    blocco('STANDARD', '19700101T000000', f.prima, f.prima);
+    var gruppi = {};
+    f.cambi.forEach(function (c) {
+      var k = c[1] + '>' + c[2];
+      // L'ora che segna l'orologio subito prima del cambio, come chiede il formato.
+      var d = new Date(c[0] + c[1] * 60000);
+      (gruppi[k] = gruppi[k] || []).push({ da: c[1], a: c[2], d: d, testo: d.toISOString().replace(/[-:]/g, '').slice(0, 15) });
+    });
+    Object.keys(gruppi).forEach(function (k) {
+      var g = gruppi[k];
+      var u = g[0];
+      var stesso = g.length > 1 && g.every(function (c, i) {
+        return c.d.getUTCFullYear() === u.d.getUTCFullYear() + i && c.d.getUTCMonth() === u.d.getUTCMonth() && c.d.getUTCDay() === u.d.getUTCDay() && c.testo.slice(8) === u.testo.slice(8);
+      });
+      var posto = 0;
+      if (stesso) {
+        var ultimi = new Date(Date.UTC(u.d.getUTCFullYear(), u.d.getUTCMonth() + 1, 0)).getUTCDate();
+        if (g.every(function (c) { return c.d.getUTCDate() > ultimi - 7; })) posto = -1;
+        else if (g.every(function (c) { return Math.ceil(c.d.getUTCDate() / 7) === Math.ceil(u.d.getUTCDate() / 7); })) posto = Math.ceil(u.d.getUTCDate() / 7);
+      }
+      var regola = posto ? 'RRULE:FREQ=YEARLY;BYMONTH=' + (u.d.getUTCMonth() + 1) + ';BYDAY=' + posto + SETTIMANA[u.d.getUTCDay()] : '';
+      var date = !posto && g.length > 1 ? 'RDATE:' + g.slice(1).map(function (c) { return c.testo; }).join(',') : '';
+      blocco(u.a > u.da ? 'DAYLIGHT' : 'STANDARD', u.testo, u.da, u.a, regola || date);
+    });
+    righe.push('END:VTIMEZONE');
+    return righe;
+  }
+
+  /**
+   * Il calendario: un evento per ogni attività da fare che ha una scadenza o un promemoria.
+   * Con un'ora (il promemoria del giorno della scadenza, o da solo) è un impegno di
+   * mezz'ora; senza, tutto il giorno. Non segna «occupato».
+   *
+   * Restituisce { file: [testo, …], eventi, senzaData, regoleLasciate }: più di un file solo
+   * quando uno supererebbe il limite di Google Calendar.
+   */
+  function comeIcs(liste, t, opz) {
+    opz = opz || {};
+    var adesso = opz.adesso || new Date();
+    var fuso = opz.fuso || (typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : '') || 'UTC';
+    var blocchi = [];
+    var conta = { eventi: 0, senzaData: 0, regoleLasciate: 0 };
+    var visti = Object.create(null);
+
+    liste.forEach(function (l) {
+      (l.tasks || []).forEach(function (a) {
+        if (a.status === 'completed') return;
+        var scade = giornoDi(a.dueDateTime);
+        var p = promemoriaDi(a);
+        if (!scade && !p) {
+          conta.senzaData++;
+          return;
+        }
+        var conOra = !!p && (!scade || p.giorno === scade);
+        var descr = [noteDi(a, t, true)];
+        if (a.importance === 'high') descr.push('★ ' + t.importante);
+        if (p && !conOra) descr.push(t.promemoria + ': ' + p.giorno + ' ' + p.ora);
+        var id = impronta(String(l.id || '') + '|' + String(a.id || a.title || ''));
+        while (visti[id]) id = impronta(id + 'x');
+        visti[id] = true;
+
+        var regola = regolaDi(a.recurrence, function (g) {
+          return conOra ? icsUtc(new Date(+g.slice(0, 4), +g.slice(5, 7) - 1, +g.slice(8, 10), 23, 59, 59).getTime()) : icsGiorno(g);
+        });
+        if (a.recurrence && a.recurrence.pattern && !regola) {
+          conta.regoleLasciate++;
+          descr.push(ripetizioneDi(a.recurrence, t));
+        }
+        function evento(uid, inizio, rrule) {
+          var r = ['BEGIN:VEVENT', 'UID:' + uid + '@spuntly.com', 'DTSTAMP:' + icsUtc(adesso.getTime())];
+          if (conOra) {
+            var fine = p.ms + 1800000;
+            if (rrule) r.push('DTSTART;TZID=' + fuso + ':' + icsOra(p.ms), 'DTEND;TZID=' + fuso + ':' + icsOra(fine));
+            else r.push('DTSTART:' + icsUtc(p.ms), 'DTEND:' + icsUtc(fine));
+          } else {
+            r.push('DTSTART;VALUE=DATE:' + icsGiorno(inizio), 'DTEND;VALUE=DATE:' + icsGiorno(piuGiorni(inizio, 1)));
+          }
+          if (rrule) r.push('RRULE:' + rrule);
+          r.push('SUMMARY:' + icsTesto(taglia(titoloDi(a, t), 1000)));
+          // Google Calendar taglia le descrizioni oltre 8.192 caratteri: si taglia prima, a misura.
+          var testo = descr.filter(Boolean).join('\n\n');
+          if (testo) r.push('DESCRIPTION:' + icsTesto(taglia(testo, 8000)));
+          var categorie = [l.displayName].concat(a.categories || []).filter(Boolean);
+          if (categorie.length) r.push('CATEGORIES:' + categorie.map(icsTesto).join(','));
+          if (a.importance === 'high') r.push('PRIORITY:1');
+          r.push('TRANSP:TRANSPARENT');
+          if (p) {
+            var min = 0;
+            if (!conOra) min = Math.round((p.ms - new Date(+scade.slice(0, 4), +scade.slice(5, 7) - 1, +scade.slice(8, 10)).getTime()) / 60000);
+            r.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsTesto(taglia(titoloDi(a, t), 200)), 'TRIGGER:' + (min < 0 ? '-' : '') + 'PT' + Math.abs(min) + 'M', 'END:VALARM');
+          }
+          r.push('END:VEVENT');
+          blocchi.push(r.map(piega).join('\r\n') + '\r\n');
+        }
+        evento('todo-' + id, scade, regola);
+        conta.eventi++;
+        // «Il 30 di ogni mese»: a febbraio To Do usa l'ultimo giorno, la regola lo salterebbe.
+        var pat = a.recurrence && a.recurrence.pattern;
+        if (regola && !conOra && pat.type === 'absoluteMonthly' && !(pat.interval > 1) && (pat.dayOfMonth === 29 || pat.dayOfMonth === 30)) {
+          var anno = +scade.slice(0, 4) + (scade.slice(5) > '02-27' ? 1 : 0);
+          var feb = new Date(Date.UTC(anno, 2, 0)).toISOString().slice(0, 10);
+          if (!a.recurrence.range || a.recurrence.range.type !== 'numbered') evento('todo-' + id + '-feb', feb, 'FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1' + (/;UNTIL=.*/.exec(regola) || [''])[0]);
+        }
+      });
+    });
+
+    var testa = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Spuntly//Trasloco da Microsoft To Do//IT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsTesto(t.nomeCalendario)]
+      .concat(fuso === 'UTC' ? [] : ['X-WR-TIMEZONE:' + fuso], fusoIcs(fuso, adesso.getFullYear()))
+      .map(piega)
+      .join('\r\n') + '\r\n';
+    var coda = 'END:VCALENDAR\r\n';
+    var file = [];
+    var ora = '';
+    var peso = 0;
+    blocchi.forEach(function (b) {
+      var n = utf8(b).length;
+      if (peso && peso + n > (opz.max || MAX_ICS)) {
+        file.push(testa + ora + coda);
+        ora = '';
+        peso = 0;
+      }
+      ora += b;
+      peso += n;
+    });
+    if (ora) file.push(testa + ora + coda);
+    return { file: file, eventi: conta.eventi, senzaData: conta.senzaData, regoleLasciate: conta.regoleLasciate };
+  }
+
+  // --- Spuntly ------------------------------------------------------------------------------
+
+  /** Oltre, Firefox taglia l'indirizzo (1.048.576): più grandi si va col file. */
+  var MAX_INDIRIZZO = 1000000;
+
+  function b64url(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function documento(liste, adesso) {
+    return { format: FORMATO, version: VERSIONE, exportedAt: (adesso || new Date()).toISOString().replace(/\.\d{3}Z$/, 'Z'), source: 'microsoft-graph', lists: liste };
+  }
+
+  /**
+   * Le liste dentro la parte dell'indirizzo dopo «#», che il browser non manda a nessun
+   * server: Spuntly le legge nella scheda appena aperta. Restituisce una promessa con
+   * «liste=…», o null se sono troppe per un indirizzo.
+   */
+  function perSpuntly(liste, adesso) {
+    var leggere = liste.map(function (l) {
+      return Object.assign({}, l, {
+        tasks: (l.tasks || []).map(function (a) {
+          var b = Object.assign({}, a, { attachments: [] });
+          delete b['@odata.etag'];
+          return b;
+        }),
+      });
+    });
+    var dati = utf8(JSON.stringify(documento(leggere, adesso)));
+    function esci(lettera, bytes) {
+      if (bytes.length * 4 / 3 > MAX_INDIRIZZO) return null;
+      return 'liste=' + lettera + b64url(bytes);
+    }
+    if (typeof CompressionStream !== 'function') return Promise.resolve(esci('j', dati));
+    return new Response(new Blob([dati]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer().then(
+      function (b) {
+        return esci('z', new Uint8Array(b));
+      },
+      function () {
+        return esci('j', dati);
+      },
+    );
+  }
+
+  /** Lo zip completo: todo.json, gli allegati, liste.csv e liste.md. */
+  function pacchetto(letto, t, adesso, aPezzi) {
+    return zip(
+      [{ nome: 'todo.json', dati: utf8(JSON.stringify(documento(letto.liste, adesso))) }, { nome: t.nomeCsv, dati: utf8(comeCsv(letto.liste, t)) }, { nome: t.nomeMd, dati: utf8(comeMarkdown(letto.liste, t)) }].concat(letto.files),
+      adesso,
+      aPezzi,
+    );
+  }
+
+  return {
+    FORMATO: FORMATO,
+    crc32: crc32,
+    utf8: utf8,
+    b64url: b64url,
+    zip: zip,
+    testoDi: testoDi,
+    giornoDi: giornoDi,
+    promemoriaDi: promemoriaDi,
+    ripetizioneDi: ripetizioneDi,
+    linkDi: linkDi,
+    noteDi: noteDi,
+    titoloDi: titoloDi,
+    taglia: taglia,
+    impronta: impronta,
+    regolaDi: regolaDi,
+    scegli: scegli,
+    comeCsv: comeCsv,
+    comeMarkdown: comeMarkdown,
+    comeXlsx: comeXlsx,
+    comeIcs: comeIcs,
+    perSpuntly: perSpuntly,
+    pacchetto: pacchetto,
+  };
+});
