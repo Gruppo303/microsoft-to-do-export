@@ -953,14 +953,14 @@
           deposito.then(function (db) {
             if (giro !== via) return;
             if (db && pesa <= MAX_CONSEGNA) {
-              apri.href = verso + '#trasloco=' + casuale(24);
+              // Un codice per queste liste scelte così: chi preme due volte non lascia un pacco in più.
+              var codice = casuale(24);
+              apri.href = verso + '#trasloco=' + codice;
               apri.removeAttribute('aria-disabled');
-              // Si scrive al clic, mentre la scheda nuova si apre e aspetta; un codice nuovo ogni volta.
-              // Anche col tasto destro («Apri in un'altra scheda», «Copia link»): il codice nel menu è questo.
+              // Si scrive al clic, mentre la scheda nuova si apre e aspetta. Anche col tasto destro
+              // («Apri in un'altra scheda», «Copia link»).
               apri.onclick = apri.onauxclick = apri.oncontextmenu = function (e) {
                 if (e.type === 'auxclick' && e.button !== 1) return;
-                var codice = casuale(24);
-                apri.href = verso + '#trasloco=' + codice;
                 consegna(db, codice, p);
               };
               return;
@@ -989,7 +989,18 @@
         try {
           var cosa = F.perArchivio(letto, p, t);
           var x = db.transaction(TABELLA, 'readwrite');
-          x.objectStore(TABELLA).put({ file: new Blob(cosa.parti), nome: cosa.nome, quando: Date.now(), aperte: false }, codice);
+          var tabella = x.objectStore(TABELLA);
+          var prima = tabella.get(codice);
+          prima.onsuccess = function () {
+            var nuovo = { file: new Blob(cosa.parti), nome: cosa.nome, quando: Date.now(), aperte: false };
+            // Già aperte da un account: restano sue.
+            if (prima.result && prima.result.di) nuovo.di = prima.result.di;
+            try {
+              tabella.put(nuovo, codice);
+            } catch (e) {
+              no();
+            }
+          };
           x.onerror = x.onabort = no;
         } catch (e) {
           no();
