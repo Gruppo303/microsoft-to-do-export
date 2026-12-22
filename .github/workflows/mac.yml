@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - mac/**
+      - mac/explore.sh
       - .github/workflows/mac.yml
 permissions:
   contents: write
