@@ -25,21 +25,30 @@ final class PhoneUITests: XCTestCase {
         }
         return false
     }
+    // What a new phone asks before letting anyone write: contacts, iCloud, notifications.
+    func settle() {
+        for _ in 0..<3 {
+            let a = press(["Share All 6 Contacts", "Continue", "Allow", "OK"], in: home, wait: 1)
+            let b = press(["Continue", "Not Now", "Allow While Using App"], in: app, wait: 1)
+            if !a && !b { break }
+        }
+    }
     func pasteByHand(_ n: String, _ text: String) {
-        app.launch(); sleep(4)
-        for _ in 0..<3 { if !press(["Continue", "Not Now", "Allow While Using App"], in: app, wait: 1) { break } }
-        if !app.staticTexts["No Reminders"].exists { _ = press(["Reminders"], in: app) }
-        look("\(n)-1-list")
+        app.launch(); sleep(5); settle()
+        let list = app.cells.containing(.staticText, identifier: "Reminders").firstMatch
+        if list.exists { list.tap(); sleep(2) } else { _ = press(["Reminders"], in: app) }
+        settle(); look("\(n)-1-list")
         UIPasteboard.general.string = text
-        _ = press(["New Reminder"], in: app, wait: 4)
-        look("\(n)-2-new")
+        // The round + at the bottom right: its name changes from one system to the next.
+        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.89, dy: 0.94)).tap()
+        sleep(2); settle(); look("\(n)-2-new")
         let field = app.textFields.firstMatch.exists ? app.textFields.firstMatch : app.textViews.firstMatch
         if field.waitForExistence(timeout: 5) {
             field.tap(); sleep(1); field.press(forDuration: 1.3); sleep(1)
             look("\(n)-3-menu")
             if !press(["Paste"], in: app) { print("PHONE no Paste in the menu") }
         } else { print("PHONE no field") }
-        if press(["Allow Paste", "Paste from “Host”", "Allow"], in: home, wait: 2) { print("PHONE allowed") }
+        if press(["Allow Paste", "Allow"], in: home, wait: 2) { print("PHONE allowed") }
         sleep(2); look("\(n)-4-pasted")
         _ = press(["Done", "Add"], in: app)
         sleep(1); look("\(n)-5-done")
