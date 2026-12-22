@@ -1,0 +1,202 @@
+
+=== this Mac (12:52:05)
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+Traceback (most recent call last):
+  File "/Users/runner/work/microsoft-to-do-export/microsoft-to-do-export/mac/grant.py", line 49, in <module>
+    con = sqlite3.connect(sys.argv[1])
+sqlite3.OperationalError: unable to open database file
+button Not Now of sheet 1 of window Reminders of application process Reminders
+
+=== 1-lines (12:52:40)
+[picture 1-lines]
+
+ outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 2 of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 3 of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 4 of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ sign into iCloud and enable Reminders. of group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 2 of group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 3 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 3 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ image 1 of button 1 of UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ text field 1 of UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ static text 4 of UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ column 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ static text 0 Completed of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button Show of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button Show of button Show of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ menu button Clear of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 2 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 2 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ text field 1 of group 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of group 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ text field 1 of group 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of group 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ text field 1 of group 1 of UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of group 1 of UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 6 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 6 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 6 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of UI element 1 of row 6 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+
+=== 2-html (12:52:48)
+[picture 2-html]
+
+ outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 2 of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 3 of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 4 of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ sign into iCloud and enable Reminders. of group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 2 of group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 3 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 3 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ image 1 of button 1 of UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ text field 1 of UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ static text 7 of UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ column 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ static text 0 Completed of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button Show of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button Show of button Show of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ menu button Clear of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 2 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 2 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ text field 1 of group 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of group 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ text field 1 of group 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of group 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ text field 1 of group 1 of UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of group 1 of UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 6 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 6 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 6 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of UI element 1 of row 6 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+
+=== 3-paragraphs (12:52:57)
+[picture 3-paragraphs]
+
+ outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 2 of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 3 of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 4 of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ sign into iCloud and enable Reminders. of group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 2 of group 1 of group 1 of UI element 1 of row 2 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 3 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 3 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ image 1 of button 1 of UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ text field 1 of UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ static text 10 of UI element 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ column 1 of outline 1 of scroll area 1 of splitter group 1 of window Reminders of application process Reminders
+ outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ static text 0 Completed of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button Show of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button Show of button Show of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ menu button Clear of UI element 1 of UI element 1 of row 1 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 2 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 2 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ text field 1 of group 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of group 1 of UI element 1 of row 3 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ text field 1 of group 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of group 1 of UI element 1 of row 4 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ text field 1 of group 1 of UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ button 1 of group 1 of UI element 1 of row 5 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ row 6 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of row 6 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ group 1 of UI element 1 of row 6 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
+ UI element 1 of group 1 of UI element 1 of row 6 of outline 1 of scroll area 1 of UI element 3 of splitter group 1 of window Reminders of application process Reminders
