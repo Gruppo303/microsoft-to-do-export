@@ -43,13 +43,13 @@
  ],
  "chiusi_n": 1,
  "versione": 6,
- "quando": "2026-12-22T20:33:31Z",
+ "quando": "2026-12-22T20:42:03Z",
  "thread": "cmsg_01HipMC4WrT5mw1YXqKa8dNa2Ny5utyAKmiYEnPaod5Rpn",
  "repository": "https://github.com/Gruppo303/microsoft-to-do-export",
  "sessione": "cse_01TbCmu7ujBb21oShJfCKusv",
  "contenitore": "eb7039c93671",
  "vuoto": false,
- "patch_byte": 743186,
+ "patch_byte": 743199,
  "chiusi_rel": "salva/cmsg_01HipMC4WrT5mw1YXqKa8dNa2Ny5utyAKmiYEnPaod5Rpn/microsoft-to-do-export",
  "chiave": "c1cf49d0f8f4"
 }

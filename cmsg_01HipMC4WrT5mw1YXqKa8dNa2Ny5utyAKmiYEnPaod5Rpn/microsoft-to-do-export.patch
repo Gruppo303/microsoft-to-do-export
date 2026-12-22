@@ -1,5 +1,5 @@
 diff --git a/README.md b/README.md
-index b9f09406bfe96bdb9f5ed5cb455b5e150b1128ea..6f54ec1210ddc09446181876c9f0bfd8b104a944 100644
+index b9f09406bfe96bdb9f5ed5cb455b5e150b1128ea..855a2d63d7481192a352e6d64aa6166abd470d89 100644
 --- a/README.md
 +++ b/README.md
 @@ -1,14 +1,41 @@
@@ -9,7 +9,7 @@ index b9f09406bfe96bdb9f5ed5cb455b5e150b1128ea..6f54ec1210ddc09446181876c9f0bfd8
 -of how Apple's programs treat those files.
 +A web page that reads your Microsoft To Do lists and turns them into an Excel file, a calendar
 +file, a list to paste into Apple Reminders, or notes in Spuntly. The road to Google Tasks is built
-+and waits for Google's review.
++and stays off until Google has reviewed it.
 +
 +Microsoft has announced that the To Do apps retire on June 30, 2027:
 +[Move from To Do to Planner](https://support.microsoft.com/en-us/planner/to-do-to-planner).
