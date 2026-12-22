@@ -12,6 +12,7 @@ shot() { screencapture -x /tmp/shot.png 2>/dev/null && sips -Z 1400 /tmp/shot.pn
 t() { echo; echo "=== $* ($(date +%T))"; }
 # A command that may sit in front of a question: N seconds at most.
 at_most() { local s=$1; shift; perl -e 'alarm shift; exec @ARGV' "$s" "$@"; }
+dump_all() { at_most 60 /tmp/dump | grep -v 'all day true'; }
 ui() { at_most 20 osascript -e "tell application \"System Events\" to tell process \"$1\" to $2"; }
 
 t "this Mac"
@@ -23,40 +24,41 @@ user_db="$HOME/Library/Application Support/com.apple.TCC/TCC.db"
 sudo GITHUB_ACTIONS=1 "$(command -v python3)" "$here/grant.py" "/Library/Application Support/com.apple.TCC/TCC.db" /tmp/dump | tail -30
 sudo GITHUB_ACTIONS=1 "$(command -v python3)" "$here/grant.py" "$user_db" /tmp/dump | tail -1
 sudo killall tccd 2>/dev/null; sleep 2
-at_most 60 /tmp/dump
+dump_all
 
-t "Reminders: the File menu"
-open -a Reminders; sleep 8; shot 01-reminders
-ui Reminders 'get name of every button of every window'
+t "Reminders: first screens"
+open -a Reminders; sleep 8
 at_most 20 osascript -e 'tell application "System Events" to tell process "Reminders" to key code 36'; sleep 2
-ui Reminders 'get name of every menu item of menu 1 of menu bar item 3 of menu bar 1'
-shot 02-reminders
+not_now() { ui Reminders 'click (first button of sheet 1 of window 1 whose name is "Not Now")'; ui Reminders 'click (first button of window 1 whose name is "Not Now")'; }
 
-t "a file with to-dos (.ics, VTODO) opened with Reminders"
-open -a Reminders "$here/tasks.ics"; echo "open: $?"; sleep 5; shot 03-todos-with-reminders
-ui Reminders 'get value of every static text of every sheet of every window'
-at_most 60 /tmp/dump
-
-t "the same file, double click"
-cp "$here/tasks.ics" /tmp/double-click.ics; open /tmp/double-click.ics; echo "open: $?"; sleep 6; shot 04-todos-double-click
+t "a file with to-dos (.ics, VTODO) opened with Reminders, the question about iCloud set aside"
+open -a Reminders "$here/tasks.ics"; echo "open: $?"; sleep 4; shot 03-todos-with-reminders
+ui Reminders 'get entire contents of window 1' | tr ',' '\n' | grep -i -E 'button|sheet' | tail -12
+not_now; sleep 3; shot 04-todos-not-now
+dump_all
+open -a Reminders "$here/tasks.ics"; sleep 4; shot 05-todos-again; not_now; sleep 2
+cp "$here/tasks.ics" /tmp/double-click.ics; open /tmp/double-click.ics; sleep 6; shot 06-todos-double-click
 at_most 20 osascript -e 'tell application "System Events" to get name of every process whose background only is false'
-at_most 20 osascript -e 'tell application "System Events" to key code 36'; sleep 4; shot 05-todos-after-enter
-at_most 60 /tmp/dump
+dump_all
 
-t "many lines pasted into Reminders"
-printf 'Milk\nBread\n\tWholemeal\nPay rent 5 January 2027\n' | pbcopy
-open -a Reminders; sleep 2
-at_most 20 osascript -e 'tell application "System Events" to keystroke "n" using command down'; sleep 1
-at_most 20 osascript -e 'tell application "System Events" to keystroke "v" using command down'; sleep 3; shot 06-pasted-lines
-at_most 20 osascript -e 'tell application "System Events" to key code 36'; sleep 2; shot 07-pasted-lines-enter
-at_most 60 /tmp/dump
+t "the same file given to Calendar"
+open -a Calendar "$here/tasks.ics"; sleep 7; shot 06-todos-calendar
+at_most 20 osascript -e 'tell application "System Events" to key code 36'; sleep 4; shot 06-todos-calendar-after; dump_all
+at_most 20 osascript -e 'tell application "Calendar" to quit'
+
+t "many lines pasted on the list, outside any reminder"
+printf 'Milk\nBread\nPay rent 5 January 2027\nCall the plumber\n' | pbcopy
+open -a Reminders; sleep 2; not_now
+ui Reminders 'get enabled of menu item "Paste" of menu 1 of menu bar item "Edit" of menu bar 1'
+ui Reminders 'click menu item "Paste" of menu 1 of menu bar item "Edit" of menu bar 1'; sleep 3; shot 07-pasted-on-list
+dump_all
 
 t "Apple Calendar: our file, double click"
 if [ -f "$here/calendar.ics" ]; then
   cp "$here/calendar.ics" /tmp/calendar.ics; open /tmp/calendar.ics; sleep 8; shot 08-calendar
   ui Calendar 'get name of every button of every window' ; ui Calendar 'get name of every button of every sheet of every window'
   at_most 20 osascript -e 'tell application "System Events" to key code 36'; sleep 8; shot 09-calendar-after
-  at_most 60 /tmp/dump
+  dump_all
 fi
 
 t "Shortcuts: signing without an account"
@@ -72,8 +74,11 @@ phone() { xcrun simctl io "$dev" screenshot /tmp/p.png >/dev/null 2>&1 && sips -
 python3 -m http.server -d "$here" 8765 </dev/null >/tmp/http.log 2>&1 &
 served=$!
 sleep 2
-xcrun simctl openurl "$dev" "http://localhost:8765/tasks.ics"; sleep 25; phone 20-phone-todos
-xcrun simctl openurl "$dev" "http://localhost:8765/calendar.ics"; sleep 12; phone 21-phone-calendar
-xcrun simctl openurl "$dev" "http://localhost:8765/event.ics"; sleep 8; phone 22-phone-event
+curl -sI http://localhost:8765/calendar.ics | head -5
+mkdir -p /tmp/phone; chmod 777 /tmp/phone
+command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 at_most 200 brew install -q xcodegen >/dev/null
+cp -R "$here/phone" /tmp/phone-project; ( cd /tmp/phone-project && xcodegen -q && TEST_RUNNER_OUT=/tmp/phone at_most 780 xcodebuild test -project Phone.xcodeproj -scheme Phone -destination "id=$dev" -derivedDataPath /tmp/dd > /tmp/phone.txt 2>&1; echo "xcodebuild: $?" )
+grep -E '^PHONE|error:|Test Case|FAILED|SUCCEEDED' /tmp/phone.txt | cut -c1-6000
+for f in /tmp/phone/*.png; do [ -f "$f" ] && sips -Z 1000 "$f" --out "$out/$(basename "$f")" >/dev/null; done
 kill "$served" 2>/dev/null
 exit 0

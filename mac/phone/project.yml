@@ -1,0 +1,18 @@
+name: Phone
+options: { bundleIdPrefix: com.spuntly.test, deploymentTarget: { iOS: "18.0" } }
+targets:
+  Host:
+    type: application
+    platform: iOS
+    sources: [Host.swift]
+    settings: { GENERATE_INFOPLIST_FILE: YES, CODE_SIGNING_ALLOWED: NO }
+  PhoneUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [PhoneUITests.swift]
+    dependencies: [{ target: Host }]
+    settings: { GENERATE_INFOPLIST_FILE: YES, CODE_SIGNING_ALLOWED: NO, TEST_TARGET_NAME: Host }
+schemes:
+  Phone:
+    build: { targets: { Host: all, PhoneUITests: [test] } }
+    test: { targets: [PhoneUITests] }
