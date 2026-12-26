@@ -26,9 +26,9 @@
               <p>名前の横に「未確認」と表示されることがあります。アプリの作成者がMicrosoftのパートナー企業向けプログラムに登録していない場合に、Microsoftが付ける表示です。</p>
             </details>
             <details data-lavoro>
-              <summary>職場や学校のアカウントですか？</summary>
+              <summary>職場や学校のアカウント：多くの場合、もう一つ許可が必要です</summary>
               <p>その場合はアカウントの管理者が決めます。多くは、管理者が一度、全員分の許可を出す必要があります。サインインの途中で止められたら、このメッセージを管理者に送ってください。</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="アカウント管理者へのメッセージ" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="アカウント管理者へのメッセージ" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>メッセージをコピー</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>メッセージをコピー</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>送信</button>
             </div>
+            {{#registrati}}<p>リストを{{app}}に移せば、みんなが一から作り直す必要はありません。共有していたリストごとにリンクを作ると、受け取った人はアカウントなしで項目を見たり、チェックしたり、追加したりできます。</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "パート{n}／{tot}",
     "troppe": "リストが多すぎて、この方法では渡せません。zipをダウンロードして、{{app}}で「ノートをここに持ってくる」を選び、続けてMicrosoft To Doを選んでください。",
     "conAllegati": "添付ファイルを移せるのはzipだけです。zipをダウンロードして、{{app}}で「ノートをここに持ってくる」を選び、続けてMicrosoft To Doを選んでください。",
+    "nonPassa": "リストを自動で渡せませんでした。zipをダウンロードして、{{app}}で「ノートをここに持ってくる」を選び、続けてMicrosoft To Doを選んでください。",
     "googleTasto": "Googleでサインインしてリストを持っていく",
     "googleTastoRiprendi": "再開",
     "googleFinestra": "Googleのウィンドウが開きました。アカウントを選んで、タスクの作成を許可してください。",
@@ -263,7 +265,7 @@
     "messaggio": "こんにちは。Microsoft To Doが2027年6月30日で終了します。一緒に使っていたリストは{liste}です。この無料ページで自分の分のコピーを持ち出せます。どこで続けるかは、そのあと相談しましょう：{pagina}",
     "messaggioAdmin": "お疲れさまです。Microsoft To Doが2027年6月30日に終了する前に、自分のリストを持ち出したいと考えています。{{app}}のツールが求める許可はTasks.Readひとつだけです。サインインした本人のタスクを読むだけで、何も変更しません。私たちのアカウントでは管理者の承認が必要です。こちらから承認できます：{permesso}\n\nツールと説明はこちら：{pagina}",
     "errori": {
-      "rifiutato": "アクセスが許可されなかったため、リストは読み込んでいません。",
+      "rifiutato": "アクセスが許可されなかったため、リストは読み込んでいません。アカウントの管理者に許可を依頼した場合は、許可が出てからもう一度サインインしてください。",
       "amministratore": "この職場または学校アカウントでは、管理者の許可がないとリストを読み込めません。すぐ上に、管理者に送るメッセージを用意しています。",
       "permessoNegato": "組織への許可は与えられませんでした。",
       "accesso": "Microsoftへのサインインに失敗したか、有効期限が切れました。もう一度お試しください。",

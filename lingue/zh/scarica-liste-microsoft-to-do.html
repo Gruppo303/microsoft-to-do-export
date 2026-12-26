@@ -26,9 +26,9 @@
               <p>名称旁边可能写着“未验证”。如果应用的开发者没有加入 Microsoft 面向合作伙伴公司的计划，Microsoft 就会这样标注。</p>
             </details>
             <details data-lavoro>
-              <summary>用的是工作或学校账户？</summary>
+              <summary>工作或学校账户：通常还需要一项许可</summary>
               <p>这类账户由管理员决定，通常需要管理员为所有人授权一次。如果登录时被拦住，就把下面这条消息发给管理员。</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="发给账户管理员的消息" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="发给账户管理员的消息" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>复制消息</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>复制消息</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>发送</button>
             </div>
+            {{#registrati}}<p>把列表带到 {{app}} 后，其他人不用从头再来：为每个共享列表创建一个链接，拿到链接的人无需账户，就能查看条目、勾选和添加新条目。</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "第 {n} 部分，共 {tot} 部分",
     "troppe": "列表太多，没法这样传过去。请下载 zip：在 {{app}} 里选择“把笔记带过来”，再选 Microsoft To Do。",
     "conAllegati": "附件只能通过 zip 带过去：下载后，在 {{app}} 里选择“把笔记带过来”，再选 Microsoft To Do。",
+    "nonPassa": "列表没能自动传过去。请下载 zip：在 {{app}} 里选择“把笔记带过来”，再选 Microsoft To Do。",
     "googleTasto": "使用 Google 登录并带走列表",
     "googleTastoRiprendi": "继续",
     "googleFinestra": "Google 的窗口已打开：选择账户，并授予创建任务的权限。",
@@ -263,7 +265,7 @@
     "messaggio": "嗨！Microsoft To Do 将于 2027 年 6 月 30 日停用，这些列表是我们一起用的：{liste}。用这个免费页面可以带走你自己的副本，之后我们再商量在哪里继续：{pagina}",
     "messaggioAdmin": "你好，我想在 Microsoft To Do 于 2027 年 6 月 30 日停用前带走我的列表。{{app}} 的这个工具只要一项权限 Tasks.Read：它读取登录者的任务，不做任何改动。我们的账户需要管理员批准，请在这里授权：{permesso}\n\n工具及说明：{pagina}",
     "errori": {
-      "rifiutato": "你拒绝了访问请求：列表没有被读取。",
+      "rifiutato": "你拒绝了访问请求：列表没有被读取。如果你是向账户管理员申请了许可，请在获得许可后重新登录。",
       "amministratore": "这个工作或学校账户需要管理员许可才能读取列表。上面有一条可以直接发给管理员的消息。",
       "permessoNegato": "没有获得针对组织的授权。",
       "accesso": "Microsoft 登录失败或已过期。请重试。",

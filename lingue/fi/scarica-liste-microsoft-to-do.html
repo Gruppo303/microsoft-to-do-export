@@ -26,9 +26,9 @@
               <p>Nimen vieressä voi lukea ”vahvistamaton”. Microsoft lisää sen, kun sovelluksen tekijä ei ole mukana sen kumppaniyritysten ohjelmassa.</p>
             </details>
             <details data-lavoro>
-              <summary>Onko sinulla työ- tai koulutili?</summary>
+              <summary>Työ- tai koulutili: yleensä tarvitaan vielä yksi lupa</summary>
               <p>Silloin asiasta päättää tilien ylläpitäjä, jonka täytyy yleensä antaa lupa kerran kaikkien puolesta. Jos kirjautuminen pysähtyy, lähetä hänelle tämä viesti.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Viesti tilien ylläpitäjälle" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Viesti tilien ylläpitäjälle" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Kopioi viesti</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Kopioi viesti</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Lähetä</button>
             </div>
+            {{#registrati}}<p>Kun tuot listat {{app}}-sovellukseen, kenenkään ei tarvitse aloittaa alusta: luot jokaiselle jaetulle listalle linkin, ja linkin saanut näkee kohdat, rastii niitä ja lisää uusia, ilman tiliä.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "Osa {n}/{tot}",
     "troppe": "Listoja on liikaa siirrettäväksi näin. Lataa zip, valitse {{app}}-sovelluksessa ”Tuo muistiinpanosi tänne” ja sitten Microsoft To Do.",
     "conAllegati": "Liitteet siirtyvät vain zipin mukana: lataa se, valitse {{app}}-sovelluksessa ”Tuo muistiinpanosi tänne” ja sitten Microsoft To Do.",
+    "nonPassa": "Listoja ei voitu siirtää automaattisesti. Lataa zip, valitse {{app}}-sovelluksessa ”Tuo muistiinpanosi tänne” ja sitten Microsoft To Do.",
     "googleTasto": "Kirjaudu Google-tilillä ja vie listat",
     "googleTastoRiprendi": "Jatka",
     "googleFinestra": "Googlen ikkuna avautui: valitse tili ja anna lupa luoda tehtäviä.",
@@ -263,7 +265,7 @@
     "messaggio": "Hei! Microsoft To Do suljetaan 30. kesäkuuta 2027, ja olemme käyttäneet näitä listoja yhdessä: {liste}. Tällä ilmaisella sivulla saat oman kopiosi, ja sitten päätetään, missä jatketaan: {pagina}",
     "messaggioAdmin": "Hei, haluaisin viedä Microsoft To Do -listani talteen ennen kuin palvelu suljetaan 30. kesäkuuta 2027. {{app}}-työkalu pyytää vain yhden käyttöoikeuden, Tasks.Read: se lukee kirjautuneen käyttäjän tehtävät eikä muuta mitään. Meidän tileillämme ylläpitäjän täytyy hyväksyä se täällä: {permesso}\n\nTyökalu ja selitykset: {pagina}",
     "errori": {
-      "rifiutato": "Et antanut käyttöoikeutta: listoja ei luettu.",
+      "rifiutato": "Et antanut käyttöoikeutta: listoja ei luettu. Jos sen sijaan pyysit lupaa tilisi ylläpitäjältä, kirjaudu uudelleen, kun olet saanut sen.",
       "amministratore": "Tämä työ- tai koulutili ei anna lukea listoja ilman ylläpitäjän lupaa. Yläpuolella on valmis viesti, jonka voit lähettää hänelle.",
       "permessoNegato": "Organisaation lupaa ei annettu.",
       "accesso": "Kirjautuminen Microsoftiin ei onnistunut tai se on vanhentunut. Yritä uudelleen.",

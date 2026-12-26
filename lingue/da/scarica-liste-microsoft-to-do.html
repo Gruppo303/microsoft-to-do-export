@@ -26,9 +26,9 @@
               <p>Ved siden af navnet kan der stå „ikke bekræftet“. Det skriver Microsoft, når dem, der har lavet appen, ikke er tilmeldt Microsofts program for partnervirksomheder.</p>
             </details>
             <details data-lavoro>
-              <summary>Har du en arbejds- eller skolekonto?</summary>
+              <summary>Arbejds- eller skolekonto: som regel skal der en tilladelse mere til</summary>
               <p>Så er det den, der administrerer kontiene, der bestemmer, og som regel skal vedkommende give tilladelse én gang for alle. Bliver du stoppet, når du logger ind, så send vedkommende denne besked.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Besked til den, der administrerer kontiene" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Besked til den, der administrerer kontiene" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Kopiér beskeden</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Kopiér beskeden</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Send</button>
             </div>
+            {{#registrati}}<p>Hvis du tager listerne med til {{app}}, behøver ingen andre at starte forfra: du opretter et link til hver delt liste, og den, der får det, ser punkterne, krydser dem af og tilføjer nye, uden konto.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "Del {n} af {tot}",
     "troppe": "Dine lister er for mange til at blive overført på denne måde. Download zip-filen, vælg “Tag dine noter med” i {{app}}, og vælg derefter Microsoft To Do.",
     "conAllegati": "Vedhæftede filer kommer kun med i zip-filen: download den, vælg “Tag dine noter med” i {{app}}, og vælg derefter Microsoft To Do.",
+    "nonPassa": "Dine lister kunne ikke overføres automatisk. Download zip-filen, vælg “Tag dine noter med” i {{app}}, og vælg derefter Microsoft To Do.",
     "googleTasto": "Log ind med Google, og tag listerne med",
     "googleTastoRiprendi": "Fortsæt",
     "googleFinestra": "Googles vindue er åbnet: vælg kontoen, og giv tilladelse til at oprette opgaverne.",
@@ -263,7 +265,7 @@
     "messaggio": "Hej! Microsoft To Do lukker den 30. juni 2027, og vi har brugt disse lister sammen: {liste}. Med denne gratis side kan du hente din egen kopi, og så finder vi ud af, hvor vi fortsætter: {pagina}",
     "messaggioAdmin": "Hej, jeg vil gerne have mine lister fra Microsoft To Do med, inden det lukker den 30. juni 2027. Værktøjet {{app}} beder kun om én tilladelse, Tasks.Read: det læser opgaverne for den, der logger ind, og ændrer ingenting. For vores konti skal en administrator godkende det, her: {permesso}\n\nVærktøjet, med forklaringer: {pagina}",
     "errori": {
-      "rifiutato": "Du sagde nej til adgangen: listerne blev ikke læst.",
+      "rifiutato": "Du sagde nej til adgangen: listerne blev ikke læst. Hvis du i stedet har bedt den, der administrerer din konto, om tilladelse, så log ind igen, når du har fået den.",
       "amministratore": "Denne arbejds- eller skolekonto giver ikke lov til at læse listerne uden tilladelse fra den, der administrerer den. Lige herover ligger en færdig besked, du kan sende til vedkommende.",
       "permessoNegato": "Tilladelsen for organisationen blev ikke givet.",
       "accesso": "Login hos Microsoft mislykkedes eller er udløbet. Prøv igen.",

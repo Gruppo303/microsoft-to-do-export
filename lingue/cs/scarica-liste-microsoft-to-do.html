@@ -26,9 +26,9 @@
               <p>Vedle názvu může být napsáno „neověřeno“. Microsoft to tam uvádí, když tvůrce aplikace není přihlášený do jeho programu pro partnerské firmy.</p>
             </details>
             <details data-lavoro>
-              <summary>Máte pracovní nebo školní účet?</summary>
+              <summary>Pracovní nebo školní účet: obvykle je potřeba ještě jedno svolení</summary>
               <p>Tam rozhoduje ten, kdo účty spravuje, a obvykle musí dát souhlas jednou pro všechny. Pokud vás přihlášení zastaví, pošlete mu tuto zprávu.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Zpráva pro správce účtů" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Zpráva pro správce účtů" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Zkopírovat zprávu</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Zkopírovat zprávu</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Odeslat</button>
             </div>
+            {{#registrati}}<p>Když přenesete seznamy do {{app}}, nikdo nemusí začínat znovu: pro každý sdílený seznam vytvoříte odkaz a ten, kdo ho dostane, vidí položky, odškrtává je a přidává nové, bez účtu.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "icsSenzaPochi": "{n} úkoly nemají datum a do kalendáře se nedostanou: stáhněte si je i pro Excel.", "parte": "Část {n} z {tot}",
     "troppe": "Seznamů je na přenos tímto způsobem příliš mnoho. Stáhněte zip: v {{app}} zvolte „Přeneste sem své poznámky“ a pak Microsoft To Do.",
     "conAllegati": "Přílohy se přenesou jen se zipem: stáhněte ho a v {{app}} zvolte „Přeneste sem své poznámky“ a pak Microsoft To Do.",
+    "nonPassa": "Seznamy se nepodařilo přenést automaticky. Stáhněte zip: v {{app}} zvolte „Přeneste sem své poznámky“ a pak Microsoft To Do.",
     "googleTasto": "Přihlásit se přes Google a přenést seznamy",
     "googleTastoRiprendi": "Pokračovat",
     "googleFinestra": "Otevřelo se okno Googlu: vyberte účet a povolte vytváření úkolů.",
@@ -263,7 +265,7 @@
     "messaggio": "Ahoj! Microsoft To Do 30. června 2027 končí a tyhle seznamy jsme používali společně: {liste}. Na této bezplatné stránce si stáhneš svou kopii a pak se domluvíme, kde budeme pokračovat: {pagina}",
     "messaggioAdmin": "Dobrý den, chci si odnést své seznamy z Microsoft To Do, než 30. června 2027 skončí. Nástroj {{app}} žádá o jediné oprávnění, Tasks.Read: čte úkoly toho, kdo se přihlásí, a nic nemění. U našich účtů ho musí schválit správce, a to zde: {permesso}\n\nNástroj i s vysvětlením: {pagina}",
     "errori": {
-      "rifiutato": "Přístup byl odmítnut: seznamy se nepřečetly.",
+      "rifiutato": "Přístup byl odmítnut: seznamy se nepřečetly. Pokud jste místo toho požádali o svolení správce svého účtu, přihlaste se znovu, až ho dostanete.",
       "amministratore": "Tento pracovní nebo školní účet nedovolí seznamy přečíst bez souhlasu správce. Nahoře je připravená zpráva, kterou mu můžete poslat.",
       "permessoNegato": "Souhlas za organizaci nebyl udělen.",
       "accesso": "Přihlášení k Microsoftu se nezdařilo nebo vypršelo. Zkuste to znovu.",

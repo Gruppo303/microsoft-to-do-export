@@ -26,9 +26,9 @@
               <p>Lângă nume poate scrie „neverificat”. Microsoft pune asta când cel care a făcut aplicația nu e înscris în programul său pentru companii partenere.</p>
             </details>
             <details data-lavoro>
-              <summary>Ai un cont de serviciu sau de școală?</summary>
+              <summary>Cont de serviciu sau de școală: de obicei mai trebuie o permisiune</summary>
               <p>Acolo decide cel care administrează conturile și de obicei trebuie să dea permisiunea o dată pentru toți. Dacă te oprește la intrare, trimite-i mesajul acesta.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Mesaj pentru administratorul conturilor" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Mesaj pentru administratorul conturilor" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Copiază mesajul</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Copiază mesajul</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Trimite</button>
             </div>
+            {{#registrati}}<p>Dacă îți aduci listele în {{app}}, ceilalți nu trebuie să o ia de la capăt: creezi un link pentru fiecare listă partajată, iar cine îl primește vede elementele, le bifează și adaugă altele, fără cont.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "Partea {n} din {tot}",
     "troppe": "Ai prea multe liste ca să treacă așa. Descarcă zipul: în {{app}} alege „Adu aici notițele tale”, apoi Microsoft To Do.",
     "conAllegati": "Atașamentele trec doar cu zipul: descarcă-l și în {{app}} alege „Adu aici notițele tale”, apoi Microsoft To Do.",
+    "nonPassa": "Listele nu au putut trece automat. Descarcă zipul: în {{app}} alege „Adu aici notițele tale”, apoi Microsoft To Do.",
     "googleTasto": "Intră cu Google și du listele",
     "googleTastoRiprendi": "Reia",
     "googleFinestra": "S-a deschis fereastra Google: alege contul și dă permisiunea de a crea sarcini.",
@@ -263,7 +265,7 @@
     "messaggio": "Salut! Microsoft To Do se închide pe 30 iunie 2027, iar listele acestea le foloseam împreună: {liste}. Cu pagina asta gratuită îți poți lua copia ta, apoi hotărâm unde continuăm: {pagina}",
     "messaggioAdmin": "Bună, aș vrea să îmi iau listele din Microsoft To Do înainte să se închidă, pe 30 iunie 2027. Instrumentul {{app}} cere o singură permisiune, Tasks.Read: citește sarcinile celui care intră și nu schimbă nimic. Pentru conturile noastre trebuie să îl aprobe un administrator, de aici: {permesso}\n\nInstrumentul, cu explicații: {pagina}",
     "errori": {
-      "rifiutato": "Ai refuzat accesul: listele nu au fost citite.",
+      "rifiutato": "Ai refuzat accesul: listele nu au fost citite. Dacă în schimb ai cerut permisiunea celui care îți administrează contul, conectează-te din nou după ce ți-a dat-o.",
       "amministratore": "Acest cont de serviciu sau de școală nu lasă listele citite fără permisiunea celui care îl administrează. Mai sus ai un mesaj gata de trimis.",
       "permessoNegato": "Permisiunea pentru organizație nu a fost dată.",
       "accesso": "Intrarea în Microsoft nu a reușit sau a expirat. Încearcă din nou.",

@@ -26,9 +26,9 @@
               <p>Neben dem Namen steht vielleicht „Nicht verifiziert“. Das zeigt Microsoft an, wenn die Ersteller einer App nicht an seinem Programm für Partnerunternehmen teilnehmen.</p>
             </details>
             <details data-lavoro>
-              <summary>Ist es ein Arbeits- oder Schulkonto?</summary>
+              <summary>Arbeits- oder Schulkonto: Meistens brauchst du eine zusätzliche Erlaubnis</summary>
               <p>Dort entscheidet, wer die Konten verwaltet, und meistens muss diese Person die Berechtigung einmal für alle erteilen. Wenn du beim Anmelden nicht weiterkommst, schick ihr diese Nachricht.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Nachricht an die Kontoverwaltung" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Nachricht an die Kontoverwaltung" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Nachricht kopieren</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Nachricht kopieren</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Senden</button>
             </div>
+            {{#registrati}}<p>Wenn du deine Listen in {{app}} übernimmst, muss niemand von vorn anfangen: Für jede geteilte Liste erstellst du einen Link, und wer ihn bekommt, sieht die Einträge, hakt sie ab und fügt neue hinzu, ohne Konto.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "Teil {n} von {tot}",
     "troppe": "Deine Listen sind zu umfangreich, um sie so zu übertragen. Lade die Zip-Datei herunter, wähle in {{app}} „Bring deine Notizen mit“ und dann Microsoft To Do.",
     "conAllegati": "Anhänge kommen nur mit der Zip-Datei mit: Lade sie herunter, wähle in {{app}} „Bring deine Notizen mit“ und dann Microsoft To Do.",
+    "nonPassa": "Deine Listen konnten nicht automatisch übertragen werden. Lade die Zip-Datei herunter, wähle in {{app}} „Bring deine Notizen mit“ und dann Microsoft To Do.",
     "googleTasto": "Mit Google anmelden und Listen übertragen",
     "googleTastoRiprendi": "Fortsetzen",
     "googleFinestra": "Das Fenster von Google ist offen: Wähle das Konto und erlaube, Aufgaben zu erstellen.",
@@ -263,7 +265,7 @@
     "messaggio": "Hallo! Microsoft To Do wird am 30. Juni 2027 eingestellt, und diese Listen haben wir zusammen genutzt: {liste}. Auf dieser kostenlosen Seite kannst du deine eigene Kopie mitnehmen, dann überlegen wir, wo wir weitermachen: {pagina}",
     "messaggioAdmin": "Hallo, ich möchte meine Listen aus Microsoft To Do mitnehmen, bevor es am 30. Juni 2027 eingestellt wird. Das Werkzeug {{app}} braucht nur eine Berechtigung, Tasks.Read: Es liest die Aufgaben der angemeldeten Person und ändert nichts. Für unsere Konten muss das ein Administrator genehmigen, und zwar hier: {permesso}\n\nDas Werkzeug mit den Erklärungen: {pagina}",
     "errori": {
-      "rifiutato": "Du hast die Anmeldung abgelehnt: Deine Listen wurden nicht gelesen.",
+      "rifiutato": "Du hast die Anmeldung abgelehnt: Deine Listen wurden nicht gelesen. Falls du stattdessen die Verwaltung deines Kontos um Erlaubnis gebeten hast, melde dich noch einmal an, sobald du sie hast.",
       "amministratore": "Bei diesem Arbeits- oder Schulkonto lassen sich die Listen nur mit Erlaubnis der Kontoverwaltung lesen. Weiter oben steht eine fertige Nachricht dafür.",
       "permessoNegato": "Die Berechtigung für die Organisation wurde nicht erteilt.",
       "accesso": "Die Anmeldung bei Microsoft hat nicht geklappt oder ist abgelaufen. Versuche es noch einmal.",

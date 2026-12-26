@@ -26,9 +26,9 @@
               <p>À côté du nom, il peut être écrit « Non vérifié ». Microsoft l’ajoute quand l’auteur de l’application n’est pas inscrit à son programme pour les entreprises partenaires.</p>
             </details>
             <details data-lavoro>
-              <summary>C’est un compte professionnel ou scolaire ?</summary>
+              <summary>Compte professionnel ou scolaire : il faut en général une autorisation de plus</summary>
               <p>Dans ce cas, c’est la personne qui gère les comptes qui décide, et elle doit en général donner l’autorisation une fois pour tout le monde. Si vous êtes bloqué à la connexion, envoyez-lui ce message.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Message pour la personne qui gère les comptes" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Message pour la personne qui gère les comptes" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Copier le message</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Copier le message</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Envoyer</button>
             </div>
+            {{#registrati}}<p>Si vous apportez vos listes dans {{app}}, personne n’a besoin de tout recommencer : vous créez un lien pour chaque liste partagée, et la personne qui le reçoit voit les éléments, les coche et en ajoute, sans compte.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "Partie {n} sur {tot}",
     "troppe": "Vous avez trop de listes pour les faire passer ainsi. Téléchargez le zip : dans {{app}}, choisissez « Apportez vos notes », puis Microsoft To Do.",
     "conAllegati": "Les pièces jointes ne passent qu’avec le zip : téléchargez-le et, dans {{app}}, choisissez « Apportez vos notes », puis Microsoft To Do.",
+    "nonPassa": "Vos listes n’ont pas pu passer automatiquement. Téléchargez le zip : dans {{app}}, choisissez « Apportez vos notes », puis Microsoft To Do.",
     "googleTasto": "Se connecter avec Google et emporter les listes",
     "googleTastoRiprendi": "Reprendre",
     "googleFinestra": "La fenêtre de Google s’est ouverte : choisissez le compte et autorisez la création des tâches.",
@@ -263,7 +265,7 @@
     "messaggio": "Bonjour ! Microsoft To Do ferme le 30 juin 2027, et nous utilisions ces listes ensemble : {liste}. Avec cette page gratuite, vous pouvez récupérer votre copie, puis nous déciderons où continuer : {pagina}",
     "messaggioAdmin": "Bonjour, je voudrais récupérer mes listes Microsoft To Do avant la fermeture, le 30 juin 2027. L’outil {{app}} demande une seule autorisation, Tasks.Read : il lit les tâches de la personne qui se connecte et ne modifie rien. Pour nos comptes, un administrateur doit l’autoriser, ici : {permesso}\n\nL’outil, avec les explications : {pagina}",
     "errori": {
-      "rifiutato": "Vous avez refusé la connexion : les listes n’ont pas été lues.",
+      "rifiutato": "Vous avez refusé la connexion : les listes n’ont pas été lues. Si vous avez plutôt demandé l’autorisation à la personne qui gère votre compte, reconnectez-vous quand elle l’aura donnée.",
       "amministratore": "Ce compte professionnel ou scolaire ne permet pas de lire les listes sans l’autorisation de la personne qui le gère. Un message prêt à lui envoyer se trouve juste au-dessus.",
       "permessoNegato": "L’autorisation pour l’organisation n’a pas été donnée.",
       "accesso": "La connexion à Microsoft a échoué ou a expiré. Réessayez.",

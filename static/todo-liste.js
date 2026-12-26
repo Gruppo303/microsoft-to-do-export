@@ -458,38 +458,157 @@
   /** Oltre, con gli allegati, si passa per lo zip scaricato: tenerli due volte riempirebbe un telefono. */
   var MAX_CONSEGNA = 300 * 1024 * 1024;
 
+  /** Dopo il clic, quando chiedere se le note le hanno trovate: la scheda si carica, poi aspetta 15 secondi. */
+  var ATTESA = 30000;
+  /** Oltre, il riquadro non risponde più. Trecento mega su un telefono lento possono volere del tempo. */
+  var ATTESA_SCRITTURA = 30000;
+
   /**
-   * L'archivio pronto per scriverci, o null se questo browser non lo lascia fare (dati
-   * bloccati) o le note stanno su un altro indirizzo. La prova non lascia niente.
+   * Dove lasciare le liste per la scheda di Spuntly che si apre: `{ max, scrivi(codice, cosa) }`, con
+   * `scrivi` che promette `{ ok }` (`grande`: era troppo; `muto`: nessuno risponde). Dal riquadro ci sono anche `chiudi()` e,
+   * se le ha potute solo lasciare nel suo magazzino piccolo, `presa(codice)`: vero se le note le hanno poi trovate
+   * (una finestra privata può tenere separate anche le schede dello stesso sito). Null se questo
+   * browser non lo lascia fare (dati bloccati): si va con lo zip, mai con le liste nell'indirizzo,
+   * che resta nella cronologia.
    */
-  function archivio(w, dove) {
+  function deposito(w, dove) {
+    try {
+      var note = new URL(dove, w.location.href).origin;
+      if (note !== w.location.origin) return passaggio(w, note);
+      return archivio(w).then(function (qui) {
+        return qui || passaggio(w, note);
+      });
+    } catch (e) {
+      return Promise.resolve(null);
+    }
+  }
+
+  /** Le note stanno su questo nome: l'archivio è lo stesso. La prova non lascia niente. */
+  function archivio(w) {
     return new Promise(function (ok) {
-      try {
-        if (new URL(dove, w.location.href).origin !== w.location.origin) return ok(null);
-        var r = w.indexedDB.open(ARCHIVIO, 1);
-        r.onupgradeneeded = function () {
-          r.result.createObjectStore(TABELLA);
+      var r = w.indexedDB.open(ARCHIVIO, 1);
+      r.onupgradeneeded = function () {
+        r.result.createObjectStore(TABELLA);
+      };
+      r.onerror = r.onblocked = function () {
+        ok(null);
+      };
+      r.onsuccess = function () {
+        var db = r.result;
+        var x = db.transaction(TABELLA, 'readwrite');
+        x.objectStore(TABELLA).put(new Blob(['x']), 'prova');
+        x.objectStore(TABELLA).delete('prova');
+        x.oncomplete = function () {
+          ok({
+            max: MAX_CONSEGNA,
+            scrivi: function (codice, cosa) {
+              return nellArchivio(db, codice, cosa);
+            },
+          });
         };
-        r.onerror = r.onblocked = function () {
+        x.onerror = x.onabort = function () {
+          db.close();
           ok(null);
         };
-        r.onsuccess = function () {
-          var db = r.result;
-          var x = db.transaction(TABELLA, 'readwrite');
-          x.objectStore(TABELLA).put(new Blob(['x']), 'prova');
-          x.objectStore(TABELLA).delete('prova');
-          x.oncomplete = function () {
-            ok(db);
-          };
-          x.onerror = x.onabort = function () {
-            db.close();
-            ok(null);
-          };
-        };
-      } catch (e) {
-        ok(null);
-      }
+      };
+    }).catch(function () {
+      return null;
     });
+  }
+
+  function nellArchivio(db, codice, cosa) {
+    return new Promise(function (ok, no) {
+      var x = db.transaction(TABELLA, 'readwrite');
+      var tabella = x.objectStore(TABELLA);
+      var prima = tabella.get(codice);
+      prima.onsuccess = function () {
+        var nuovo = { file: cosa.file, nome: cosa.nome, quando: Date.now(), aperte: false };
+        // Già aperte da un account: restano sue.
+        if (prima.result && prima.result.di) nuovo.di = prima.result.di;
+        try {
+          tabella.put(nuovo, codice);
+        } catch (e) {
+          no(e);
+        }
+      };
+      x.oncomplete = function () {
+        ok({ ok: true });
+      };
+      x.onerror = x.onabort = no;
+    });
+  }
+
+  /**
+   * Le note stanno su un nome loro, con un archivio loro, o l'archivio non tiene i file (Safari in
+   * una finestra privata): ci pensa `/note-passaggio` (apps/server/src/passaggio_note.rs), aperta
+   * qui in un riquadro nascosto. Le liste le arrivano con `postMessage` e non lasciano il browser.
+   */
+  function passaggio(w, note) {
+    var cornice = w.document.createElement('iframe');
+    /** Manda e aspetta la risposta con lo stesso codice; null se non arriva. */
+    function chiedi(m, tempo) {
+      return new Promise(function (ok) {
+        if (!cornice.contentWindow) return ok(null);
+        var attesa = w.setTimeout(fine, tempo);
+        function senti(e) {
+          if (e.source === cornice.contentWindow && e.origin === note && e.data && e.data.spuntly === 'preso' && e.data.c === m.c) fine(e.data);
+        }
+        function fine(r) {
+          w.clearTimeout(attesa);
+          w.removeEventListener('message', senti);
+          ok(r || null);
+        }
+        w.addEventListener('message', senti);
+        cornice.contentWindow.postMessage(m, note);
+      });
+    }
+    return new Promise(function (ok) {
+      // Firefox e Safari non sempre dicono che non si è caricato: allora si aspetta tutto il tempo.
+      var attesa = w.setTimeout(fine, 12000);
+      function senti(e) {
+        if (e.source === cornice.contentWindow && e.origin === note && e.data && e.data.spuntly === 'pronto') fine(true);
+      }
+      function fine(viva) {
+        w.clearTimeout(attesa);
+        cornice.onload = null;
+        w.removeEventListener('message', senti);
+        ok(viva === true);
+      }
+      cornice.onload = function () {
+        w.clearTimeout(attesa);
+        attesa = w.setTimeout(fine, 2000);
+      };
+      w.addEventListener('message', senti);
+      cornice.hidden = true;
+      cornice.src = note + '/note-passaggio';
+      w.document.body.append(cornice);
+    })
+      .then(function (viva) {
+        // Senza niente da scrivere dice se quel nome può tenere le liste, e quante.
+        return viva && chiedi({ k: 'liste', c: casuale(24) }, 4000);
+      })
+      .then(function (r) {
+        if (!r || r.ok !== true) {
+          cornice.remove();
+          return null;
+        }
+        return {
+          max: Math.min(MAX_CONSEGNA, r.max),
+          scrivi: function (codice, cosa) {
+            return chiedi({ k: 'liste', c: codice, n: cosa.nome, v: cosa.file }, ATTESA_SCRITTURA).then(function (r) {
+              return r || { ok: false, muto: true };
+            });
+          },
+          presa: function (codice) {
+            return chiedi({ k: 'liste', c: codice, n: 'presa' }, 4000).then(function (r) {
+              return !!r && r.ok === true;
+            });
+          },
+          chiudi: function () {
+            cornice.remove();
+          },
+        };
+      });
   }
 
   /** Pagina neutra del ritorno: il frammento passa in sessionStorage e si torna indietro. */
@@ -949,59 +1068,98 @@
           if (!n) return;
           var verso = radice.getAttribute('data-spuntly');
           var pesa = F.soloQueste(letto, p).files.reduce(function (m, x) { return m + x.dati.length; }, 0);
-          deposito = deposito || archivio(w, verso);
-          deposito.then(function (db) {
+          posto = posto || deposito(w, verso);
+          // Se ci mette un po' (il riquadro non si apre), intanto lo zip c'è.
+          var lento = w.setTimeout(function () {
+            if (giro === via) zipSpuntly.hidden = false;
+          }, 2500);
+          posto.then(function (la) {
+            w.clearTimeout(lento);
+            // Al prossimo giro si riprova: poteva mancare la rete.
+            if (!la) posto = null;
             if (giro !== via) return;
-            if (db && pesa <= MAX_CONSEGNA) {
-              // Un codice per queste liste scelte così: chi preme due volte non lascia un pacco in più.
-              var codice = casuale(24);
-              apri.href = verso + '#trasloco=' + codice;
-              apri.removeAttribute('aria-disabled');
-              // Si scrive al clic, mentre la scheda nuova si apre e aspetta. Anche col tasto destro
-              // («Apri in un'altra scheda», «Copia link»).
-              apri.onclick = apri.onauxclick = apri.oncontextmenu = function (e) {
-                if (e.type === 'auxclick' && e.button !== 1) return;
-                consegna(db, codice, p);
-              };
+            if (!la) {
+              apri.hidden = true;
+              zipSpuntly.hidden = false;
+              scrivi(qs('[data-troppe]'), t.nonPassa);
               return;
             }
-            return F.perSpuntly(p).then(function (s) {
-              if (giro !== via) return;
-              if (s) {
-                apri.href = verso + '#' + s;
-                apri.removeAttribute('aria-disabled');
-              }
-              apri.hidden = !s;
-              scrivi(qs('[data-troppe]'), s ? (pesa ? t.conAllegati : '') : t.troppe);
-              zipSpuntly.hidden = !!s && !pesa;
-            });
+            // Gli allegati non ci stanno: passano le liste, e per loro c'è lo zip.
+            var leggere = pesa > la.max;
+            zipSpuntly.hidden = !leggere;
+            if (leggere) scrivi(qs('[data-troppe]'), t.conAllegati);
+            // Un codice per queste liste scelte così: chi preme due volte non lascia un pacco in più.
+            var codice = casuale(24);
+            apri.href = verso + '#trasloco=' + codice;
+            apri.removeAttribute('aria-disabled');
+            // Si scrive al clic, mentre la scheda nuova si apre e aspetta. Anche col tasto destro
+            // («Apri in un'altra scheda», «Copia link»).
+            apri.onclick = apri.onauxclick = apri.oncontextmenu = function (e) {
+              if (e.type === 'auxclick' && e.button !== 1) return;
+              consegna(la, codice, p, leggere, e.type !== 'contextmenu', function () {
+                return giro === via;
+              });
+            };
           });
         }
       }
-      var deposito = null;
-      /** Le liste scelte nell'archivio di questo browser, per la scheda di Spuntly che si apre. */
-      function consegna(db, codice, p) {
-        function no() {
-          // Lo spazio è finito: la strada dello zip c'è sempre.
-          scrivi(qs('[data-troppe]'), t.troppe, true);
-          qs('[data-zip-spuntly]').hidden = false;
+      var posto = null;
+      /** Una domanda sola in giro: chi preme di nuovo fa ripartire l'attesa. */
+      var domanda = 0;
+      /**
+       * Le liste scelte in questo browser, per la scheda di Spuntly che si apre. Se con gli allegati
+       * non ci stanno si lasciano senza, e lo si dice. `apre`: la scheda si apre adesso; `ancora()`:
+       * nella pagina sono ancora scelte queste.
+       */
+      function consegna(la, codice, p, leggere, apre, ancora) {
+        /** La frase, e lo zip accanto: anche quando il pannello si sta rifacendo con altre scelte. */
+        function dillo(testo, grave) {
+          function mostra() {
+            scrivi(qs('[data-troppe]'), testo, grave);
+            qs('[data-zip-spuntly]').hidden = false;
+          }
+          mostra();
+          if (posto) posto.then(mostra);
+        }
+        function no(r) {
+          // Lo spazio è finito, o il riquadro non c'è più: la strada dello zip c'è sempre.
+          posto = null;
+          if (la.chiudi) la.chiudi();
+          if (ancora()) {
+            qs('[data-apri]').hidden = true;
+            qs('[data-apri]').removeAttribute('href');
+          } else cambiato();
+          dillo(r && r.grande ? t.troppe : t.nonPassa, true);
+        }
+        function manda(senza) {
+          var cosa = F.perArchivio(letto, senza ? F.senzaAllegati(p) : p);
+          var conFile = cosa.nome === 'todo.zip';
+          return la
+            .scrivi(codice, { nome: cosa.nome, file: new Blob(cosa.parti) })
+            .catch(function () {
+              return { ok: false };
+            })
+            .then(function (r) {
+              if (r.ok || r.muto || !conFile) return r;
+              return manda(true).then(function (r) {
+                if (r.ok) dillo(t.conAllegati);
+                return r;
+              });
+            });
         }
         try {
-          var cosa = F.perArchivio(letto, p, t);
-          var x = db.transaction(TABELLA, 'readwrite');
-          var tabella = x.objectStore(TABELLA);
-          var prima = tabella.get(codice);
-          prima.onsuccess = function () {
-            var nuovo = { file: new Blob(cosa.parti), nome: cosa.nome, quando: Date.now(), aperte: false };
-            // Già aperte da un account: restano sue.
-            if (prima.result && prima.result.di) nuovo.di = prima.result.di;
-            try {
-              tabella.put(nuovo, codice);
-            } catch (e) {
-              no();
-            }
-          };
-          x.onerror = x.onabort = no;
+          w.clearTimeout(domanda);
+          manda(leggere).then(function (r) {
+            if (!r.ok) return no(r);
+            if (!apre || !r.leggero) return;
+            w.clearTimeout(domanda);
+            domanda = w.setTimeout(function () {
+              la.presa(codice).then(function (si) {
+                // Il tasto resta: possono essere solo in ritardo, e lì ci restano dieci minuti.
+                if (!si) dillo(t.nonPassa, true);
+              });
+            }, ATTESA);
+          }, no);
         } catch (e) {
           no();
         }

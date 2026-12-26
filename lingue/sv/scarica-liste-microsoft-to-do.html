@@ -26,9 +26,9 @@
               <p>Bredvid namnet kan det stå ”Overifierad”. Microsoft skriver det när den som gjort appen inte är med i deras program för partnerföretag.</p>
             </details>
             <details data-lavoro>
-              <summary>Har du ett jobb- eller skolkonto?</summary>
+              <summary>Jobb- eller skolkonto: oftast behövs ett tillstånd till</summary>
               <p>Där bestämmer den som sköter kontona, och oftast måste den personen ge behörigheten en gång för alla. Om det tar stopp när du loggar in, skicka det här meddelandet dit.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Meddelande till den som sköter kontona" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Meddelande till den som sköter kontona" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Kopiera meddelandet</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Kopiera meddelandet</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Skicka</button>
             </div>
+            {{#registrati}}<p>Om du tar med listorna till {{app}} behöver ingen annan börja om: du skapar en länk för varje delad lista, och den som får den ser punkterna, bockar av dem och lägger till nya, utan konto.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "Del {n} av {tot}",
     "troppe": "Dina listor är för stora för att flyttas så här. Ladda ner zip-filen, välj ”Ta med dina anteckningar” i {{app}} och sedan Microsoft To Do.",
     "conAllegati": "Bilagorna följer bara med i zip-filen: ladda ner den, välj ”Ta med dina anteckningar” i {{app}} och sedan Microsoft To Do.",
+    "nonPassa": "Dina listor kunde inte flyttas automatiskt. Ladda ner zip-filen, välj ”Ta med dina anteckningar” i {{app}} och sedan Microsoft To Do.",
     "googleTasto": "Logga in med Google och flytta listorna",
     "googleTastoRiprendi": "Fortsätt",
     "googleFinestra": "Googles fönster har öppnats: välj konto och ge behörighet att skapa uppgifter.",
@@ -263,7 +265,7 @@
     "messaggio": "Hej! Microsoft To Do läggs ner den 30 juni 2027, och de här listorna använde vi tillsammans: {liste}. Med den här gratissidan tar du med din egen kopia, sedan bestämmer vi var vi fortsätter: {pagina}",
     "messaggioAdmin": "Hej, jag vill ta med mina listor från Microsoft To Do innan det läggs ner den 30 juni 2027. Verktyget {{app}} ber om en enda behörighet, Tasks.Read: det läser uppgifterna hos den som loggar in och ändrar ingenting. För våra konton måste en administratör godkänna det, här: {permesso}\n\nVerktyget, med förklaringar: {pagina}",
     "errori": {
-      "rifiutato": "Du sa nej till inloggningen: dina listor har inte lästs.",
+      "rifiutato": "Du sa nej till inloggningen: dina listor har inte lästs. Om du i stället har bett den som sköter ditt konto om tillstånd, logga in igen när du har fått det.",
       "amministratore": "Det här jobb- eller skolkontot släpper inte fram listorna utan tillstånd från den som sköter det. Här ovanför finns ett färdigt meddelande att skicka.",
       "permessoNegato": "Behörigheten för organisationen gavs inte.",
       "accesso": "Inloggningen hos Microsoft misslyckades eller har gått ut. Försök igen.",

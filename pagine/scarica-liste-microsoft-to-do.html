@@ -26,9 +26,9 @@
               <p>Accanto al nome può esserci scritto «non verificato». Lo mette Microsoft quando chi ha fatto l'app non è iscritto al suo programma per aziende partner.</p>
             </details>
             <details data-lavoro>
-              <summary>Hai un account di lavoro o di scuola?</summary>
+              <summary>Account di lavoro o di scuola: di solito serve un permesso in più</summary>
               <p>Lì decide chi gestisce gli account, e di solito deve dare il permesso una volta per tutti. Se entrando ti ferma, mandagli questo messaggio.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Messaggio per chi gestisce gli account" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Messaggio per chi gestisce gli account" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Copia il messaggio</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Copia il messaggio</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Manda</button>
             </div>
+            {{#registrati}}<p>Se porti le liste in {{app}}, non serve che ognuno rifaccia tutto: per ogni lista condivisa crei un link, e chi lo riceve vede le voci, le spunta e ne aggiunge, senza account.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "Parte {n} di {tot}",
     "troppe": "Le tue liste sono troppe per passare così. Scarica lo zip: in {{app}} scegli «Porta qui le tue note», poi Microsoft To Do.",
     "conAllegati": "Gli allegati passano solo con lo zip: scaricalo, e in {{app}} scegli «Porta qui le tue note», poi Microsoft To Do.",
+    "nonPassa": "Le liste non sono riuscite a passare da sole. Scarica lo zip: in {{app}} scegli «Porta qui le tue note», poi Microsoft To Do.",
     "googleTasto": "Entra con Google e porta le liste",
     "googleTastoRiprendi": "Riprendi",
     "googleFinestra": "Si è aperta la finestra di Google: scegli l'account e dai il permesso di creare le attività.",
@@ -263,7 +265,7 @@
     "messaggio": "Ciao! Microsoft To Do chiude il 30 giugno 2027 e queste liste le usavamo insieme: {liste}. Con questa pagina gratuita ti porti via la tua copia, poi decidiamo dove continuare: {pagina}",
     "messaggioAdmin": "Ciao, vorrei portare via le mie liste di Microsoft To Do prima che chiuda, il 30 giugno 2027. Lo strumento {{app}} chiede un permesso solo, Tasks.Read: legge le attività di chi entra e non cambia niente. Per i nostri account deve autorizzarlo un amministratore, da qui: {permesso}\n\nLo strumento, con le spiegazioni: {pagina}",
     "errori": {
-      "rifiutato": "Hai detto no all'accesso: le liste non sono state lette.",
+      "rifiutato": "Hai detto no all'accesso: le liste non sono state lette. Se invece hai chiesto il permesso a chi gestisce il tuo account, entra di nuovo quando te l'ha dato.",
       "amministratore": "Questo account di lavoro o di scuola non lascia leggere le liste senza il permesso di chi lo gestisce. Qui sopra c'è un messaggio pronto da mandargli.",
       "permessoNegato": "Il permesso per l'organizzazione non è stato dato.",
       "accesso": "L'accesso a Microsoft non è riuscito o è scaduto. Riprova.",

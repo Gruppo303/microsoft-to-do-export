@@ -26,9 +26,9 @@
               <p>Ved siden av navnet kan det stå «ikke bekreftet». Det setter Microsoft når de som har laget appen, ikke er med i programmet deres for partnerbedrifter.</p>
             </details>
             <details data-lavoro>
-              <summary>Har du en jobb- eller skolekonto?</summary>
+              <summary>Jobb- eller skolekonto: som regel trengs det én tillatelse til</summary>
               <p>Da er det den som administrerer kontoene, som bestemmer, og vanligvis må vedkommende gi tillatelse én gang for alle. Hvis du blir stoppet når du logger på, send denne meldingen til vedkommende.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Melding til den som administrerer kontoene" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Melding til den som administrerer kontoene" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Kopier meldingen</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Kopier meldingen</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Send</button>
             </div>
+            {{#registrati}}<p>Når du tar med listene til {{app}}, trenger ingen andre å begynne på nytt: du lager en lenke for hver delte liste, og den som får den, ser punktene, krysser dem av og legger til nye, uten konto.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "Del {n} av {tot}",
     "troppe": "Du har for mange lister til å overføre dem på denne måten. Last ned zip-filen, velg «Ta med notatene dine hit» i {{app}}, og deretter Microsoft To Do.",
     "conAllegati": "Vedleggene blir bare med i zip-filen: last den ned, velg «Ta med notatene dine hit» i {{app}}, og deretter Microsoft To Do.",
+    "nonPassa": "Listene dine kunne ikke overføres automatisk. Last ned zip-filen, velg «Ta med notatene dine hit» i {{app}}, og deretter Microsoft To Do.",
     "googleTasto": "Logg på med Google og ta med listene",
     "googleTastoRiprendi": "Fortsett",
     "googleFinestra": "Googles vindu er åpnet: velg kontoen og gi tillatelse til å opprette oppgavene.",
@@ -263,7 +265,7 @@
     "messaggio": "Hei! Microsoft To Do legges ned 30. juni 2027, og vi har brukt disse listene sammen: {liste}. Med denne gratis siden kan du hente din egen kopi, så bestemmer vi etterpå hvor vi fortsetter: {pagina}",
     "messaggioAdmin": "Hei, jeg vil gjerne ta med meg listene mine fra Microsoft To Do før tjenesten legges ned 30. juni 2027. Verktøyet {{app}} ber om bare én tillatelse, Tasks.Read: det leser oppgavene til den som logger på, og endrer ingenting. For kontoene våre må en administrator godkjenne det, her: {permesso}\n\nVerktøyet, med forklaringer: {pagina}",
     "errori": {
-      "rifiutato": "Du sa nei til tilgangen: listene ble ikke lest.",
+      "rifiutato": "Du sa nei til tilgangen: listene ble ikke lest. Hvis du i stedet har bedt den som administrerer kontoen din, om tillatelse, logg på igjen når du har fått den.",
       "amministratore": "Denne jobb- eller skolekontoen lar ikke listene bli lest uten tillatelse fra den som administrerer den. Rett over her ligger en ferdig melding du kan sende til vedkommende.",
       "permessoNegato": "Tillatelsen for organisasjonen ble ikke gitt.",
       "accesso": "Påloggingen hos Microsoft mislyktes eller er utløpt. Prøv igjen.",

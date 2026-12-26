@@ -26,9 +26,9 @@
               <p>A név mellett az állhat, hogy „nem ellenőrzött”. A Microsoft akkor írja ki, ha az alkalmazás készítője nem vesz részt a partnercégeknek szóló programjában.</p>
             </details>
             <details data-lavoro>
-              <summary>Munkahelyi vagy iskolai fiókod van?</summary>
+              <summary>Munkahelyi vagy iskolai fiók: általában még egy engedély kell hozzá</summary>
               <p>Ott a fiókok kezelője dönt, és általában egyszer, mindenki számára kell megadnia az engedélyt. Ha a bejelentkezés megállít, küldd el neki ezt az üzenetet.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Üzenet a fiókok kezelőjének" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Üzenet a fiókok kezelőjének" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Üzenet másolása</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Üzenet másolása</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Küldés</button>
             </div>
+            {{#registrati}}<p>Ha átviszed a listáidat ide: {{app}}, senkinek sem kell elölről kezdenie: minden megosztott listához létrehozol egy linket, és aki megkapja, látja a tételeket, kipipálja őket, és újakat ad hozzá, fiók nélkül.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "{n}. rész, összesen: {tot}",
     "troppe": "Túl sok a listád ahhoz, hogy így átvidd őket. Töltsd le a zipet, a {{app}} alkalmazásban válaszd a „Hozd át a jegyzeteidet” lehetőséget, majd a Microsoft To Dót.",
     "conAllegati": "A mellékletek csak a zippel vihetők át: töltsd le, a {{app}} alkalmazásban pedig válaszd a „Hozd át a jegyzeteidet” lehetőséget, majd a Microsoft To Dót.",
+    "nonPassa": "A listákat nem sikerült automatikusan átvinni. Töltsd le a zipet, a {{app}} alkalmazásban válaszd a „Hozd át a jegyzeteidet” lehetőséget, majd a Microsoft To Dót.",
     "googleTasto": "Bejelentkezés Google-lal és a listák átvitele",
     "googleTastoRiprendi": "Folytatás",
     "googleFinestra": "Megnyílt a Google ablaka: válaszd ki a fiókot, és engedélyezd a feladatok létrehozását.",
@@ -263,7 +265,7 @@
     "messaggio": "Szia! A Microsoft To Do 2027. június 30-án megszűnik, és ezeket a listákat együtt használtuk: {liste}. Ezen az ingyenes oldalon elviheted a saját példányodat, aztán eldöntjük, hol folytatjuk: {pagina}",
     "messaggioAdmin": "Szia! Szeretném elvinni a Microsoft To Do listáimat, mielőtt a szolgáltatás 2027. június 30-án megszűnik. A {{app}} eszköz egyetlen engedélyt kér, a Tasks.Read engedélyt: a bejelentkező feladatait olvassa, és semmit sem módosít. A mi fiókjainknál egy rendszergazdának kell jóváhagynia, itt: {permesso}\n\nAz eszköz a magyarázatokkal: {pagina}",
     "errori": {
-      "rifiutato": "Nemet mondtál a hozzáférésre: a listákat nem olvastuk be.",
+      "rifiutato": "Nemet mondtál a hozzáférésre: a listákat nem olvastuk be. Ha viszont engedélyt kértél a fiókod kezelőjétől, jelentkezz be újra, amikor megadta.",
       "amministratore": "Ez a munkahelyi vagy iskolai fiók nem engedi beolvasni a listákat a kezelője engedélye nélkül. Feljebb találsz egy kész üzenetet, amelyet elküldhetsz neki.",
       "permessoNegato": "A szervezetre vonatkozó engedélyt nem adták meg.",
       "accesso": "A Microsoft-bejelentkezés nem sikerült vagy lejárt. Próbáld újra.",

@@ -26,9 +26,9 @@
               <p>Adın yanında “doğrulanmamış” yazabilir. Microsoft bunu, uygulamayı yapan kişi iş ortağı şirketlere yönelik programına kayıtlı değilse ekler.</p>
             </details>
             <details data-lavoro>
-              <summary>İş veya okul hesabı mı kullanıyorsunuz?</summary>
+              <summary>İş veya okul hesabı: genellikle bir izin daha gerekir</summary>
               <p>Orada kararı hesapları yöneten kişi verir ve genellikle herkes için bir kez izin vermesi gerekir. Giriş yaparken engellenirseniz ona bu mesajı gönderin.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Hesap yöneticisi için mesaj" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Hesap yöneticisi için mesaj" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Mesajı kopyala</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Mesajı kopyala</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Gönder</button>
             </div>
+            {{#registrati}}<p>Listelerinizi {{app}} uygulamasına taşırsanız kimsenin baştan başlaması gerekmez: paylaşılan her liste için bir bağlantı oluşturursunuz; bağlantıyı alan kişi hesap açmadan öğeleri görür, işaretler ve yenilerini ekler.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "Bölüm {n}/{tot}",
     "troppe": "Listeleriniz bu yolla aktarılamayacak kadar çok. Zip dosyasını indirin: {{app}} içinde “Notlarınızı buraya taşıyın”, ardından Microsoft To Do'yu seçin.",
     "conAllegati": "Ekler yalnızca zip ile taşınır: dosyayı indirin, {{app}} içinde “Notlarınızı buraya taşıyın”, ardından Microsoft To Do'yu seçin.",
+    "nonPassa": "Listeleriniz otomatik olarak aktarılamadı. Zip dosyasını indirin: {{app}} içinde “Notlarınızı buraya taşıyın”, ardından Microsoft To Do'yu seçin.",
     "googleTasto": "Google ile giriş yap ve listeleri taşı",
     "googleTastoRiprendi": "Devam et",
     "googleFinestra": "Google'ın penceresi açıldı: hesabı seçin ve görev oluşturma iznini verin.",
@@ -263,7 +265,7 @@
     "messaggio": "Merhaba! Microsoft To Do 30 Haziran 2027'de kapanıyor ve şu listeleri birlikte kullanıyorduk: {liste}. Bu ücretsiz sayfayla kendi kopyanı alabilirsin, sonra nerede devam edeceğimize karar veririz: {pagina}",
     "messaggioAdmin": "Merhaba, Microsoft To Do listelerimi 30 Haziran 2027'de kapanmadan önce almak istiyorum. {{app}} aracı tek bir izin istiyor, Tasks.Read: giriş yapanın görevlerini okuyor ve hiçbir şeyi değiştirmiyor. Hesaplarımız için bir yöneticinin şuradan onaylaması gerekiyor: {permesso}\n\nAraç ve açıklamaları: {pagina}",
     "errori": {
-      "rifiutato": "Erişime hayır dediniz: listeler okunmadı.",
+      "rifiutato": "Erişime hayır dediniz: listeler okunmadı. Bunun yerine hesabınızı yöneten kişiden izin istediyseniz, izin verildikten sonra yeniden oturum açın.",
       "amministratore": "Bu iş veya okul hesabı, yöneticisinin izni olmadan listelerin okunmasına izin vermiyor. Yukarıda ona gönderebileceğiniz hazır bir mesaj var.",
       "permessoNegato": "Kuruluş için izin verilmedi.",
       "accesso": "Microsoft girişi başarısız oldu ya da süresi doldu. Yeniden deneyin.",

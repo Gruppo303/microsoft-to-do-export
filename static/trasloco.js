@@ -954,9 +954,6 @@
 
   // --- Spuntly ------------------------------------------------------------------------------
 
-  /** Oltre, Firefox taglia l'indirizzo (1.048.576): più grandi si va col file. */
-  var MAX_INDIRIZZO = 1000000;
-
   function b64url(bytes) {
     var s = '';
     for (var i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
@@ -965,38 +962,6 @@
 
   function documento(liste, adesso) {
     return { format: FORMATO, version: VERSIONE, exportedAt: (adesso || new Date()).toISOString().replace(/\.\d{3}Z$/, 'Z'), source: 'microsoft-graph', lists: liste };
-  }
-
-  /**
-   * Le liste dentro la parte dell'indirizzo dopo «#», che il browser non manda al server:
-   * Spuntly le legge nella scheda appena aperta. Restano però nella cronologia: si usa solo
-   * dove il browser non lascia passare dall'archivio (`perArchivio`). Restituisce una promessa con
-   * «liste=…», o null se sono troppe per un indirizzo.
-   */
-  function perSpuntly(liste, adesso) {
-    var leggere = liste.map(function (l) {
-      return Object.assign({}, l, {
-        tasks: (l.tasks || []).map(function (a) {
-          var b = Object.assign({}, a, { attachments: [] });
-          delete b['@odata.etag'];
-          return b;
-        }),
-      });
-    });
-    var dati = utf8(JSON.stringify(documento(leggere, adesso)));
-    function esci(lettera, bytes) {
-      if (bytes.length * 4 / 3 > MAX_INDIRIZZO) return null;
-      return 'liste=' + lettera + b64url(bytes);
-    }
-    if (typeof CompressionStream !== 'function') return Promise.resolve(esci('j', dati));
-    return new Response(new Blob([dati]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer().then(
-      function (b) {
-        return esci('z', new Uint8Array(b));
-      },
-      function () {
-        return esci('j', dati);
-      },
-    );
   }
 
   /** Solo certe liste, con i loro allegati e basta: per lo zip che si porta in un'altra app. */
@@ -1018,13 +983,25 @@
   }
 
   /**
-   * Le stesse liste come file, per l'archivio di questo browser: il JSON, o lo zip se ci
-   * sono allegati. È ciò che si sceglierebbe a mano in «Porta qui le tue note».
+   * Le stesse liste come file, per la scheda di Spuntly in questo browser: il JSON, o lo zip se ci
+   * sono allegati. Mai nell'indirizzo, che resta nella cronologia. Come quello che si sceglie a mano
+   * in «Porta qui le tue note», senza le due copie da leggere (csv e md), che lì non servono.
    */
-  function perArchivio(letto, liste, t) {
+  function perArchivio(letto, liste) {
     var solo = soloQueste(letto, liste);
     if (!solo.files.length) return { nome: 'todo.json', parti: [utf8(JSON.stringify(documento(liste)))] };
-    return { nome: 'todo.zip', parti: pacchetto(solo, t, null, true) };
+    return { nome: 'todo.zip', parti: zip([{ nome: 'todo.json', dati: utf8(JSON.stringify(documento(liste))) }].concat(solo.files), null, true) };
+  }
+
+  /** Le liste senza i loro allegati: dove tutto insieme non ci sta, passano almeno loro. */
+  function senzaAllegati(liste) {
+    return liste.map(function (l) {
+      return Object.assign({}, l, {
+        tasks: (l.tasks || []).map(function (a) {
+          return Object.assign({}, a, { attachments: [] });
+        }),
+      });
+    });
   }
 
   /** Lo zip completo: todo.json, gli allegati, liste.csv e liste.md. */
@@ -1060,9 +1037,9 @@
     comeXlsx: comeXlsx,
     corteXlsx: corteXlsx,
     comeIcs: comeIcs,
-    perSpuntly: perSpuntly,
     soloQueste: soloQueste,
     perArchivio: perArchivio,
+    senzaAllegati: senzaAllegati,
     pacchetto: pacchetto,
   };
 });

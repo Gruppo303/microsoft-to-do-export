@@ -14,7 +14,6 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { inflateRawSync } from 'node:zlib';
 
 const qui = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -278,16 +277,16 @@ await prova('promemoria di apple: una riga per attività da fare, date scritte, 
   uguali(T.perPromemoria(LISTE[1], t), '', 'vuota');
 });
 
-await prova('spuntly: le liste nell’indirizzo tornano uguali; troppe non ci stanno', async () => {
-  const s = await T.perSpuntly(T.scegli(LISTE, null, false), new Date(Date.UTC(2026, 11, 22)));
-  att(/^liste=z[A-Za-z0-9_-]+$/.test(s), s.slice(0, 20));
-  const doc = JSON.parse(inflateRawSync(Buffer.from(s.slice(7), 'base64url')).toString('utf8'));
+await prova('spuntly: le liste vanno come file, lo zip solo se ci sono allegati', () => {
+  const scelte = T.scegli(LISTE, null, false).map((l) => ({ ...l, tasks: l.tasks.map((a) => ({ ...a, attachments: [] })) }));
+  const solo = T.perArchivio({ liste: scelte, files: [{ nome: 'attachments/1.bin', dati: T.utf8('di un’altra lista') }] }, scelte);
+  uguali([solo.nome, solo.parti.length], ['todo.json', 1], 'senza allegati suoi: il JSON');
+  const doc = JSON.parse(Buffer.from(solo.parti[0]).toString('utf8'));
   att(doc.format === 'spuntly-todo-export' && doc.version === 1 && doc.lists[0].tasks[0].title.startsWith('=1+1 😀'), 'documento');
-  uguali(doc.lists[0].tasks[0].attachments, [], 'gli allegati vanno solo col file');
-  let x = 1;
-  const caso = () => (x = (x * 48271) % 2147483647).toString(36);
-  const enormi = [{ tasks: Array.from({ length: 20000 }, (_, i) => ({ id: 'k' + i, title: Array.from({ length: 12 }, caso).join('') })) }];
-  uguali(await T.perSpuntly(enormi), null, 'troppo grande: si va col file');
+  scelte[0].tasks[0].attachments = [{ name: 'a.txt', file: 'attachments/1.bin' }];
+  uguali(T.perArchivio({ liste: scelte, files: [{ nome: 'attachments/1.bin', dati: T.utf8('suo') }] }, scelte).nome, 'todo.zip', 'con un allegato');
+  uguali(T.senzaAllegati(scelte)[0].tasks[0].attachments, [], 'senza');
+  uguali(scelte[0].tasks[0].attachments.length, 1, 'le liste di partenza restano intere');
 });
 
 // --- Google Attività finto --------------------------------------------------------------

@@ -26,9 +26,9 @@
               <p>Ao lado do nome pode aparecer “Não verificado”. A Microsoft coloca isso quando quem fez o app não está inscrito no programa dela para empresas parceiras.</p>
             </details>
             <details data-lavoro>
-              <summary>É uma conta corporativa ou de escola?</summary>
+              <summary>Conta corporativa ou de escola: em geral é preciso mais uma permissão</summary>
               <p>Nesse caso, quem decide é a pessoa que administra as contas, e em geral ela precisa dar a permissão uma vez para todos. Se você for barrado ao entrar, mande esta mensagem para ela.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Mensagem para quem administra as contas" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Mensagem para quem administra as contas" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Copiar a mensagem</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Copiar a mensagem</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Enviar</button>
             </div>
+            {{#registrati}}<p>Se você levar as listas para o {{app}}, ninguém precisa começar do zero: você cria um link para cada lista compartilhada, e quem recebe vê os itens, marca e adiciona outros, sem conta.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "Parte {n} de {tot}",
     "troppe": "Você tem listas demais para passar assim. Baixe o zip: no {{app}}, escolha “Traga suas notas para cá” e depois Microsoft To Do.",
     "conAllegati": "Os anexos só vão com o zip: baixe-o e, no {{app}}, escolha “Traga suas notas para cá” e depois Microsoft To Do.",
+    "nonPassa": "Não foi possível passar as listas automaticamente. Baixe o zip: no {{app}}, escolha “Traga suas notas para cá” e depois Microsoft To Do.",
     "googleTasto": "Entrar com o Google e levar as listas",
     "googleTastoRiprendi": "Retomar",
     "googleFinestra": "A janela do Google se abriu: escolha a conta e dê permissão para criar as tarefas.",
@@ -263,7 +265,7 @@
     "messaggio": "Oi! O Microsoft To Do vai acabar em 30 de junho de 2027, e a gente usava estas listas juntos: {liste}. Com esta página grátis você pega a sua cópia, e depois a gente decide onde continuar: {pagina}",
     "messaggioAdmin": "Olá, quero levar minhas listas do Microsoft To Do antes que ele acabe, em 30 de junho de 2027. A ferramenta {{app}} pede uma única permissão, Tasks.Read: ela lê as tarefas de quem entra e não altera nada. Para as nossas contas, um administrador precisa autorizar, por aqui: {permesso}\n\nA ferramenta, com as explicações: {pagina}",
     "errori": {
-      "rifiutato": "Você recusou o acesso: as listas não foram lidas.",
+      "rifiutato": "Você recusou o acesso: as listas não foram lidas. Se, em vez disso, você pediu permissão a quem administra sua conta, entre de novo quando ela for dada.",
       "amministratore": "Esta conta corporativa ou de escola não deixa ler as listas sem a permissão de quem a administra. Logo acima há uma mensagem pronta para enviar a essa pessoa.",
       "permessoNegato": "A permissão para a organização não foi concedida.",
       "accesso": "O acesso à Microsoft falhou ou expirou. Tente de novo.",

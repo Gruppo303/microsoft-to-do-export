@@ -26,9 +26,9 @@
               <p>Naast de naam staat misschien “Niet geverifieerd”. Dat zet Microsoft erbij als de maker van de app niet meedoet aan het programma voor partnerbedrijven.</p>
             </details>
             <details data-lavoro>
-              <summary>Heb je een werk- of schoolaccount?</summary>
+              <summary>Werk- of schoolaccount: meestal is er nog een toestemming nodig</summary>
               <p>Daar beslist degene die de accounts beheert, en meestal moet die één keer toestemming geven voor iedereen. Kom je bij het aanmelden niet verder, stuur die persoon dan dit bericht.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Bericht voor de accountbeheerder" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Bericht voor de accountbeheerder" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Bericht kopiëren</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Bericht kopiëren</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Versturen</button>
             </div>
+            {{#registrati}}<p>Zet je je lijsten in {{app}}, dan hoeft niemand opnieuw te beginnen: voor elke gedeelde lijst maak je een link, en wie die krijgt, ziet de items, vinkt ze af en voegt nieuwe toe, zonder account.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "parte": "Deel {n} van {tot}",
     "troppe": "Je lijsten zijn te groot om zo over te zetten. Download het zipbestand, kies in {{app}} “Haal je notities hierheen” en daarna Microsoft To Do.",
     "conAllegati": "Bijlagen gaan alleen mee met het zipbestand: download het, kies in {{app}} “Haal je notities hierheen” en daarna Microsoft To Do.",
+    "nonPassa": "Je lijsten konden niet automatisch worden overgezet. Download het zipbestand, kies in {{app}} “Haal je notities hierheen” en daarna Microsoft To Do.",
     "googleTasto": "Aanmelden met Google en lijsten overzetten",
     "googleTastoRiprendi": "Hervatten",
     "googleFinestra": "Het venster van Google is geopend: kies het account en geef toestemming om taken te maken.",
@@ -263,7 +265,7 @@
     "messaggio": "Hoi! Microsoft To Do stopt op 30 juni 2027 en deze lijsten gebruikten we samen: {liste}. Met deze gratis pagina neem je je eigen kopie mee, daarna kiezen we waar we verdergaan: {pagina}",
     "messaggioAdmin": "Hallo, ik wil mijn lijsten uit Microsoft To Do meenemen voordat het op 30 juni 2027 stopt. Het hulpmiddel {{app}} vraagt maar één machtiging, Tasks.Read: het leest de taken van wie zich aanmeldt en verandert niets. Voor onze accounts moet een beheerder dat goedkeuren, en wel hier: {permesso}\n\nHet hulpmiddel, met uitleg: {pagina}",
     "errori": {
-      "rifiutato": "Je hebt nee gezegd bij het aanmelden: je lijsten zijn niet gelezen.",
+      "rifiutato": "Je hebt nee gezegd bij het aanmelden: je lijsten zijn niet gelezen. Heb je juist toestemming gevraagd aan degene die je account beheert? Meld je dan opnieuw aan zodra je die hebt.",
       "amministratore": "Bij dit werk- of schoolaccount mogen de lijsten alleen worden gelezen met toestemming van de beheerder. Hierboven staat een bericht klaar om te sturen.",
       "permessoNegato": "De toestemming voor de organisatie is niet gegeven.",
       "accesso": "Aanmelden bij Microsoft is niet gelukt of de aanmelding is verlopen. Probeer het opnieuw.",

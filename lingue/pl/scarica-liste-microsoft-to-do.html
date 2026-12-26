@@ -26,9 +26,9 @@
               <p>Obok nazwy może być napisane „niezweryfikowane”. Microsoft dodaje to, gdy twórca aplikacji nie należy do jego programu dla firm partnerskich.</p>
             </details>
             <details data-lavoro>
-              <summary>Masz konto służbowe lub szkolne?</summary>
+              <summary>Konto służbowe lub szkolne: zwykle potrzebna jest dodatkowa zgoda</summary>
               <p>Wtedy decyduje osoba, która zarządza kontami, i zwykle musi udzielić zgody raz dla wszystkich. Jeśli logowanie Cię zatrzyma, wyślij jej tę wiadomość.</p>
-              <textarea class="trasloco-messaggio" rows="7" readonly aria-label="Wiadomość do osoby, która zarządza kontami" data-messaggio-admin></textarea>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Wiadomość do osoby, która zarządza kontami" data-messaggio-admin></textarea>
               <button type="button" class="secondario" data-copia-admin>Skopiuj wiadomość</button>
             </details>
           </div>
@@ -127,6 +127,7 @@
               <button type="button" class="secondario" data-copia-messaggio>Skopiuj wiadomość</button>
               <button type="button" class="secondario" data-manda-messaggio hidden>Wyślij</button>
             </div>
+            {{#registrati}}<p>Gdy przeniesiesz listy do {{app}}, inni nie muszą zaczynać od zera: dla każdej udostępnionej listy tworzysz link, a kto go dostanie, widzi pozycje, odhacza je i dodaje nowe, bez konta.</p>{{/registrati}}
           </section>
 
           <section class="trasloco-passo">
@@ -252,6 +253,7 @@
     "icsSenzaPochi": "{n} zadania nie mają daty i nie trafią do kalendarza: pobierz je też dla Excela.", "parte": "Część {n} z {tot}",
     "troppe": "Masz za dużo list, żeby przenieść je w ten sposób. Pobierz plik zip: w {{app}} wybierz „Przenieś tu swoje notatki”, a potem Microsoft To Do.",
     "conAllegati": "Załączniki przenoszą się tylko w pliku zip: pobierz go, a w {{app}} wybierz „Przenieś tu swoje notatki”, a potem Microsoft To Do.",
+    "nonPassa": "Nie udało się przenieść list automatycznie. Pobierz plik zip: w {{app}} wybierz „Przenieś tu swoje notatki”, a potem Microsoft To Do.",
     "googleTasto": "Zaloguj się przez Google i przenieś listy",
     "googleTastoRiprendi": "Wznów",
     "googleFinestra": "Otworzyło się okno Google: wybierz konto i zezwól na tworzenie zadań.",
@@ -263,7 +265,7 @@
     "messaggio": "Cześć! Microsoft To Do zostanie zamknięte 30 czerwca 2027 roku, a z tych list korzystaliśmy razem: {liste}. Na tej darmowej stronie zabierzesz swoją kopię, a potem ustalimy, gdzie działamy dalej: {pagina}",
     "messaggioAdmin": "Cześć, chcę zabrać swoje listy z Microsoft To Do, zanim usługa zostanie zamknięta 30 czerwca 2027 roku. Narzędzie {{app}} prosi tylko o jedno uprawnienie, Tasks.Read: odczytuje zadania osoby, która się loguje, i niczego nie zmienia. Na naszych kontach musi je zatwierdzić administrator, tutaj: {permesso}\n\nNarzędzie wraz z objaśnieniami: {pagina}",
     "errori": {
-      "rifiutato": "Nie wyrażono zgody na dostęp: listy nie zostały odczytane.",
+      "rifiutato": "Nie wyrażono zgody na dostęp: listy nie zostały odczytane. Jeśli zamiast tego wysłano prośbę o zgodę do osoby, która zarządza Twoim kontem, zaloguj się ponownie, gdy ją wyrazi.",
       "amministratore": "To konto służbowe lub szkolne nie pozwala odczytać list bez zgody osoby, która nim zarządza. Powyżej masz gotową wiadomość do tej osoby.",
       "permessoNegato": "Zgoda dla organizacji nie została udzielona.",
       "accesso": "Logowanie do Microsoft się nie udało lub wygasło. Spróbuj ponownie.",
