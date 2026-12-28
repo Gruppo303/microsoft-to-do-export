@@ -1,0 +1,347 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">Alat gratis</span>
+      <h1>Daftar Microsoft To Do-mu, pindahkan ke mana pun kamu mau.</h1>
+      <p>Ke Excel, ke kalender, {{#google}}ke Google Tasks, {{/google}}ke Pengingat Apple, atau ke {{app}}. Gratis, tanpa memasang apa pun.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft sudah mengumumkan</a> bahwa aplikasi To Do dihentikan pada 30 Juni 2027.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="Bawa pergi daftarmu">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">Masuk dengan akun yang kamu pakai di To Do</p>
+          <p class="tenue">Halaman Microsoft terbuka: setujui, dan kamu otomatis kembali ke sini.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Masuk dengan Microsoft</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Coba ambil lampirannya juga (untuk akun pribadi, Microsoft saat ini menolaknya)</label>
+          <button type="button" class="trasloco-testo" data-esempio>Lihat dulu cara kerjanya, dengan daftar contoh</button>
+          <p class="lettore-garanzia"><b>Daftarmu langsung dari Microsoft ke browsermu.</b> Halaman ini hanya meminta satu izin ke Microsoft, membaca tugasmu, dan menyiapkan semuanya di sini: tidak lewat server kami. <a href="#controlla">Cara mengeceknya</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Apa yang diminta Microsoft</summary>
+              <p>Nama aplikasinya, {{app}}, dan hanya satu izin: membaca tugasmu. Bukan email, kontak, atau file, dan tidak ada yang bisa mengubah daftarmu.</p>
+              <p>Di sebelah namanya bisa tertulis “tidak terverifikasi”. Tulisan itu dari Microsoft, kalau pembuat aplikasinya tidak terdaftar di program mereka untuk perusahaan mitra.</p>
+            </details>
+            <details data-lavoro>
+              <summary>Akun kerja atau sekolah: biasanya perlu satu izin lagi</summary>
+              <p>Di sana yang menentukan adalah pengelola akun, dan biasanya cukup memberi izin sekali untuk semua orang. Kalau kamu tertahan saat masuk, kirimkan pesan ini kepadanya.</p>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Pesan untuk pengelola akun" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>Salin pesan</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="Daftar yang sudah dibaca" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>Hentikan</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">Ini daftar-daftarmu.</h2>
+          <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>Lihat di {{app}}</button></p>{{/registrati}}
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Masuk dengan Microsoft</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>Tugas mana saja yang lampirannya masih di To Do</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. Mana yang dibawa</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. Mau dibawa ke mana</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>semuanya di tempatnya</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>atau Google Spreadsheet</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>Kalender</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Tasks</b><small>beserta langkahnya</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Pengingat</b><small>dari Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
+              <p>Daftar, langkah, tenggat, pengingat, pengulangan, dan catatan kembali ke tempatnya masing-masing, di komputer dan di HP. {{app}} terbuka di browser: buat akun{{#gratis}} gratis{{/gratis}} atau masuk ke akunmu, lihat apa saja yang masuk, lalu setujui.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Bawa daftar ke {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Masuk dengan Microsoft</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>Unduh zip</button>
+              <p class="piccolo tenue" data-solo-vere>Daftarmu pindah ke {{app}} di dalam browser ini, tanpa keluar dari sini. Kalau tidak jadi dibawa, {{app}} menghapusnya saat pertama dibuka setelah dua jam. Begitu kamu setujui, catatannya tersimpan di akun {{app}}-mu.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>Satu file dengan satu tugas per baris: tenggat dan pengingatnya berupa tanggal sungguhan, dan filternya sudah aktif. Di sheet kedua ada daftar-daftarnya. Bisa juga dibuka dengan Google Spreadsheet, LibreOffice, dan Numbers.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Unduh untuk Excel (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>Setiap tugas yang belum selesai dan punya tenggat atau pengingat menjadi acara, dan yang berulang tetap berulang. Catatan, langkah, dan link ada di deskripsi.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">Unduh kalender (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google Kalender</b> hanya bisa membaca file ini di komputer: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=id" rel="noopener">caranya, di panduan Google</a>.</li>
+                <li><b>Kalender Apple:</b> buka file yang diunduh, lalu pilih mau ditaruh di kalender mana.</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/id-id/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">caranya, di panduan Microsoft</a>.</li>
+              </ul>
+              <p class="piccolo tenue">Sebaiknya buat kalender baru khusus untuk ini: kalau berubah pikiran, tinggal hapus, dan kalendermu tetap seperti semula.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>Yang ikut: daftar, tugas, langkah, catatan, tenggat, dan centang. Google Tasks menyimpan harinya tapi tidak jamnya, dan pengulangan harus diatur lagi sendiri: jam dan pengulangannya tertulis di catatan.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Masuk dengan Google dan bawa daftarnya</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Masuk dengan Microsoft</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Tugas yang sudah dibawa ke Google" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>Hentikan</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Buka Google Tasks</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>Daftarmu langsung dari browsermu ke Google, tanpa lewat kami. Kalau sudah ada daftar dengan nama yang sama, daftar itu tidak disentuh: yang baru diberi nama “… (To Do)”.</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>Pengingat tidak bisa membuka file apa pun, jadi di sini caranya salin dan tempel, satu daftar setiap kali.</p>
+              <p class="lettore-avviso">Cara ini berlaku di Mac, mulai macOS 27. Di iPhone dan di sistem yang lebih lama, semua barisnya masuk ke satu pengingat saja.</p>
+              <ol class="trasloco-passi">
+                <li>Di Pengingat, buat daftar dengan nama yang sama dan, di dalamnya, satu pengingat baru.</li>
+                <li>Di bawah ini, tekan “Salin” di sebelah daftarnya.</li>
+                <li>Kembali ke Pengingat, tempel di pengingat baru tadi, dan setiap baris menjadi satu pengingat.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>Tenggat, jam, dan pengulangan tertulis di sebelah judul, dan catatan tidak ikut. Kalau kamu perlu tanggal yang mengingatkan, file untuk Kalender Apple membawa semuanya sekaligus.</p>
+              <p class="piccolo tenue">Ada juga cara dari Microsoft: hubungkan akunnya ke iPhone, dan tugas-tugasnya muncul di Pengingat. Tapi tugasnya tetap di akun Microsoft: supaya tetap ada setelah To Do ditutup, pindahkan ke daftar milikmu sendiri. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Panduan Microsoft, dalam bahasa Inggris</a></p>
+            </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>File itu salinan dan tidak diperbarui. Kalau mau terus mencentang tugas, lihat tampilan daftarmu di {{app}}.</p>
+              <button type="button" class="secondario" data-guarda>Lihat di {{app}}</button>
+            </div>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>Daftarnya dipakai bareng orang lain?</h3>
+            <p>Ini daftar yang dibagikan: <b data-condivise-nomi></b>. Orang-orangnya tidak bisa ikut lewat file apa pun: masing-masing mengambil salinannya sendiri, lalu kalian bagikan lagi di tempat yang baru. Kirim pesan ini ke orang yang memakainya bersamamu.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="Pesan untuk orang yang berbagi daftar denganmu" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>Salin pesan</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>Kirim</button>
+            </div>
+            {{#registrati}}<p>Kalau daftarnya kamu bawa ke {{app}}, yang lain tidak perlu mengulang semuanya: buat satu link untuk setiap daftar bersama, dan siapa pun yang menerimanya bisa melihat isinya, mencentang, dan menambah, tanpa akun.</p>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>Simpan juga salinan lengkapnya</h3>
+            <p>Semua daftar dengan semua yang diberikan Microsoft untuk setiap tugas, termasuk yang sudah selesai, dan lampiran yang boleh dibaca menurut Microsoft. Tinggal sekali klik, dan setahun lagi mungkin kamu memerlukannya.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>Salinan lengkap (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>Tabel (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>Teks (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>Mulai lagi dengan akun lain</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">Apa saja yang ikut, dan ke mana</h2>
+        <p>Setiap aplikasi menyimpan hal yang berbeda. Ini yang tersisa dari tugas-tugasmu di masing-masing.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">Apa</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">Kalender</th>{{#google}}<th scope="col">Google Tasks</th>{{/google}}<th scope="col">Pengingat Apple</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Daftar</th><td class="si">ya</td><td>di satu kolom</td><td>di deskripsi</td>{{#google}}<td class="si">ya</td>{{/google}}<td>satu per satu</td></tr>
+            <tr><th scope="row">Tenggat</th><td class="si">ya</td><td class="si">ya</td><td class="si">ya</td>{{#google}}<td>harinya, tanpa jam</td>{{/google}}<td>tertulis di judul</td></tr>
+            <tr><th scope="row">Pengingat dengan jam</th><td class="si">ya</td><td>tanggal dan jam</td><td class="si">ya, tepat waktu</td>{{#google}}<td>tertulis di catatan</td>{{/google}}<td>tertulis di judul</td></tr>
+            <tr><th scope="row">Pengulangan</th><td class="si">ya</td><td>tertulis</td><td class="si">ya</td>{{#google}}<td>tertulis di catatan</td>{{/google}}<td>tertulis di judul</td></tr>
+            <tr><th scope="row">Langkah</th><td class="si">ya, dengan centangnya</td><td>di satu kolom</td><td>di deskripsi</td>{{#google}}<td class="si">ya, dengan centangnya</td>{{/google}}<td>baris terpisah</td></tr>
+            <tr><th scope="row">Catatan</th><td class="si">ya</td><td class="si">ya</td><td>di deskripsi</td>{{#google}}<td class="si">ya</td>{{/google}}<td class="no">tidak</td></tr>
+            <tr><th scope="row">Penting</th><td class="si">ya</td><td class="si">ya</td><td>di deskripsi</td>{{#google}}<td>tertulis di catatan</td>{{/google}}<td>tertulis di judul</td></tr>
+            <tr><th scope="row">Tugas tanpa tanggal</th><td class="si">ya</td><td class="si">ya</td><td class="no">tidak</td>{{#google}}<td class="si">ya</td>{{/google}}<td class="si">ya</td></tr>
+            <tr><th scope="row">Tugas yang sudah selesai</th><td class="si">ya</td><td class="si">ya</td><td class="no">tidak</td>{{#google}}<td class="si">ya</td>{{/google}}<td class="no">tidak</td></tr>
+            <tr><th scope="row">Lampiran</th><td>hanya kalau diberikan Microsoft</td><td>hanya ditandai</td><td>hanya ditandai</td>{{#google}}<td>hanya ditandai</td>{{/google}}<td class="no">tidak</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">“Hari Saya”, grup daftar, urutan yang kamu atur sendiri, dan nama orang yang diberi tugas tidak ikut ke mana pun: Microsoft tidak memberikannya ke aplikasi mana pun.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">Kalau kamu mencari tempat baru untuk tugas-tugasmu</h2>
+      <p>{{app}} adalah aplikasi dari situs ini{{#gratis}}, gratis{{/gratis}}: daftar dan tenggat, catatan tempel di desktop, pengingat yang ditulis seperti ngobrol. Di komputer bisa dipakai tanpa internet, dan bisa juga dibuka di browser dan di HP.</p>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">Pertanyaan yang sering diajukan</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>Apakah daftarku lewat server kalian?</summary>
+          <div class="risposta">
+            <p>Untuk membacanya dan menyiapkan file, tidak. Browser memintanya langsung ke Microsoft dan mengerjakannya di sini. Kode halaman ini hanya bisa terhubung ke <code>login.microsoftonline.com</code> dan <code>graph.microsoft.com</code>{{#google}}, serta ke <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code> kalau kamu memilih Google Tasks{{/google}}: itulah aturan <code>connect-src</code> halaman ini, dan browser yang menjaganya. Kodenya terbuka untuk umum: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">baca di GitHub</a>.</p>
+            <p>Kalau kamu memilih {{app}}, daftarnya masuk ke akunmu begitu kamu setujui, seperti catatan lain yang kamu tulis di sana.</p>
+            <p>Kamu bisa melihatnya sendiri: tekan F12, buka tab “Jaringan”, dan ikuti permintaannya selagi halaman ini membaca daftarmu.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Apa yang bisa dilakukan halaman ini dengan akunku?</summary>
+          <div class="risposta"><p>Hanya membaca tugas di To Do: tidak bisa mengubah atau menghapusnya, dan tidak melihat kotak email, kontak, atau file. Dari email, yang terlihat hanya yang kamu tandai, seperti yang ditampilkan To Do. Akses ini hanya ada di tab ini sampai pembacaan selesai, lalu dibuang. Izinnya bisa kamu cabut kapan saja dari akun Microsoft-mu: untuk akun pribadi di <code>microsoft.com/consent</code>, untuk akun kerja atau sekolah di <code>myapps.microsoft.com</code>.</p></div>
+        </details>
+        <details>
+          <summary>Apakah jumlah tugasnya dibatasi?</summary>
+          <div class="risposta"><p>Untuk membaca dan mengunduh, tidak, dan tidak ada yang perlu dibayar. Kalau tugasnya ribuan, pembacaannya makan waktu beberapa menit, karena Microsoft memberikannya sedikit demi sedikit: biarkan halamannya terbuka. {{app}} menerima sampai 20.000 sekali jalan: kalau lebih, pilih sebagian daftar dulu, lalu sisanya.</p></div>
+        </details>
+        <details>
+          <summary>Ada lampiran yang tidak ikut.</summary>
+          <div class="risposta"><p>Untuk akun pribadi, Microsoft saat ini tidak memberikan lampiran ke halaman ini, bahkan namanya pun tidak (dicek pada 27 Desember 2026), padahal di dokumentasinya tertulis bahwa izin hanya baca sudah cukup. Untuk akun kerja atau sekolah, halaman ini mencoba mengambilnya. Kalau Microsoft menolak, kami tunjukkan tugas mana saja yang punya lampiran: buka tugas itu di To Do dan unduh lampirannya sebelum 30 Juni 2027. Lampiran yang lebih besar dari 25 MB dan yang melewati total 1 GB juga tetap di sana.</p></div>
+        </details>
+        <details>
+          <summary>Bisa dari HP?</summary>
+          <div class="risposta"><p>Bisa, di semua browser terbaru. Untuk Google Kalender perlu komputer, karena di HP Google tidak bisa mengimpor file.</p></div>
+        </details>
+        <details>
+          <summary>Bukankah Microsoft akan menyediakan cara ekspor sendiri?</summary>
+          <div class="risposta"><p>Microsoft menjanjikannya sebelum 30 Juni 2027, tanpa menyebut kapan dan dalam format apa. Kalau mau, kamu bisa menunggu: halaman ini untuk yang ingin membawa daftarnya sekarang, atau langsung memindahkannya ke aplikasi lain.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "id-ID",
+    "entro": "Masuk ke Microsoft…",
+    "leggo": "Membaca daftar: {fatte} dari {liste}",
+    "aspetto": "Microsoft minta menunggu: dilanjutkan otomatis dalam {n} detik.",
+    "attivita": "{n} tugas",
+    "attivitaUno": "1 tugas",
+    "allegati": "{n} lampiran",
+    "allegatiUno": "1 lampiran",
+    "liste": "{n} daftar",
+    "listeUno": "1 daftar",
+    "saltati": "{n} lampiran tetap di Microsoft (terlalu besar atau tidak bisa dibaca).",
+    "saltatiUno": "1 lampiran tetap di Microsoft (terlalu besar atau tidak bisa dibaca).",
+    "negati": "Microsoft tidak memberikan lampiran dari {n} tugas, bahkan namanya pun tidak. Lampirannya masih di To Do: unduh dari sana sebelum 30 Juni 2027.",
+    "negatiUno": "Microsoft tidak memberikan lampiran dari 1 tugas, bahkan namanya pun tidak. Lampirannya masih di To Do: unduh dari sana sebelum 30 Juni 2027.",
+    "doveRimasti": "Daftarnya ada di bawah ini dan di sheet tersendiri di file Excel.",
+    "mancate": "Microsoft tidak mengizinkan daftar ini dibaca, jadi tidak ada di sini: {liste}.",
+    "corte": "{n} catatan yang sangat panjang dipersingkat: versi utuhnya ada di salinan lengkap.",
+    "corteUno": "1 catatan yang sangat panjang dipersingkat: versi utuhnya ada di salinan lengkap.",
+    "annullato": "Pembacaan dihentikan. Kamu bisa mulai lagi kapan saja.",
+    "sonoFinte": "Ini daftar contoh, bukan daftarmu. Filenya bisa kamu unduh dan buka.", "titoloFinte": "Begini nanti tampilan daftarnya.", "scaricato": "Sudah diunduh: {nome}. Filenya ada di unduhan perangkat ini.", "tuttoFatto": "Di daftar yang dipilih tidak ada lagi yang perlu dikerjakan: pilih daftar lain, atau centang juga tugas yang sudah selesai.",
+    "vista": "Begini tampilannya di {{app}}",
+    "vistaTutte": "Semua daftar",
+    "vistaProva": "Coba centang satu: ini hanya pratinjau, tidak ada yang berubah.",
+    "vistaParti": {"ritardo": "Terlambat", "oggi": "Hari ini", "prossimi": "7 hari ke depan", "dopo": "Nanti", "senza": "Tanpa tanggal"},
+    "condivisa": "dibagikan",
+    "daFareFatte": "{a} belum, {b} selesai",
+    "fatteAnche": "Bawa juga tugas yang sudah selesai ({n})",
+    "tutte": "Pilih semua",
+    "nessuna": "Kosongkan pilihan",
+    "porti": "Yang dibawa: {liste}, {attivita}.",
+    "sceltaVuota": "Pilih minimal satu daftar.",
+    "copia": "Salin",
+    "copiato": "Disalin",
+    "nonCopiato": "Belum tersalin: pilih teksnya, lalu salin",
+    "icsNiente": "Tidak ada tugas pilihanmu yang punya tenggat atau pengingat: tidak ada yang akan masuk ke kalender.",
+    "icsSenza": "{n} tugas tidak punya tanggal dan tidak masuk ke kalender: ambil juga lewat Excel.",
+    "icsSenzaUno": "1 tugas tidak punya tanggal dan tidak masuk ke kalender: ambil juga lewat Excel.",
+    "parte": "Bagian {n} dari {tot}",
+    "troppe": "Daftarmu terlalu banyak untuk dipindahkan dengan cara ini. Unduh zip-nya: di {{app}} pilih “Bawa catatanmu ke sini”, lalu Microsoft To Do.",
+    "conAllegati": "Lampiran hanya bisa ikut lewat zip: unduh, lalu di {{app}} pilih “Bawa catatanmu ke sini”, kemudian Microsoft To Do.",
+    "nonPassa": "Daftarnya gagal pindah secara otomatis. Unduh zip-nya: di {{app}} pilih “Bawa catatanmu ke sini”, lalu Microsoft To Do.",
+    "googleTasto": "Masuk dengan Google dan bawa daftarnya",
+    "googleTastoRiprendi": "Lanjutkan",
+    "googleFinestra": "Jendela Google sudah terbuka: pilih akunnya dan beri izin untuk membuat tugas.",
+    "googleAvanti": "Memindahkan ke Google Tasks: {fatte} dari {tot}. Biarkan halamannya terbuka.",
+    "googleFatto": "Beres: {liste} di Google Tasks, {tot} item seluruhnya.",
+    "googleFermo": "Dihentikan.",
+    "googleRiprendi": "{fatte} dari {tot} sudah masuk: saat dilanjutkan, mulainya dari situ, tanpa ada yang dobel. Biarkan halaman ini terbuka: kalau dimuat ulang, semuanya mulai dari awal.",
+    "permessoDato": "Izin diberikan: sekarang orang-orang di organisasimu bisa masuk dan membawa daftar mereka.",
+    "messaggio": "Hai! Microsoft To Do tutup 30 Juni 2027, dan daftar ini kita pakai bareng: {liste}. Lewat halaman gratis ini kamu bisa ambil salinanmu sendiri, nanti kita tentukan mau lanjut di mana: {pagina}",
+    "messaggioAdmin": "Halo, saya ingin memindahkan daftar Microsoft To Do saya sebelum layanannya tutup pada 30 Juni 2027. Alat {{app}} hanya meminta satu izin, Tasks.Read: membaca tugas orang yang masuk dan tidak mengubah apa pun. Untuk akun kita, izinnya harus disetujui administrator, dari sini: {permesso}\n\nAlatnya, beserta penjelasannya: {pagina}",
+    "errori": {
+      "rifiutato": "Kamu menolak akses: daftarnya tidak dibaca. Kalau kamu sudah meminta izin ke pengelola akunmu, masuk lagi setelah izinnya diberikan.",
+      "amministratore": "Akun kerja atau sekolah ini tidak mengizinkan daftarnya dibaca tanpa izin pengelolanya. Di atas ada pesan yang siap dikirim kepadanya.",
+      "permessoNegato": "Izin untuk organisasi tidak diberikan.",
+      "accesso": "Gagal masuk ke Microsoft, atau sesinya sudah habis. Coba lagi.",
+      "casella": "Akun Microsoft ini tidak punya daftar To Do untuk dibaca. Kalau kamu memakai To Do dengan akun lain, masuk dengan akun itu.",
+      "rete": "Microsoft tidak bisa dihubungi. Periksa koneksi, lalu coba lagi.",
+      "server": "Microsoft tidak menjawab sebagaimana mestinya. Coba lagi dalam beberapa menit.",
+      "richiesta": "Microsoft tidak memahami permintaannya. Coba lagi dalam beberapa menit.",
+      "memoria": "Browser tidak mengizinkan halaman ini mengingat akses dari satu halaman ke halaman lain (mungkin kamu memakai jendela penyamaran yang memblokir data). Coba lagi di jendela biasa.",
+      "troppo": "Zip-nya terlalu besar untuk browser ini. Unduh tabel dan teksnya, atau coba lagi dari komputer.",
+      "finestra": "Browser memblokir jendela Google. Izinkan jendela pop-up untuk situs ini, lalu coba lagi.",
+      "rifiutatoGoogle": "Google tidak memberi izin: tidak ada yang baru dibuat.",
+      "permessoGoogle": "Izin untuk membuat tugas belum ada: coba lagi dan, di jendela Google, biarkan izin itu tetap tercentang.",
+      "accessoGoogle": "Gagal masuk ke Google, atau sesinya sudah habis.",
+      "quotaGoogle": "Untuk hari ini Google tidak menerima tugas lagi dari alat ini. Coba lagi besok; sementara itu, Excel dan kalender tetap bisa.",
+      "google": "Google tidak menjawab sebagaimana mestinya. Coba lagi dalam beberapa menit."
+    },
+    "separatore": ";",
+    "colonne": ["Daftar", "Tugas", "Status", "Penting", "Tenggat", "Pengingat", "Berulang", "Langkah", "Catatan", "Kategori", "Dibuat", "Diselesaikan", "Link", "Lampiran"],
+    "colonneListe": ["Daftar", "Belum", "Selesai", "Dibagikan"],
+    "foglioAttivita": "Tugas",
+    "foglioListe": "Daftar",
+    "foglioRimasti": "Lampiran masih di To Do",
+    "condivisaDaTe": "Kamu bagikan",
+    "condivisaDaAltri": "Dibagikan kepadamu",
+    "stati": { "notStarted": "Belum", "inProgress": "Sedang dikerjakan", "completed": "Selesai", "waitingOnOthers": "Menunggu", "deferred": "Ditunda" },
+    "si": "Ya",
+    "ripete": { "daily": ["tiap hari", "tiap {n} hari"], "weekly": ["tiap minggu", "tiap {n} minggu"], "absoluteMonthly": ["tiap bulan", "tiap {n} bulan"], "relativeMonthly": ["tiap bulan", "tiap {n} bulan"], "absoluteYearly": ["tiap tahun", "tiap {n} tahun"], "relativeYearly": ["tiap tahun", "tiap {n} tahun"] },
+    "giorni": { "monday": "Sen", "tuesday": "Sel", "wednesday": "Rab", "thursday": "Kam", "friday": "Jum", "saturday": "Sab", "sunday": "Min" },
+    "posti": { "first": "pertama", "second": "kedua", "third": "ketiga", "fourth": "keempat", "last": "terakhir" },
+    "senzaNome": "Daftar tanpa nama",
+    "senzaTitolo": "Tugas tanpa judul",
+    "vuota": "Daftar kosong",
+    "scadenza": "tenggat",
+    "promemoria": "pengingat",
+    "siRipete": "berulang",
+    "importante": "penting",
+    "allegatiRimasti": "Lampiran, di salinan lengkap:",
+    "allegatoIgnoto": "lampiran yang masih di To Do (Microsoft tidak memberikan namanya)",
+    "rimasto": "masih di To Do",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "daftar-microsoft-to-do",
+    "nomeCsv": "daftar.csv",
+    "nomeMd": "daftar.md",
+    "esempio": [
+      { "nome": "Rumah", "condivisa": true, "attivita": [
+        { "titolo": "Belanja mingguan", "tra": 1, "ora": "18:00", "passi": ["Beras", "Telur", "Kopi"], "importante": true },
+        { "titolo": "Bayar kontrakan", "tra": 5, "ogni": "absoluteMonthly", "nota": "Transfer dari rekening bersama." },
+        { "titolo": "Buang sampah", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "Telepon tukang ledeng", "fatta": true }
+      ] },
+      { "nome": "Kerja", "attivita": [
+        { "titolo": "Siapkan rapat", "tra": 3, "ora": "09:00", "passi": ["Angka bulan ini", "Agenda rapat"] },
+        { "titolo": "Balas Dewi" }
+      ] },
+      { "nome": "Buku yang mau dibaca", "attivita": [
+        { "titolo": "Bumi Manusia" },
+        { "titolo": "Laskar Pelangi" }
+      ] }
+    ]
+  }</script>
+</main>

@@ -1,0 +1,347 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">ফ্রি টুল</span>
+      <h1>আপনার Microsoft To Do-র লিস্ট, নিয়ে যান যেখানে খুশি।</h1>
+      <p>Excel-এ, ক্যালেন্ডারে, {{#google}}Google Tasks-এ, {{/google}}Apple Reminders-এ বা {{app}}-এ। ফ্রি, কিছু ইনস্টলও করতে হয় না।</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft জানিয়েছে</a>, To Do অ্যাপ বন্ধ হবে 30 জুন, 2027 তারিখে।</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="আপনার লিস্ট সাথে নিন">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">To Do-তে যে অ্যাকাউন্ট ব্যবহার করেন, সেটা দিয়ে লগ ইন করুন</p>
+          <p class="tenue">Microsoft-এর পেজ খুলবে। সেখানে হ্যাঁ বললেই আবার এখানে ফিরে আসবেন।</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Microsoft দিয়ে লগ ইন করুন</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> অ্যাটাচমেন্টও নেওয়ার চেষ্টা করুন (ব্যক্তিগত অ্যাকাউন্টের অ্যাটাচমেন্ট Microsoft আপাতত দেয় না)</label>
+          <button type="button" class="trasloco-testo" data-esempio>আগে নমুনা লিস্ট দিয়ে দেখে নিন</button>
+          <p class="lettore-garanzia"><b>লিস্ট Microsoft থেকে সোজা আপনার ব্রাউজারে আসে।</b> পেজটা Microsoft-এর কাছে শুধু একটাই অনুমতি চায়, আপনার কাজগুলো পড়ার, আর সব তৈরি করে এখানেই: আমাদের সার্ভার হয়ে যায় না। <a href="#controlla">কীভাবে মিলিয়ে দেখবেন</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Microsoft আপনাকে কী জিজ্ঞেস করবে</summary>
+              <p>দেখবেন অ্যাপের নাম {{app}}, আর শুধু একটা অনুমতি: আপনার কাজগুলো পড়া। ইমেইল, কন্ট্যাক্ট বা ফাইল কিছুই নয়, আপনার লিস্ট বদলাতে পারে এমন কিছুও নয়।</p>
+              <p>নামের পাশে “unverified” (যাচাই করা নয়) লেখা থাকতে পারে। অ্যাপের নির্মাতা Microsoft-এর পার্টনার কোম্পানির প্রোগ্রামে নাম না লেখালে Microsoft এটা লিখে দেয়।</p>
+            </details>
+            <details data-lavoro>
+              <summary>অফিস বা স্কুলের অ্যাকাউন্ট: সাধারণত আরও একটা অনুমতি লাগে</summary>
+              <p>সেখানে ঠিক করেন যিনি অ্যাকাউন্টগুলো দেখাশোনা করেন, আর সাধারণত সবার জন্য একবার অনুমতি দিতে হয় তাঁকেই। লগ ইনের সময় আটকে গেলে তাঁকে এই মেসেজটা পাঠান।</p>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="যিনি অ্যাকাউন্ট দেখাশোনা করেন তাঁর জন্য মেসেজ" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>মেসেজ কপি করুন</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="কতগুলো লিস্ট পড়া হলো" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>থামান</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">এই যে আপনার লিস্ট।</h2>
+          <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>{{app}}-এ দেখুন</button></p>{{/registrati}}
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Microsoft দিয়ে লগ ইন করুন</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>কোন কোন কাজের অ্যাটাচমেন্ট To Do-তে রয়ে গেছে</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. কোনগুলো নেবেন</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. কোথায় নেবেন</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>সবকিছু ঠিক জায়গায়</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>বা Google Sheets</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>ক্যালেন্ডার</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Tasks</b><small>ধাপগুলোসহ</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Reminders</b><small>Apple-এর</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
+              <p>লিস্ট, ধাপ, ডেডলাইন, রিমাইন্ডার, রিপিট আর নোট, সব ঠিক জায়গায় বসে যায়, কম্পিউটারেও, ফোনেও। {{app}} খুলবে আপনার ব্রাউজারে: {{#gratis}}ফ্রি {{/gratis}}অ্যাকাউন্ট খুলুন বা নিজেরটায় লগ ইন করুন, কী কী আসছে দেখে নিন, তারপর সায় দিন।</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>লিস্ট {{app}}-এ নিন</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Microsoft দিয়ে লগ ইন করুন</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>zip ডাউনলোড করুন</button>
+              <p class="piccolo tenue" data-solo-vere>লিস্ট {{app}}-এ যায় এই ব্রাউজারের ভেতর দিয়েই, বাইরে না গিয়ে। আপনি না নিলে, দুই ঘণ্টা পর প্রথমবার খোলার সময় {{app}} সেগুলো মুছে ফেলে। সায় দিলে নোটগুলো আপনার {{app}} অ্যাকাউন্টে সেভ হয়।</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>একটা ফাইল, প্রতি লাইনে একটা কাজ: ডেডলাইন আর রিমাইন্ডার থাকে সত্যিকারের তারিখ হিসেবে, ফিল্টারও আগে থেকেই চালু। দ্বিতীয় শিটে আপনার লিস্ট। Google Sheets, LibreOffice আর Numbers-এও খোলে।</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Excel-এর জন্য ডাউনলোড করুন (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>ডেডলাইন বা রিমাইন্ডার আছে এমন প্রতিটি বাকি কাজ হয়ে যায় একটা ইভেন্ট, আর যেগুলো রিপিট হয় সেগুলো রিপিট হতেই থাকে। নোট, ধাপ আর লিংক থাকে বিবরণে।</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">ক্যালেন্ডার ডাউনলোড করুন (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google Calendar</b> ফাইলটা পড়ে শুধু কম্পিউটারে: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=bn" rel="noopener">কীভাবে করবেন, Google-এর সাহায্য পেজে</a>।</li>
+                <li><b>Apple Calendar:</b> ডাউনলোড করা ফাইলটা খুলে কোন ক্যালেন্ডারে রাখবেন বেছে নিন।</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/en-us/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">কীভাবে করবেন, Microsoft-এর সাহায্য পেজে</a>।</li>
+              </ul>
+              <p class="piccolo tenue">শুধু এগুলোর জন্য আলাদা একটা নতুন ক্যালেন্ডার খুললে ভালো: পরে মত বদলালে সেটা মুছে দিলেই হলো, আপনার নিজেরটা যেমন ছিল তেমনই থাকবে।</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>লিস্ট, কাজ, ধাপ, নোট, ডেডলাইন আর টিক, সবই আসে। Google Tasks দিনটা রাখে, সময়টা রাখে না, আর রিপিট আবার নিজে সেট করতে হয়: সময় আর রিপিট নোটে লেখা পাবেন।</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Google দিয়ে লগ ইন করে লিস্ট নিন</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Microsoft দিয়ে লগ ইন করুন</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Google-এ নেওয়া কাজ" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>থামান</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Google Tasks খুলুন</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>লিস্ট আপনার ব্রাউজার থেকে সোজা Google-এ যায়, আমাদের হয়ে নয়। একই নামের লিস্ট আগে থেকে থাকলে তাতে হাত পড়ে না: নতুনটার নাম হয় “… (To Do)”।</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>Reminders কোনো ধরনের ফাইল খোলে না, তাই এখানে কপি আর পেস্ট, একবারে একটা লিস্ট।</p>
+              <p class="lettore-avviso">Mac-এ এভাবে কাজ করে macOS 27 থেকে। iPhone-এ আর আগের সিস্টেমে সব লাইন একটাই রিমাইন্ডারে ঢুকে যায়।</p>
+              <ol class="trasloco-passi">
+                <li>Reminders-এ একই নামে একটা লিস্ট বানান, আর তাতে নতুন একটা রিমাইন্ডার শুরু করুন।</li>
+                <li>নিচে লিস্টের পাশে “কপি করুন” চাপুন।</li>
+                <li>Reminders-এ ফিরে নতুন রিমাইন্ডারে পেস্ট করুন: প্রতিটি লাইন একটা করে রিমাইন্ডার হয়ে যাবে।</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>ডেডলাইন, সময় আর রিপিট শিরোনামের পাশে লেখা থাকে, নোট আসে না। তারিখমতো মনে করিয়ে দেওয়া দরকার হলে Apple Calendar-এর ফাইলটা নিন, সব একবারেই চলে আসে।</p>
+              <p class="piccolo tenue">Microsoft-এর একটা পথও আছে: iPhone-এ আপনার অ্যাকাউন্ট যোগ করুন, কাজগুলো Reminders-এ দেখা যাবে। তবে সেগুলো Microsoft অ্যাকাউন্টেই থাকে: To Do বন্ধ হওয়ার পরেও রাখতে চাইলে নিজের একটা লিস্টে সরিয়ে নিন। <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Microsoft-এর গাইড</a></p>
+            </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>ফাইলটা একটা কপি, এটা আপডেট হয় না। কাজে টিক দেওয়া চালিয়ে যেতে চাইলে দেখুন আপনার লিস্ট {{app}}-এ কেমন দেখায়।</p>
+              <button type="button" class="secondario" data-guarda>{{app}}-এ দেখুন</button>
+            </div>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>কারও সাথে শেয়ার করতেন?</h3>
+            <p>এগুলো শেয়ার করা ছিল: <b data-condivise-nomi></b>। কোনো ফাইলেই মানুষকে নিয়ে যাওয়া যায় না: সবাই যাঁর যাঁর কপি নেবেন, তারপর নতুন জায়গায় আবার শেয়ার করবেন। যাঁদের সাথে লিস্টগুলো ব্যবহার করতেন, তাঁদের এই মেসেজটা পাঠান।</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="যাঁদের সাথে লিস্ট শেয়ার করতেন তাঁদের জন্য মেসেজ" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>মেসেজ কপি করুন</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>পাঠান</button>
+            </div>
+            {{#registrati}}<p>লিস্ট {{app}}-এ আনলে আর কাউকে নতুন করে শুরু করতে হয় না: প্রতিটি শেয়ার করা লিস্টের জন্য একটা লিংক বানান, যিনি পাবেন তিনি অ্যাকাউন্ট ছাড়াই আইটেম দেখতে, টিক দিতে আর নতুন যোগ করতে পারবেন।</p>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>পুরো একটা কপিও রেখে দিন</h3>
+            <p>সব লিস্ট, প্রতিটি কাজের সাথে Microsoft যা যা দেয় সবসহ, শেষ হওয়া কাজও, আর Microsoft যেসব অ্যাটাচমেন্ট পড়তে দিয়েছে সেগুলো। এক ক্লিকের ব্যাপার, এক বছর পর হয়তো কাজে লাগবে।</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>পুরো কপি (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>স্প্রেডশিট (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>টেক্সট (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>অন্য অ্যাকাউন্ট দিয়ে আবার শুরু করুন</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">কোথায় কী কী যায়</h2>
+        <p>একেক অ্যাপ একেক জিনিস রাখে। আপনার কাজগুলোর কতটা কোথায় থাকে, দেখুন।</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">কী</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">ক্যালেন্ডার</th>{{#google}}<th scope="col">Google Tasks</th>{{/google}}<th scope="col">Apple Reminders</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">লিস্ট</th><td class="si">হ্যাঁ</td><td>একটা কলামে</td><td>বিবরণে</td>{{#google}}<td class="si">হ্যাঁ</td>{{/google}}<td>একবারে একটা</td></tr>
+            <tr><th scope="row">ডেডলাইন</th><td class="si">হ্যাঁ</td><td class="si">হ্যাঁ</td><td class="si">হ্যাঁ</td>{{#google}}<td>শুধু দিন, সময় নয়</td>{{/google}}<td>শিরোনামে লেখা</td></tr>
+            <tr><th scope="row">সময়সহ রিমাইন্ডার</th><td class="si">হ্যাঁ</td><td>তারিখ আর সময়</td><td class="si">হ্যাঁ, ঠিক সময়ে</td>{{#google}}<td>নোটে লেখা</td>{{/google}}<td>শিরোনামে লেখা</td></tr>
+            <tr><th scope="row">রিপিট</th><td class="si">হ্যাঁ</td><td>লেখা থাকে</td><td class="si">হ্যাঁ</td>{{#google}}<td>নোটে লেখা</td>{{/google}}<td>শিরোনামে লেখা</td></tr>
+            <tr><th scope="row">ধাপ</th><td class="si">হ্যাঁ, টিকসহ</td><td>একটা কলামে</td><td>বিবরণে</td>{{#google}}<td class="si">হ্যাঁ, টিকসহ</td>{{/google}}<td>আলাদা লাইনে</td></tr>
+            <tr><th scope="row">নোট</th><td class="si">হ্যাঁ</td><td class="si">হ্যাঁ</td><td>বিবরণে</td>{{#google}}<td class="si">হ্যাঁ</td>{{/google}}<td class="no">না</td></tr>
+            <tr><th scope="row">গুরুত্বপূর্ণ</th><td class="si">হ্যাঁ</td><td class="si">হ্যাঁ</td><td>বিবরণে</td>{{#google}}<td>নোটে লেখা</td>{{/google}}<td>শিরোনামে লেখা</td></tr>
+            <tr><th scope="row">তারিখ ছাড়া কাজ</th><td class="si">হ্যাঁ</td><td class="si">হ্যাঁ</td><td class="no">না</td>{{#google}}<td class="si">হ্যাঁ</td>{{/google}}<td class="si">হ্যাঁ</td></tr>
+            <tr><th scope="row">শেষ হওয়া কাজ</th><td class="si">হ্যাঁ</td><td class="si">হ্যাঁ</td><td class="no">না</td>{{#google}}<td class="si">হ্যাঁ</td>{{/google}}<td class="no">না</td></tr>
+            <tr><th scope="row">অ্যাটাচমেন্ট</th><td>শুধু Microsoft দিলে</td><td>শুধু লেখা থাকে যে আছে</td><td>শুধু লেখা থাকে যে আছে</td>{{#google}}<td>শুধু লেখা থাকে যে আছে</td>{{/google}}<td class="no">না</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">“My Day”, লিস্টের গ্রুপ, আপনার নিজের সাজানো ক্রম আর কাজটা কাকে দেওয়া হয়েছে তাঁর নাম, এগুলো কোথাও যায় না: Microsoft কোনো অ্যাপকেই এসব দেয় না।</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">কাজের লিস্টের জন্য নতুন জায়গা খুঁজছেন?</h2>
+      <p>{{app}} এই সাইটেরই {{#gratis}}ফ্রি {{/gratis}}অ্যাপ: লিস্ট আর ডেডলাইন, ডেস্কটপে স্টিকি নোট, মুখের ভাষায় লেখা রিমাইন্ডার। কম্পিউটারে ইন্টারনেট ছাড়াও চলে, ব্যবহার করা যায় ব্রাউজারে আর ফোনেও।</p>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">সবাই যা জানতে চান</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>আমার লিস্ট কি আপনাদের সার্ভার হয়ে যায়?</summary>
+          <div class="risposta">
+            <p>পড়া বা ফাইল তৈরির জন্য যায় না। আপনার ব্রাউজার সরাসরি Microsoft-এর কাছ থেকে নেয়, বাকি কাজ করে এখানেই। পেজের কোড কানেক্ট করতে পারে শুধু <code>login.microsoftonline.com</code> আর <code>graph.microsoft.com</code>-এ{{#google}}, আর Google Tasks বেছে নিলে <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code>-এ{{/google}}: এটা পেজের <code>connect-src</code> নিয়ম, আর ব্রাউজারই তা মানায়। কোড সবার জন্য খোলা: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">GitHub-এ পড়ুন</a>।</p>
+            <p>{{app}} বেছে নিলে, আপনি সায় দেওয়ার পর লিস্ট আপনার অ্যাকাউন্টে যায়, সেখানে লেখা যেকোনো নোটের মতোই।</p>
+            <p>নিজেই দেখে নিতে পারেন: F12 চাপুন, Network ট্যাব খুলুন, আর পেজ যখন লিস্ট পড়ে তখন রিকোয়েস্টগুলো দেখুন।</p>
+          </div>
+        </details>
+        <details>
+          <summary>পেজটা আমার অ্যাকাউন্টে কী কী করতে পারে?</summary>
+          <div class="risposta"><p>শুধু To Do-র কাজগুলো পড়তে পারে: বদলাতে বা মুছতে পারে না, আপনার মেইলবক্স, কন্ট্যাক্ট বা ফাইলও দেখে না। ইমেইলের মধ্যে দেখে শুধু আপনার ফ্ল্যাগ দেওয়াগুলো, To Do যেভাবে দেখায়। পড়া শেষ না হওয়া পর্যন্ত অনুমতিটা এই ট্যাবেই থাকে, তারপর ফেলে দেওয়া হয়। Microsoft অ্যাকাউন্ট থেকে যখন খুশি অনুমতি তুলে নিতে পারেন: ব্যক্তিগত অ্যাকাউন্ট হলে <code>microsoft.com/consent</code>-এ, অফিস বা স্কুলের হলে <code>myapps.microsoft.com</code>-এ।</p></div>
+        </details>
+        <details>
+          <summary>কতগুলো কাজ নেওয়া যায়, তার কি সীমা আছে?</summary>
+          <div class="risposta"><p>পড়া আর ডাউনলোড করার কোনো সীমা নেই, টাকাও লাগে না। হাজার হাজার কাজ থাকলে পড়তে কয়েক মিনিট লাগে, কারণ Microsoft একবারে অল্প অল্প করে দেয়: ততক্ষণ পেজ খোলা রাখুন। {{app}} একবারে নেয় সর্বোচ্চ 20,000টি: এর বেশি হলে আগে কয়েকটা লিস্ট নিন, পরে বাকিগুলো।</p></div>
+        </details>
+        <details>
+          <summary>কিছু অ্যাটাচমেন্ট নেই।</summary>
+          <div class="risposta"><p>ব্যক্তিগত অ্যাকাউন্টের অ্যাটাচমেন্ট Microsoft আপাতত এই পেজকে দেয় না, নামও না (27 ডিসেম্বর, 2026 তারিখে যাচাই করা), যদিও তাদের নিজেদের ডকুমেন্টেশনে লেখা আছে, শুধু পড়ার অনুমতিই যথেষ্ট। অফিস বা স্কুলের অ্যাকাউন্ট হলে পেজটা সেগুলো নেওয়ার চেষ্টা করে। Microsoft না দিলে কোন কোন কাজে অ্যাটাচমেন্ট আছে তা আমরা জানিয়ে দিই: কাজগুলো To Do-তে খুলে 30 জুন, 2027-এর আগেই ডাউনলোড করে নিন। 25 MB-এর বড় অ্যাটাচমেন্ট, আর সব মিলিয়ে 1 GB পেরোলে তার পরেরগুলোও ওখানেই থেকে যায়।</p></div>
+        </details>
+        <details>
+          <summary>ফোনে চলে?</summary>
+          <div class="risposta"><p>হ্যাঁ, নতুন যেকোনো ব্রাউজারে। Google Calendar-এর জন্য কম্পিউটার লাগবে, কারণ ফোনে Google ফাইল ইমপোর্ট করে না।</p></div>
+        </details>
+        <details>
+          <summary>Microsoft কি নিজেই এক্সপোর্টের ব্যবস্থা দেবে না?</summary>
+          <div class="risposta"><p>30 জুন, 2027-এর আগে দেবে বলে কথা দিয়েছে, তবে কবে আর কোন ফরম্যাটে তা বলেনি। চাইলে অপেক্ষা করতে পারেন: এই পেজ তাঁদের জন্য, যাঁরা লিস্টগুলো এখনই চান, বা সোজা অন্য অ্যাপে নিয়ে যেতে চান।</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "bn-BD-u-nu-latn",
+    "entro": "Microsoft-এ লগ ইন হচ্ছে…",
+    "leggo": "আপনার লিস্ট পড়ছি: {liste}টির মধ্যে {fatte}টি",
+    "aspetto": "Microsoft একটু অপেক্ষা করতে বলছে: {n} সেকেন্ড পর নিজে থেকেই আবার শুরু হবে।",
+    "attivita": "{n}টি কাজ",
+    "attivitaUno": "1টি কাজ",
+    "allegati": "{n}টি অ্যাটাচমেন্ট",
+    "allegatiUno": "1টি অ্যাটাচমেন্ট",
+    "liste": "{n}টি লিস্ট",
+    "listeUno": "1টি লিস্ট",
+    "saltati": "{n}টি অ্যাটাচমেন্ট Microsoft-এই থেকে গেছে (বেশি বড়, বা পড়া যায়নি)।",
+    "saltatiUno": "1টি অ্যাটাচমেন্ট Microsoft-এই থেকে গেছে (বেশি বড়, বা পড়া যায়নি)।",
+    "negati": "Microsoft {n}টি কাজের অ্যাটাচমেন্ট দেয়নি, নামও না। সেগুলো এখনো To Do-তেই আছে: 30 জুন, 2027-এর আগেই সেখান থেকে ডাউনলোড করে নিন।",
+    "negatiUno": "Microsoft 1টি কাজের অ্যাটাচমেন্ট দেয়নি, নামও না। সেগুলো এখনো To Do-তেই আছে: 30 জুন, 2027-এর আগেই সেখান থেকে ডাউনলোড করে নিন।",
+    "doveRimasti": "লিস্টটা নিচে আছে, Excel ফাইলেও আলাদা একটা শিটে আছে।",
+    "mancate": "Microsoft এই লিস্টগুলো পড়তে দেয়নি, তাই এখানে নেই: {liste}।",
+    "corte": "খুব লম্বা {n}টি নোট ছোট হয়ে যাচ্ছে: পুরো কপিতে সম্পূর্ণ আছে।",
+    "corteUno": "খুব লম্বা 1টি নোট ছোট হয়ে যাচ্ছে: পুরো কপিতে সম্পূর্ণ আছে।",
+    "annullato": "পড়া থামানো হয়েছে। যখন খুশি আবার শুরু করতে পারেন।",
+    "sonoFinte": "এগুলো নমুনা লিস্ট, আপনার নয়। ফাইলগুলো ডাউনলোড করে খুলে দেখতে পারেন।", "titoloFinte": "আপনার লিস্ট দেখতে এমন হবে।", "scaricato": "ডাউনলোড হয়েছে: {nome}। এই ডিভাইসের ডাউনলোডে পাবেন।", "tuttoFatto": "বেছে নেওয়া লিস্টগুলোতে কোনো কাজ বাকি নেই: অন্য লিস্ট বেছে নিন, বা শেষ হওয়া কাজগুলোতেও টিক দিন।",
+    "vista": "{{app}}-এ এগুলো এমন দেখায়",
+    "vistaTutte": "সব লিস্ট",
+    "vistaProva": "একটায় টিক দিয়ে দেখুন: এটা শুধু প্রিভিউ, কিছুই বদলায় না।",
+    "vistaParti": {"ritardo": "সময় পেরিয়ে গেছে", "oggi": "আজ", "prossimi": "আগামী 7 দিন", "dopo": "পরে", "senza": "তারিখ নেই"},
+    "condivisa": "শেয়ার করা",
+    "daFareFatte": "{a}টি বাকি, {b}টি শেষ হয়েছে",
+    "fatteAnche": "শেষ হওয়া কাজও নিন ({n})",
+    "tutte": "সব বেছে নিন",
+    "nessuna": "সব টিক সরান",
+    "porti": "নিচ্ছেন {liste}, {attivita}।",
+    "sceltaVuota": "অন্তত একটা লিস্ট বেছে নিন।",
+    "copia": "কপি করুন",
+    "copiato": "কপি হয়েছে",
+    "nonCopiato": "কপি হয়নি: লেখাটা বেছে নিয়ে কপি করুন",
+    "icsNiente": "আপনার বেছে নেওয়া কোনো কাজেই ডেডলাইন বা রিমাইন্ডার নেই: ক্যালেন্ডারে কিছুই যাবে না।",
+    "icsSenza": "{n}টি কাজে তারিখ নেই, তাই ক্যালেন্ডারে যাবে না: Excel-এও নিয়ে রাখুন।",
+    "icsSenzaUno": "1টি কাজে তারিখ নেই, তাই ক্যালেন্ডারে যাবে না: Excel-এও নিয়ে রাখুন।",
+    "parte": "{tot} অংশের মধ্যে {n} নম্বর",
+    "troppe": "এভাবে পাঠানোর জন্য লিস্ট বেশি হয়ে গেছে। zip ডাউনলোড করুন: {{app}}-এ “পুরোনো নোট এখানে আনুন” বেছে নিন, তারপর Microsoft To Do।",
+    "conAllegati": "অ্যাটাচমেন্ট যায় শুধু zip-এর সাথে: zip ডাউনলোড করুন, তারপর {{app}}-এ “পুরোনো নোট এখানে আনুন” আর তারপর Microsoft To Do বেছে নিন।",
+    "nonPassa": "লিস্টগুলো নিজে থেকে পাঠানো যায়নি। zip ডাউনলোড করুন: {{app}}-এ “পুরোনো নোট এখানে আনুন” বেছে নিন, তারপর Microsoft To Do।",
+    "googleTasto": "Google দিয়ে লগ ইন করে লিস্ট নিন",
+    "googleTastoRiprendi": "আবার শুরু করুন",
+    "googleFinestra": "Google-এর উইন্ডো খুলেছে: অ্যাকাউন্ট বেছে নিয়ে কাজ তৈরির অনুমতি দিন।",
+    "googleAvanti": "Google Tasks-এ যাচ্ছে: {tot}টির মধ্যে {fatte}টি। পেজ খোলা রাখুন।",
+    "googleFatto": "হয়ে গেছে: Google Tasks-এ {liste}, সব মিলিয়ে {tot}টি আইটেম।",
+    "googleFermo": "থেমেছে।",
+    "googleRiprendi": "{tot}টির মধ্যে {fatte}টি পৌঁছে গেছে: আবার শুরু করলে সেখান থেকেই চলবে, কিছু দুবার হবে না। পেজটা খোলা রাখুন: রিলোড করলে সব নতুন করে শুরু হবে।",
+    "permessoDato": "অনুমতি দেওয়া হয়েছে: আপনার প্রতিষ্ঠানের সবাই এখন লগ ইন করে নিজের লিস্ট নিতে পারবেন।",
+    "messaggio": "হ্যালো! Microsoft To Do বন্ধ হয়ে যাচ্ছে 30 জুন, 2027, আর আমরা এই লিস্টগুলো একসাথে ব্যবহার করতাম: {liste}। এই ফ্রি পেজ থেকে নিজের কপি নিয়ে নিন, তারপর কোথায় চালিয়ে যাব ঠিক করব: {pagina}",
+    "messaggioAdmin": "শুভেচ্ছা নেবেন। 30 জুন, 2027 তারিখে Microsoft To Do বন্ধ হওয়ার আগেই আমার লিস্টগুলো নিয়ে রাখতে চাই। {{app}}-এর টুলটি শুধু একটি অনুমতি চায়, Tasks.Read: যিনি লগ ইন করেন তাঁর কাজগুলো পড়ে, কিছুই বদলায় না। আমাদের অ্যাকাউন্টের জন্য একজন অ্যাডমিনকে এখানে অনুমতি দিতে হবে: {permesso}\n\nবিস্তারিতসহ টুলটি: {pagina}",
+    "errori": {
+      "rifiutato": "আপনি লগ ইনে না বলেছেন: লিস্ট পড়া হয়নি। আর যদি অ্যাকাউন্ট যিনি দেখাশোনা করেন তাঁর কাছে অনুমতি চেয়ে থাকেন, তিনি অনুমতি দিলে আবার লগ ইন করুন।",
+      "amministratore": "অফিস বা স্কুলের এই অ্যাকাউন্ট যিনি দেখাশোনা করেন, তাঁর অনুমতি ছাড়া লিস্ট পড়া যায় না। তাঁকে পাঠানোর জন্য একটা মেসেজ ঠিক উপরেই তৈরি আছে।",
+      "permessoNegato": "প্রতিষ্ঠানের জন্য অনুমতি দেওয়া হয়নি।",
+      "accesso": "Microsoft-এ লগ ইন হয়নি, বা মেয়াদ শেষ হয়ে গেছে। আবার চেষ্টা করুন।",
+      "casella": "এই Microsoft অ্যাকাউন্টে পড়ার মতো কোনো To Do লিস্ট নেই। অন্য অ্যাকাউন্টে To Do ব্যবহার করলে সেটা দিয়ে লগ ইন করুন।",
+      "rete": "Microsoft-এর সাথে যোগাযোগ করতে পারছি না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+      "server": "Microsoft ঠিকমতো সাড়া দিচ্ছে না। কয়েক মিনিট পর আবার চেষ্টা করুন।",
+      "richiesta": "Microsoft অনুরোধটা বুঝতে পারেনি। কয়েক মিনিট পর আবার চেষ্টা করুন।",
+      "memoria": "এক পেজ থেকে আরেক পেজে গেলে লগ ইন মনে রাখতে ব্রাউজার দিচ্ছে না (হয়তো ডেটা আটকে রাখে এমন প্রাইভেট উইন্ডোতে আছেন)। সাধারণ উইন্ডোতে আবার চেষ্টা করুন।",
+      "troppo": "এই ব্রাউজারের জন্য zip বেশি বড়। স্প্রেডশিট আর টেক্সট ডাউনলোড করুন, বা কম্পিউটার থেকে আবার চেষ্টা করুন।",
+      "finestra": "ব্রাউজার Google-এর উইন্ডো আটকে দিয়েছে। এই সাইটের জন্য পপ-আপ চালু করে আবার চেষ্টা করুন।",
+      "rifiutatoGoogle": "Google অনুমতি দেয়নি: নতুন কিছু তৈরি হয়নি।",
+      "permessoGoogle": "কাজ তৈরির অনুমতি নেই: আবার চেষ্টা করুন, আর Google-এর উইন্ডোতে ওই অনুমতির টিকটা রেখে দিন।",
+      "accessoGoogle": "Google-এ লগ ইনের মেয়াদ শেষ, বা লগ ইন হয়নি।",
+      "quotaGoogle": "Google আজ এই টুল থেকে আর কাজ নিচ্ছে না। আগামীকাল আবার চেষ্টা করুন; ততক্ষণ Excel আর ক্যালেন্ডার ঠিকই কাজ করবে।",
+      "google": "Google ঠিকমতো সাড়া দিচ্ছে না। কয়েক মিনিট পর আবার চেষ্টা করুন।"
+    },
+    "separatore": ",",
+    "colonne": ["লিস্ট", "কাজ", "অবস্থা", "গুরুত্বপূর্ণ", "ডেডলাইন", "রিমাইন্ডার", "রিপিট", "ধাপ", "নোট", "ক্যাটাগরি", "তৈরি", "শেষ হয়েছে", "লিংক", "অ্যাটাচমেন্ট"],
+    "colonneListe": ["লিস্ট", "বাকি", "শেষ হয়েছে", "শেয়ার করা"],
+    "foglioAttivita": "কাজ",
+    "foglioListe": "লিস্ট",
+    "foglioRimasti": "To Do-তে থাকা অ্যাটাচমেন্ট",
+    "condivisaDaTe": "আপনি শেয়ার করেছেন",
+    "condivisaDaAltri": "আপনার সাথে শেয়ার করা",
+    "stati": { "notStarted": "বাকি", "inProgress": "চলছে", "completed": "শেষ হয়েছে", "waitingOnOthers": "অপেক্ষায়", "deferred": "পিছিয়ে দেওয়া" },
+    "si": "হ্যাঁ",
+    "ripete": { "daily": ["প্রতিদিন", "{n} দিন পরপর"], "weekly": ["প্রতি সপ্তাহে", "{n} সপ্তাহ পরপর"], "absoluteMonthly": ["প্রতি মাসে", "{n} মাস পরপর"], "relativeMonthly": ["প্রতি মাসে", "{n} মাস পরপর"], "absoluteYearly": ["প্রতি বছর", "{n} বছর পরপর"], "relativeYearly": ["প্রতি বছর", "{n} বছর পরপর"] },
+    "giorni": { "monday": "সোম", "tuesday": "মঙ্গল", "wednesday": "বুধ", "thursday": "বৃহস্পতি", "friday": "শুক্র", "saturday": "শনি", "sunday": "রবি" },
+    "posti": { "first": "প্রথম", "second": "দ্বিতীয়", "third": "তৃতীয়", "fourth": "চতুর্থ", "last": "শেষ" },
+    "senzaNome": "নাম ছাড়া লিস্ট",
+    "senzaTitolo": "নাম ছাড়া কাজ",
+    "vuota": "খালি লিস্ট",
+    "scadenza": "ডেডলাইন",
+    "promemoria": "রিমাইন্ডার",
+    "siRipete": "রিপিট",
+    "importante": "গুরুত্বপূর্ণ",
+    "allegatiRimasti": "অ্যাটাচমেন্ট, পুরো কপিতে আছে:",
+    "allegatoIgnoto": "To Do-তে থেকে যাওয়া অ্যাটাচমেন্ট (Microsoft এর নাম দেয় না)",
+    "rimasto": "To Do-তে রয়ে গেছে",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "microsoft-to-do-lists",
+    "nomeCsv": "lists.csv",
+    "nomeMd": "lists.md",
+    "esempio": [
+      { "nome": "বাসা", "condivisa": true, "attivita": [
+        { "titolo": "বাজার করা", "tra": 1, "ora": "18:00", "passi": ["পাউরুটি", "দুধ", "চা-পাতা"], "importante": true },
+        { "titolo": "বাসা ভাড়া দেওয়া", "tra": 5, "ogni": "absoluteMonthly", "nota": "দুজনের যৌথ অ্যাকাউন্ট থেকে ট্রান্সফার।" },
+        { "titolo": "পুরোনো কাগজ বের করে রাখা", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "কলের মিস্ত্রিকে ফোন করা", "fatta": true }
+      ] },
+      { "nome": "অফিস", "attivita": [
+        { "titolo": "মিটিংয়ের প্রস্তুতি", "tra": 3, "ora": "09:00", "passi": ["মাসের হিসাব", "আলোচ্যসূচি"] },
+        { "titolo": "নুসরাতকে উত্তর দেওয়া" }
+      ] },
+      { "nome": "যেসব বই পড়ব", "attivita": [
+        { "titolo": "পথের পাঁচালী" },
+        { "titolo": "জোছনা ও জননীর গল্প" }
+      ] }
+    ]
+  }</script>
+</main>

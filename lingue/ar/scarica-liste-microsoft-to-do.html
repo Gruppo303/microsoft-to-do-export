@@ -1,0 +1,347 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">أداة مجانية</span>
+      <h1>قوائمك من Microsoft To Do، حيث تريدها.</h1>
+      <p>إلى Excel، أو التقويم، {{#google}}أو مهام Google، {{/google}}أو تذكيرات Apple، أو {{app}}. مجانًا، وبدون تثبيت أي شيء.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">أعلنت Microsoft</a> أن تطبيقات To Do ستتوقف في 30 يونيو 2027.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="نقل قوائمك معك">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">الدخول بالحساب الذي تستخدمه مع To Do</p>
+          <p class="tenue">تُفتح صفحة Microsoft. وبعد الموافقة تعود بك إلى هنا.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>الدخول بحساب Microsoft</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> محاولة أخذ المرفقات أيضًا (ترفض Microsoft ذلك حاليًا للحسابات الشخصية)</label>
+          <button type="button" class="trasloco-testo" data-esempio>نظرة أولى على طريقة العمل، بقوائم للتجربة</button>
+          <p class="lettore-garanzia"><b>تذهب قوائمك من Microsoft إلى متصفحك.</b> تطلب الصفحة من Microsoft إذنًا واحدًا، وهو قراءة مهامك، وتجهّز كل شيء هنا: لا تمر القوائم عبر خادمنا. <a href="#controlla">كيف تتأكد من ذلك</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>ما الذي تطلبه منك Microsoft</summary>
+              <p>يظهر لك اسم التطبيق، {{app}}، وإذن واحد: قراءة مهامك. لا بريد ولا جهات اتصال ولا ملفات، ولا شيء يمكن أن يغيّر قوائمك.</p>
+              <p>وقد تظهر بجانب الاسم عبارة «unverified» (لم يتم التحقق منه). تضيفها Microsoft عندما لا يكون صاحب التطبيق مسجّلًا في برنامجها للشركات الشريكة.</p>
+            </details>
+            <details data-lavoro>
+              <summary>حساب العمل أو المدرسة: يلزم غالبًا إذن إضافي</summary>
+              <p>هناك يكون القرار للمسؤول عن الحسابات، ويلزم عادةً أن يمنح الإذن مرة واحدة للجميع. إذا توقف الدخول عندك، يمكنك إرسال هذه الرسالة إليه.</p>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="رسالة إلى المسؤول عن الحسابات" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>نسخ الرسالة</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="القوائم المقروءة" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>إيقاف</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">ها هي قوائمك.</h2>
+          <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>عرضها في {{app}}</button></p>{{/registrati}}
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>الدخول بحساب Microsoft</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>المهام التي بقيت مرفقاتها في To Do</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. اختيار ما سيُنقل</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. إلى أين</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>كل شيء في مكانه</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>أو جداول بيانات Google</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>التقويم</b><small>Google وApple وOutlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>مهام Google</b><small>مع خطواتها</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>التذكيرات</b><small>من Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
+              <p>تعود القوائم والخطوات والمواعيد النهائية والتذكيرات والتكرار والملاحظات إلى أماكنها، على الكمبيوتر والهاتف. يُفتح {{app}} في المتصفح: يكفي إنشاء حساب{{#gratis}} مجاني{{/gratis}} أو الدخول بحسابك، ثم مراجعة ما سيصل وتأكيده.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>نقل القوائم إلى {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>الدخول بحساب Microsoft</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>تنزيل ملف zip</button>
+              <p class="piccolo tenue" data-solo-vere>تنتقل القوائم إلى {{app}} داخل هذا المتصفح، بدون أن تخرج منه. وإذا لم تُنقل إلى ملاحظاتك، يحذفها {{app}} عند أول فتح له بعد ساعتين. وعند التأكيد تُحفظ الملاحظات في حسابك على {{app}}.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>ملف واحد فيه مهمة في كل صف: المواعيد النهائية والتذكيرات تواريخ حقيقية، والتصفية جاهزة. والورقة الثانية فيها قوائمك. ويُفتح أيضًا في جداول بيانات Google وLibreOffice وNumbers.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">تنزيل لبرنامج Excel (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>كل مهمة مفتوحة لها موعد نهائي أو تذكير تصبح موعدًا في التقويم، والمتكررة تبقى متكررة. والملاحظات والخطوات والروابط في الوصف.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">تنزيل التقويم (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>تقويم Google</b> لا يقرأ الملف إلا من الكمبيوتر: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=ar" rel="noopener">الطريقة في صفحات مساعدة Google</a>.</li>
+                <li><b>تقويم Apple:</b> فتح الملف الذي نُزّل، ثم اختيار التقويم المناسب.</li>
+                <li><b>تقويم Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/ar-sa/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">الطريقة في صفحات مساعدة Microsoft</a>.</li>
+              </ul>
+              <p class="piccolo tenue">من الأفضل إنشاء تقويم جديد لها وحدها: فإذا غيّرت رأيك، يكفي حذفه ويبقى تقويمك كما كان.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>تصل القوائم والمهام والخطوات والملاحظات والمواعيد النهائية والعلامات كلها. تحتفظ مهام Google باليوم لا بالساعة، ويلزم ضبط التكرار من جديد يدويًا: الساعة والتكرار مكتوبان في الملاحظات.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>الدخول بحساب Google ونقل القوائم</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>الدخول بحساب Microsoft</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="المهام التي نُقلت إلى Google" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>إيقاف</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>فتح مهام Google</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>تنتقل القوائم من متصفحك إلى Google بدون أن تمر بنا. وإذا كانت لديك قائمة بالاسم نفسه فلن نمسها: تُسمّى الجديدة «… (To Do)».</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>لا يفتح تطبيق «التذكيرات» أي نوع من الملفات، لذلك يكون النقل هنا بالنسخ واللصق، قائمة بعد قائمة.</p>
+              <p class="lettore-avviso">يعمل ذلك على Mac، من macOS 27. أما على iPhone وعلى الأنظمة السابقة فتبقى الأسطر كلها في تذكير واحد.</p>
+              <ol class="trasloco-passi">
+                <li>في «التذكيرات»: إنشاء قائمة بالاسم نفسه، وبدء تذكير جديد فيها.</li>
+                <li>الضغط على «نسخ» بجانب القائمة أدناه.</li>
+                <li>العودة إلى «التذكيرات» واللصق في التذكير الجديد: يصبح كل سطر تذكيرًا.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>تبقى المواعيد النهائية والساعات والتكرار مكتوبة بجانب العنوان، ولا تنتقل الملاحظات. وإذا كانت تلزمك تواريخ تنبّهك، فملف تقويم Apple ينقلها كلها مرة واحدة.</p>
+              <p class="piccolo tenue">توجد أيضًا طريقة من Microsoft: إضافة حسابك إلى iPhone، فتظهر المهام في «التذكيرات». لكنها تبقى في حساب Microsoft: وللاحتفاظ بها بعد توقف To Do، يلزم نقلها إلى قائمة خاصة بك. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">دليل Microsoft (بالإنجليزية)</a></p>
+            </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>الملف نسخة ولا يتم تحديثه. لمتابعة إنجاز المهام، يمكنك رؤية شكل قوائمك في {{app}}.</p>
+              <button type="button" class="secondario" data-guarda>عرضها في {{app}}</button>
+            </div>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>هل كانت مشتركة مع أحد؟</h3>
+            <p>هذه القوائم كانت مشتركة: <b data-condivise-nomi></b>. لا يستطيع أي ملف نقل الأشخاص: يأخذ كل واحد نسخته، ثم تعود المشاركة في المكان الجديد. ويمكنك إرسال هذه الرسالة إلى من كان يستخدمها معك.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="رسالة إلى من كان يشاركك القوائم" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>نسخ الرسالة</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>إرسال</button>
+            </div>
+            {{#registrati}}<p>إذا نقلت القوائم إلى {{app}}، فلا حاجة إلى أن يبدأ الآخرون من الصفر: تنشئ رابطًا لكل قائمة مشتركة، ومن يصله الرابط يرى عناصرها ويضع العلامات عليها ويضيف إليها، بدون حساب.</p>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>والأفضل أيضًا نسخة كاملة</h3>
+            <p>كل قوائمك، بكل ما تقدّمه Microsoft عن كل مهمة، ومنها المكتملة، مع المرفقات التي سمحت Microsoft بقراءتها. نقرة واحدة، وقد تنفعك بعد سنة.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>نسخة كاملة (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>جدول (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>نص (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>البدء من جديد بحساب آخر</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">ما الذي يصل، وإلى أين</h2>
+        <p>كل برنامج يحتفظ بأشياء مختلفة. وهذا ما يحتفظ به كل منها من مهامك.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">ماذا</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">التقويم</th>{{#google}}<th scope="col">مهام Google</th>{{/google}}<th scope="col">تذكيرات Apple</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">القوائم</th><td class="si">نعم</td><td>في عمود</td><td>في الوصف</td>{{#google}}<td class="si">نعم</td>{{/google}}<td>واحدة بعد أخرى</td></tr>
+            <tr><th scope="row">الموعد النهائي</th><td class="si">نعم</td><td class="si">نعم</td><td class="si">نعم</td>{{#google}}<td>اليوم بدون الساعة</td>{{/google}}<td>مكتوب في العنوان</td></tr>
+            <tr><th scope="row">التذكير مع ساعته</th><td class="si">نعم</td><td>التاريخ والساعة</td><td class="si">نعم، في وقته</td>{{#google}}<td>مكتوب في الملاحظات</td>{{/google}}<td>مكتوب في العنوان</td></tr>
+            <tr><th scope="row">التكرار</th><td class="si">نعم</td><td>مكتوب بالكلمات</td><td class="si">نعم</td>{{#google}}<td>مكتوب في الملاحظات</td>{{/google}}<td>مكتوب في العنوان</td></tr>
+            <tr><th scope="row">الخطوات</th><td class="si">نعم، مع علاماتها</td><td>في عمود</td><td>في الوصف</td>{{#google}}<td class="si">نعم، مع علاماتها</td>{{/google}}<td>في أسطر مستقلة</td></tr>
+            <tr><th scope="row">الملاحظات</th><td class="si">نعم</td><td class="si">نعم</td><td>في الوصف</td>{{#google}}<td class="si">نعم</td>{{/google}}<td class="no">لا</td></tr>
+            <tr><th scope="row">علامة «مهم»</th><td class="si">نعم</td><td class="si">نعم</td><td>في الوصف</td>{{#google}}<td>مكتوبة في الملاحظات</td>{{/google}}<td>مكتوبة في العنوان</td></tr>
+            <tr><th scope="row">المهام بدون تاريخ</th><td class="si">نعم</td><td class="si">نعم</td><td class="no">لا</td>{{#google}}<td class="si">نعم</td>{{/google}}<td class="si">نعم</td></tr>
+            <tr><th scope="row">المهام المكتملة</th><td class="si">نعم</td><td class="si">نعم</td><td class="no">لا</td>{{#google}}<td class="si">نعم</td>{{/google}}<td class="no">لا</td></tr>
+            <tr><th scope="row">المرفقات</th><td>فقط إذا أعطتها Microsoft</td><td>مجرد إشارة إليها</td><td>مجرد إشارة إليها</td>{{#google}}<td>مجرد إشارة إليها</td>{{/google}}<td class="no">لا</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">لا تنتقل إلى أي مكان صفحة «يومي»، ومجموعات القوائم، وترتيبك اليدوي، واسم الشخص المكلّف بالمهمة: فهذه لا تعطيها Microsoft لأي تطبيق.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">بيت جديد لمهامك</h2>
+      <p>برنامج {{app}} هو البرنامج {{#gratis}}المجاني {{/gratis}}في هذا الموقع: قوائم ومواعيد نهائية، وملاحظات لاصقة على سطح المكتب، وتذكيرات تُكتب كما نتكلم. يعمل على الكمبيوتر بدون إنترنت أيضًا، ويمكنك استخدامه في المتصفح وعلى الهاتف.</p>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">أسئلة شائعة</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>هل تمر قوائمي عبر خادمكم؟</summary>
+          <div class="risposta">
+            <p>لا: لا لقراءتها ولا لتجهيز الملفات. يطلبها متصفحك من Microsoft مباشرة وينجز العمل هنا. ولا يستطيع كود الصفحة الاتصال إلا بالعنوانين <code>login.microsoftonline.com</code> و<code>graph.microsoft.com</code>{{#google}}، وبالعنوانين <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code> إذا اخترت مهام Google{{/google}}: هذه قاعدة <code>connect-src</code> في الصفحة، والمتصفح هو الذي يطبّقها. والكود متاح للجميع: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">قراءته على GitHub</a>.</p>
+            <p>إذا اخترت {{app}}، تدخل القوائم إلى حسابك عند التأكيد، مثل أي ملاحظة تكتبها هناك.</p>
+            <p>يمكنك التأكد بنفسك: مفتاح F12، ثم علامة تبويب الشبكة، ثم متابعة الطلبات أثناء قراءة الصفحة لقوائمك.</p>
+          </div>
+        </details>
+        <details>
+          <summary>ما الذي تستطيع الصفحة فعله بحسابي؟</summary>
+          <div class="risposta"><p>قراءة مهامك في To Do فقط: لا تستطيع تعديلها ولا حذفها، ولا ترى صندوق بريدك ولا جهات اتصالك ولا ملفاتك. ولا ترى من بريدك إلا الرسائل التي وضعت عليها علامة متابعة، كما تظهر في To Do. يبقى إذن الدخول في علامة التبويب هذه حتى تنتهي القراءة، ثم يُحذف. ويمكنك إلغاء الإذن متى أردت من حساب Microsoft: على <code>microsoft.com/consent</code> للحسابات الشخصية، وعلى <code>myapps.microsoft.com</code> لحسابات العمل أو المدرسة.</p></div>
+        </details>
+        <details>
+          <summary>هل يوجد حد لعدد المهام؟</summary>
+          <div class="risposta"><p>لا حد لقراءتها وتنزيلها، ولا شيء للدفع. ومع آلاف كثيرة من المهام تستغرق القراءة بضع دقائق، لأن Microsoft تعطيها دفعة صغيرة بعد أخرى: يجب أن تبقى الصفحة مفتوحة. ويستقبل {{app}} حتى 20,000 مهمة في المرة الواحدة: وإذا كانت لديك أكثر، يمكنك اختيار بعض القوائم أولًا ثم الباقي.</p></div>
+        </details>
+        <details>
+          <summary>بعض المرفقات ناقصة.</summary>
+          <div class="risposta"><p>مع الحسابات الشخصية، لا تعطي Microsoft حاليًا المرفقات لهذه الصفحة، ولا حتى أسماءها (تم التحقق في 27 ديسمبر 2026)، مع أن وثائقها تقول إن إذن القراءة فقط يكفي. ومع حسابات العمل أو المدرسة، تحاول الصفحة أخذها. وعندما ترفض Microsoft، تظهر لك المهام التي فيها مرفقات: يمكنك فتحها في To Do وتنزيل المرفقات قبل 30 يونيو 2027. وتبقى هناك أيضًا المرفقات التي تزيد على 25 ميغابايت، وما يتجاوز 1 غيغابايت في المجموع.</p></div>
+        </details>
+        <details>
+          <summary>هل تعمل على الهاتف؟</summary>
+          <div class="risposta"><p>نعم، في أي متصفح حديث. لكن تقويم Google يحتاج إلى كمبيوتر، لأن Google لا تستورد الملفات من الهاتف.</p></div>
+        </details>
+        <details>
+          <summary>ألن تقدّم Microsoft طريقتها الخاصة للتصدير؟</summary>
+          <div class="risposta"><p>وعدت بذلك قبل 30 يونيو 2027، بدون أن تحدد متى ولا بأي صيغة. ولك أن تنتظرها إن أردت: هذه الصفحة لمن يريد قوائمه الآن، أو يريد نقلها مباشرة إلى برنامج آخر.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "ar-u-nu-latn",
+    "entro": "جارٍ الدخول إلى Microsoft…",
+    "leggo": "جارٍ قراءة قوائمك: {fatte} من {liste}",
+    "aspetto": "تطلب Microsoft الانتظار: نتابع تلقائيًا بعد عدد من الثواني ({n}).",
+    "attivita": "المهام: {n}",
+    "attivitaUno": "مهمة واحدة",
+    "allegati": "المرفقات: {n}",
+    "allegatiUno": "مرفق واحد",
+    "liste": "القوائم: {n}",
+    "listeUno": "قائمة واحدة",
+    "saltati": "مرفقات بقيت لدى Microsoft: {n} (كبيرة جدًا أو لا يمكن قراءتها).",
+    "saltatiUno": "بقي مرفق واحد لدى Microsoft (كبير جدًا أو لا يمكن قراءته).",
+    "negati": "مهام لم تعطِ Microsoft مرفقاتها، ولا حتى أسماءها: {n}. ما زالت المرفقات في To Do: يمكنك تنزيلها من هناك قبل 30 يونيو 2027.",
+    "negatiUno": "مهمة واحدة لم تعطِ Microsoft مرفقاتها، ولا حتى أسماءها. ما زالت المرفقات في To Do: يمكنك تنزيلها من هناك قبل 30 يونيو 2027.",
+    "doveRimasti": "القائمة أدناه، وفي ورقة مستقلة داخل ملف Excel.",
+    "mancate": "لم تسمح Microsoft بقراءة هذه القوائم، ولذلك لا تظهر هنا: {liste}.",
+    "corte": "ملاحظات طويلة جدًا تصل مختصرة: {n}. نصها الكامل في النسخة الكاملة.",
+    "corteUno": "ملاحظة واحدة طويلة جدًا تصل مختصرة: نصها الكامل في النسخة الكاملة.",
+    "annullato": "توقفت القراءة. ويمكنك البدء من جديد متى أردت.",
+    "sonoFinte": "هذه قوائم للتجربة، وليست قوائمك. يمكنك تنزيل الملفات وفتحها.", "titoloFinte": "هكذا ستظهر قوائمك.", "scaricato": "تم التنزيل: {nome}. الملف في تنزيلات هذا الجهاز.", "tuttoFatto": "لم يبقَ شيء للإنجاز في القوائم المحددة: يمكنك تحديد غيرها، أو إضافة المهام المكتملة أيضًا.",
+    "vista": "هكذا تظهر في {{app}}",
+    "vistaTutte": "كل القوائم",
+    "vistaProva": "يمكنك تجربة وضع علامة على مهمة: هذه معاينة، ولن يتغير شيء.",
+    "vistaParti": {"ritardo": "متأخرة", "oggi": "اليوم", "prossimi": "الأيام الـ 7 القادمة", "dopo": "لاحقًا", "senza": "بلا تاريخ"},
+    "condivisa": "مشتركة",
+    "daFareFatte": "للإنجاز: {a}، مكتملة: {b}",
+    "fatteAnche": "نقل المهام المكتملة أيضًا ({n})",
+    "tutte": "تحديد الكل",
+    "nessuna": "إلغاء تحديد الكل",
+    "porti": "ما سيُنقل: {liste}، {attivita}.",
+    "sceltaVuota": "يجب تحديد قائمة واحدة على الأقل.",
+    "copia": "نسخ",
+    "copiato": "تم النسخ",
+    "nonCopiato": "تعذّر النسخ: يمكنك تحديد النص ونسخه",
+    "icsNiente": "ليس للمهام المحددة موعد نهائي ولا تذكير: لن يصل شيء إلى التقويم.",
+    "icsSenza": "مهام بدون تاريخ لن تدخل التقويم: {n}. يمكنك تنزيلها لبرنامج Excel أيضًا.",
+    "icsSenzaUno": "مهمة واحدة بدون تاريخ لن تدخل التقويم. يمكنك تنزيلها لبرنامج Excel أيضًا.",
+    "parte": "الجزء {n} من {tot}",
+    "troppe": "قوائمك كثيرة جدًا ولا يمكن نقلها بهذه الطريقة. يمكنك تنزيل ملف zip، ثم اختيار «نقل ملاحظاتك إلى هنا» داخل {{app}}، ثم Microsoft To Do.",
+    "conAllegati": "لا تنتقل المرفقات إلا مع ملف zip: يكفي تنزيله، ثم اختيار «نقل ملاحظاتك إلى هنا» داخل {{app}}، ثم Microsoft To Do.",
+    "nonPassa": "تعذّر نقل القوائم تلقائيًا. يمكنك تنزيل ملف zip، ثم اختيار «نقل ملاحظاتك إلى هنا» داخل {{app}}، ثم Microsoft To Do.",
+    "googleTasto": "الدخول بحساب Google ونقل القوائم",
+    "googleTastoRiprendi": "استئناف",
+    "googleFinestra": "فُتحت نافذة Google: يُرجى اختيار الحساب والسماح بإنشاء المهام.",
+    "googleAvanti": "جارٍ النقل إلى مهام Google: {fatte} من {tot}. يجب أن تبقى الصفحة مفتوحة.",
+    "googleFatto": "تم النقل إلى مهام Google. {liste}، ومجموع العناصر: {tot}.",
+    "googleFermo": "توقف النقل.",
+    "googleRiprendi": "وصل {fatte} من {tot}: عند الاستئناف يتابع النقل من هناك، بدون تكرار. يجب أن تبقى هذه الصفحة مفتوحة: إعادة تحميلها تبدأ كل شيء من جديد.",
+    "permessoDato": "مُنح الإذن: يستطيع أفراد مؤسستك الآن الدخول ونقل قوائمهم.",
+    "messaggio": "مرحبًا! سيتوقف Microsoft To Do في 30 يونيو 2027، وكنا نستخدم هذه القوائم معًا: {liste}. من هذه الصفحة المجانية يمكنك أخذ نسختك، ثم نقرر معًا أين نكمل: {pagina}",
+    "messaggioAdmin": "مرحبًا، أريد نقل قوائمي من Microsoft To Do قبل توقفه في 30 يونيو 2027. تطلب أداة {{app}} إذنًا واحدًا هو Tasks.Read: تقرأ مهام من يسجّل الدخول ولا تغيّر شيئًا. وفي حساباتنا يلزم أن يوافق عليه أحد المسؤولين من هنا: {permesso}\n\nالأداة مع التفاصيل: {pagina}",
+    "errori": {
+      "rifiutato": "لم تتم الموافقة على الدخول: لم نقرأ قوائمك. وإذا كنت قد طلبت الإذن من المسؤول عن حسابك، يمكنك الدخول من جديد بعد أن يمنحه.",
+      "amministratore": "لا يسمح حساب العمل أو المدرسة هذا بقراءة القوائم بدون إذن من المسؤول عنه. في الأعلى رسالة جاهزة لإرسالها إليه.",
+      "permessoNegato": "لم يُمنح الإذن للمؤسسة.",
+      "accesso": "لم ينجح الدخول إلى Microsoft أو انتهت صلاحيته. يُرجى المحاولة مرة أخرى.",
+      "casella": "لا توجد في حساب Microsoft هذا قوائم To Do يمكن قراءتها. إذا كنت تستخدم To Do بحساب آخر، يمكنك الدخول بذلك الحساب.",
+      "rete": "تعذّر الوصول إلى Microsoft. يُرجى التحقق من الاتصال ثم المحاولة مرة أخرى.",
+      "server": "لا تستجيب Microsoft كما يجب. يُرجى المحاولة بعد بضع دقائق.",
+      "richiesta": "لم تفهم Microsoft الطلب. يُرجى المحاولة بعد بضع دقائق.",
+      "memoria": "لا يسمح المتصفح للصفحة بتذكّر الدخول بين صفحة وأخرى (ربما بسبب نافذة خاصة تمنع حفظ البيانات). يُرجى المحاولة من نافذة عادية.",
+      "troppo": "ملف zip أكبر مما يتحمله هذا المتصفح. يمكنك تنزيل الجدول والنص، أو المحاولة من كمبيوتر.",
+      "finestra": "منع المتصفح نافذة Google. يُرجى السماح بالنوافذ المنبثقة لهذا الموقع ثم المحاولة مرة أخرى.",
+      "rifiutatoGoogle": "لم تمنح Google الإذن: لم يُنشأ أي شيء جديد.",
+      "permessoGoogle": "ينقص إذن إنشاء المهام: يُرجى المحاولة مرة أخرى مع إبقاء علامة هذا الإذن في نافذة Google.",
+      "accessoGoogle": "انتهت صلاحية الدخول إلى Google أو لم ينجح.",
+      "quotaGoogle": "لن تقبل Google مهام أخرى من هذه الأداة اليوم. يمكنك المحاولة غدًا؛ وفي هذه الأثناء يعمل Excel والتقويم.",
+      "google": "لا تستجيب Google كما يجب. يُرجى المحاولة بعد بضع دقائق."
+    },
+    "separatore": ";",
+    "colonne": ["القائمة", "المهمة", "الحالة", "مهم", "الموعد النهائي", "التذكير", "التكرار", "الخطوات", "الملاحظات", "الفئات", "تاريخ الإنشاء", "تاريخ الإكمال", "الروابط", "المرفقات"],
+    "colonneListe": ["القائمة", "للإنجاز", "مكتملة", "مشتركة"],
+    "foglioAttivita": "المهام",
+    "foglioListe": "القوائم",
+    "foglioRimasti": "مرفقات بقيت في To Do",
+    "condivisaDaTe": "مشاركة منك",
+    "condivisaDaAltri": "مشاركة معك",
+    "stati": { "notStarted": "للإنجاز", "inProgress": "قيد التنفيذ", "completed": "مكتملة", "waitingOnOthers": "بانتظار آخرين", "deferred": "مؤجلة" },
+    "si": "نعم",
+    "ripete": { "daily": ["كل يوم", "كل {n} يومًا", "كل {n} أيام", "كل يومين"], "weekly": ["كل أسبوع", "كل {n} أسبوعًا", "كل {n} أسابيع", "كل أسبوعين"], "absoluteMonthly": ["كل شهر", "كل {n} شهرًا", "كل {n} أشهر", "كل شهرين"], "relativeMonthly": ["كل شهر", "كل {n} شهرًا", "كل {n} أشهر", "كل شهرين"], "absoluteYearly": ["كل سنة", "كل {n} سنة", "كل {n} سنوات", "كل سنتين"], "relativeYearly": ["كل سنة", "كل {n} سنة", "كل {n} سنوات", "كل سنتين"] },
+    "giorni": { "monday": "الاثنين", "tuesday": "الثلاثاء", "wednesday": "الأربعاء", "thursday": "الخميس", "friday": "الجمعة", "saturday": "السبت", "sunday": "الأحد" },
+    "posti": { "first": "أول", "second": "ثاني", "third": "ثالث", "fourth": "رابع", "last": "آخر" },
+    "senzaNome": "قائمة بدون اسم",
+    "senzaTitolo": "مهمة بدون عنوان",
+    "vuota": "قائمة فارغة",
+    "scadenza": "الموعد النهائي",
+    "promemoria": "تذكير",
+    "siRipete": "التكرار",
+    "importante": "مهم",
+    "allegatiRimasti": "مرفقات، في النسخة الكاملة:",
+    "allegatoIgnoto": "مرفق بقي في To Do (لا تذكر Microsoft اسمه)",
+    "rimasto": "بقي في To Do",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "microsoft-to-do-lists",
+    "nomeCsv": "lists.csv",
+    "nomeMd": "lists.md",
+    "esempio": [
+      { "nome": "البيت", "condivisa": true, "attivita": [
+        { "titolo": "مشتريات البقالة", "tra": 1, "ora": "18:00", "passi": ["خبز", "حليب", "قهوة"], "importante": true },
+        { "titolo": "دفع الإيجار", "tra": 5, "ogni": "absoluteMonthly", "nota": "تحويل من الحساب المشترك." },
+        { "titolo": "إخراج القمامة", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "الاتصال بالسبّاك", "fatta": true }
+      ] },
+      { "nome": "العمل", "attivita": [
+        { "titolo": "التحضير للاجتماع", "tra": 3, "ora": "09:00", "passi": ["أرقام الشهر", "جدول الأعمال"] },
+        { "titolo": "الرد على ليلى" }
+      ] },
+      { "nome": "كتب للقراءة", "attivita": [
+        { "titolo": "موسم الهجرة إلى الشمال" },
+        { "titolo": "رجال في الشمس" }
+      ] }
+    ]
+  }</script>
+</main>

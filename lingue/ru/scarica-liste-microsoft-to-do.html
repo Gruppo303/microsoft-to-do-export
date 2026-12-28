@@ -1,0 +1,347 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">Бесплатный инструмент</span>
+      <h1>Ваши списки из Microsoft To Do — куда захотите.</h1>
+      <p>В Excel, в календарь, {{#google}}в Google Задачи, {{/google}}в «Напоминания» Apple или в {{app}}. Это бесплатно, и ничего не нужно устанавливать.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft объявила</a>, что приложения To Do закроются 30 июня 2027 года.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="Забрать свои списки">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">Войдите в аккаунт, где вы пользуетесь To Do</p>
+          <p class="tenue">Откроется страница Microsoft: дайте согласие и вернётесь сюда автоматически.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Войти через Microsoft</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Попробовать забрать и вложения (для личных аккаунтов Microsoft сейчас их не отдаёт)</label>
+          <button type="button" class="trasloco-testo" data-esempio>Сначала посмотреть, как это работает, на примере</button>
+          <p class="lettore-garanzia"><b>Списки идут от Microsoft прямо в ваш браузер.</b> Страница просит у Microsoft только одно разрешение, читать ваши задачи, и готовит всё здесь: через наш сервер они не проходят. <a href="#controlla">Как это проверить</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>О чём спросит Microsoft</summary>
+              <p>Вы увидите название приложения, {{app}}, и одно разрешение: читать ваши задачи. Ни почты, ни контактов, ни файлов, и ничего, что могло бы изменить списки.</p>
+              <p>Рядом с названием может стоять «не проверено». Microsoft пишет так, когда разработчик не участвует в её программе для компаний-партнёров.</p>
+            </details>
+            <details data-lavoro>
+              <summary>Рабочий или учебный аккаунт: обычно нужно ещё одно разрешение</summary>
+              <p>Там решает тот, кто управляет аккаунтами, и обычно он должен один раз дать разрешение на всех. Если войти не получается, отправьте ему это сообщение.</p>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Сообщение для того, кто управляет аккаунтами" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>Скопировать сообщение</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="Прочитанные списки" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>Остановить</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">Вот ваши списки.</h2>
+          <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>Посмотреть в {{app}}</button></p>{{/registrati}}
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Войти через Microsoft</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>У каких задач вложения остались в To Do</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. Что забрать</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. Куда перенести</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>всё на своих местах</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>или Google Таблицы</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>Календарь</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Задачи</b><small>вместе с шагами</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Напоминания</b><small>от Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
+              <p>Списки, шаги, сроки, напоминания, повторы и заметки встанут на свои места, и на компьютере, и на телефоне. {{app}} откроется в браузере: создайте{{#gratis}} бесплатный{{/gratis}} аккаунт или войдите в свой, посмотрите, что переносится, и подтвердите.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Перенести списки в {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Войти через Microsoft</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>Скачать zip</button>
+              <p class="piccolo tenue" data-solo-vere>Списки переходят в {{app}} внутри этого браузера и никуда из него не выходят. Если вы их не перенесёте, {{app}} сотрёт их при первом открытии через два часа или позже. Когда вы подтвердите, заметки сохранятся в вашем аккаунте {{app}}.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>Файл, где каждая задача в своей строке: сроки и напоминания записаны настоящими датами, фильтры уже включены. На втором листе — списки. Открывается и в Google Таблицах, LibreOffice и Numbers.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Скачать для Excel (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>Каждая невыполненная задача со сроком или напоминанием станет событием, а повторяющиеся будут повторяться и дальше. Заметки, шаги и ссылки — в описании.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">Скачать календарь (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google Календарь</b> принимает файл только на компьютере: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=ru" rel="noopener">как это сделать, в справке Google</a>.</li>
+                <li><b>Календарь Apple:</b> откройте скачанный файл и выберите, в какой календарь его добавить.</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/ru-ru/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">как это сделать, в справке Microsoft</a>.</li>
+              </ul>
+              <p class="piccolo tenue">Лучше завести для них отдельный календарь: если передумаете, просто удалите его, а ваш останется каким был.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>Перенесутся списки, задачи, шаги, заметки, сроки и отметки о выполнении. Google Задачи запоминают день, но не время, а повторы придётся настроить заново вручную: время и повторы будут записаны в заметках.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Войти через Google и перенести списки</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Войти через Microsoft</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Задачи, перенесённые в Google" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>Остановить</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Открыть Google Задачи</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>Списки идут из вашего браузера в Google, минуя нас. Если список с таким названием уже есть, он не изменится: новый будет называться «… (To Do)».</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>«Напоминания» не открывают никаких файлов, поэтому здесь копируем и вставляем, по одному списку.</p>
+              <p class="lettore-avviso">Так это работает на Mac, начиная с macOS 27. На iPhone и в более старых системах все строки окажутся в одном напоминании.</p>
+              <ol class="trasloco-passi">
+                <li>В «Напоминаниях» создайте список с тем же названием, а в нём новое напоминание.</li>
+                <li>Здесь, ниже, нажмите «Копировать» рядом со списком.</li>
+                <li>Вернитесь в «Напоминания», вставьте текст в новое напоминание, и каждая строка станет отдельным напоминанием.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>Сроки, время и повторы останутся рядом с названием, а заметки не перенесутся. Если нужны даты с уведомлениями, файл для Календаря Apple перенесёт их все за один раз.</p>
+              <p class="piccolo tenue">Есть и способ от Microsoft: подключите аккаунт к iPhone, и задачи появятся в «Напоминаниях». Но они останутся в аккаунте Microsoft: чтобы сохранить их после закрытия, нужно переместить их в свой список. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Справка Microsoft на английском</a></p>
+            </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>Файл — это копия, он не обновляется. Если хотите и дальше отмечать задачи, посмотрите, как ваши списки выглядят в {{app}}.</p>
+              <button type="button" class="secondario" data-guarda>Посмотреть в {{app}}</button>
+            </div>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>Списки были общими с кем-то?</h3>
+            <p>Общие списки: <b data-condivise-nomi></b>. Людей не перенести никаким файлом: каждый забирает свою копию, а на новом месте вы снова откроете к ним доступ. Отправьте это сообщение тем, кто пользовался ими вместе с вами.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="Сообщение для тех, с кем у вас общие списки" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>Скопировать сообщение</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>Отправить</button>
+            </div>
+            {{#registrati}}<p>Если перенести списки в {{app}}, остальным не придётся всё повторять: для каждого общего списка создайте ссылку, и тот, кто её получит, увидит пункты, сможет отмечать их и добавлять новые, без аккаунта.</p>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>Сохраните и полную копию</h3>
+            <p>Все списки со всем, что Microsoft сообщает о каждой задаче, вместе с выполненными, и вложения, которые Microsoft дала прочитать. Это один клик, а через год копия может пригодиться.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>Полная копия (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>Таблица (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>Текст (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>Начать заново с другим аккаунтом</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">Что и куда перенесётся</h2>
+        <p>В каждой программе хранится разное. Вот что останется от ваших задач в каждой.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">Что</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">Календарь</th>{{#google}}<th scope="col">Google Задачи</th>{{/google}}<th scope="col">Напоминания Apple</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Списки</th><td class="si">да</td><td>в столбце</td><td>в описании</td>{{#google}}<td class="si">да</td>{{/google}}<td>по одному</td></tr>
+            <tr><th scope="row">Срок</th><td class="si">да</td><td class="si">да</td><td class="si">да</td>{{#google}}<td>день, без времени</td>{{/google}}<td>в названии</td></tr>
+            <tr><th scope="row">Напоминание со временем</th><td class="si">да</td><td>дата и время</td><td class="si">да, точно вовремя</td>{{#google}}<td>в заметках</td>{{/google}}<td>в названии</td></tr>
+            <tr><th scope="row">Повторы</th><td class="si">да</td><td>текстом</td><td class="si">да</td>{{#google}}<td>в заметках</td>{{/google}}<td>в названии</td></tr>
+            <tr><th scope="row">Шаги</th><td class="si">да, с отметками</td><td>в столбце</td><td>в описании</td>{{#google}}<td class="si">да, с отметками</td>{{/google}}<td>отдельными строками</td></tr>
+            <tr><th scope="row">Заметки</th><td class="si">да</td><td class="si">да</td><td>в описании</td>{{#google}}<td class="si">да</td>{{/google}}<td class="no">нет</td></tr>
+            <tr><th scope="row">Важное</th><td class="si">да</td><td class="si">да</td><td>в описании</td>{{#google}}<td>в заметках</td>{{/google}}<td>в названии</td></tr>
+            <tr><th scope="row">Задачи без даты</th><td class="si">да</td><td class="si">да</td><td class="no">нет</td>{{#google}}<td class="si">да</td>{{/google}}<td class="si">да</td></tr>
+            <tr><th scope="row">Выполненные задачи</th><td class="si">да</td><td class="si">да</td><td class="no">нет</td>{{#google}}<td class="si">да</td>{{/google}}<td class="no">нет</td></tr>
+            <tr><th scope="row">Вложения</th><td>только если Microsoft их отдаст</td><td>только пометка</td><td>только пометка</td>{{#google}}<td>только пометка</td>{{/google}}<td class="no">нет</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">«Мой день», группы списков, порядок, заданный вручную, и имя того, кому назначена задача, не переносятся никуда: Microsoft не отдаёт их ни одному приложению.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">Если вы ищете новое место для своих дел</h2>
+      <p>{{app}} —{{#gratis}} бесплатная{{/gratis}} программа с этого сайта: списки и сроки, стикеры на рабочем столе, напоминания обычными словами. На компьютере она работает и без интернета, а ещё есть в браузере и на телефоне.</p>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">Частые вопросы</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>Мои списки проходят через ваш сервер?</summary>
+          <div class="risposta">
+            <p>Чтобы прочитать их и подготовить файлы — нет. Браузер запрашивает их прямо у Microsoft и работает здесь. Код страницы может связываться только с <code>login.microsoftonline.com</code> и <code>graph.microsoft.com</code>{{#google}}, а ещё с <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code>, если вы выберете Google Задачи{{/google}}: это правило <code>connect-src</code> страницы, и следит за ним браузер. Код открыт: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">посмотрите его на GitHub</a>.</p>
+            <p>Если вы выберете {{app}}, списки попадут в ваш аккаунт, когда вы подтвердите, как любая заметка, которую вы там пишете.</p>
+            <p>Можете посмотреть сами: нажмите F12, откройте вкладку «Сеть» и следите за запросами, пока страница читает списки.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Что страница может сделать с моим аккаунтом?</summary>
+          <div class="risposta"><p>Только читать задачи To Do: она не может их менять или удалять и не видит почту, контакты и файлы. Из писем ей видны только те, что вы пометили флажком, как их показывает To Do. Доступ живёт в этой вкладке, пока идёт чтение, а потом стирается. Разрешение можно отозвать когда угодно в аккаунте Microsoft: для личных аккаунтов на <code>microsoft.com/consent</code>, для рабочих и учебных на <code>myapps.microsoft.com</code>.</p></div>
+        </details>
+        <details>
+          <summary>Есть ли ограничение на число задач?</summary>
+          <div class="risposta"><p>На чтение и скачивание нет, и платить не за что. Если задач много тысяч, чтение займёт несколько минут, потому что Microsoft отдаёт их частями: не закрывайте страницу. В {{app}} за один раз входит до 20 000: если их больше, выберите часть списков, а потом остальные.</p></div>
+        </details>
+        <details>
+          <summary>Не хватает вложений.</summary>
+          <div class="risposta"><p>Для личных аккаунтов Microsoft сейчас не отдаёт этой странице вложения, даже их названия (проверено 27 декабря 2026 года), хотя в её документации написано, что разрешения только на чтение достаточно. С рабочими и учебными аккаунтами страница пробует их забрать. Если Microsoft отказывает, мы покажем, у каких задач есть вложения: откройте эти задачи в To Do и скачайте файлы до 30 июня 2027 года. Там же остаются вложения больше 25 МБ и всё, что сверх 1 ГБ в сумме.</p></div>
+        </details>
+        <details>
+          <summary>Работает ли на телефоне?</summary>
+          <div class="risposta"><p>Да, в любом современном браузере. Для Google Календаря нужен компьютер: на телефоне Google не импортирует файлы.</p></div>
+        </details>
+        <details>
+          <summary>А Microsoft не сделает свой экспорт?</summary>
+          <div class="risposta"><p>Она обещала его до 30 июня 2027 года, но не сказала, когда именно и в каком формате. Если хотите, можно подождать: эта страница для тех, кто хочет забрать списки сейчас или сразу перенести их в другую программу.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "ru-RU",
+    "entro": "Вхожу в Microsoft…",
+    "leggo": "Читаю списки: {fatte} из {liste}",
+    "aspetto": "Microsoft просит подождать: продолжу автоматически через {n} с.",
+    "attivita": "задач: {n}",
+    "attivitaUno": "задач: 1", "attivitaPochi": "задач: {n}",
+    "allegati": "вложений: {n}",
+    "allegatiUno": "вложений: 1", "allegatiPochi": "вложений: {n}",
+    "liste": "списков: {n}",
+    "listeUno": "списков: 1", "listePochi": "списков: {n}",
+    "saltati": "Вложений осталось в Microsoft: {n} (слишком большие или не читаются).",
+    "saltatiUno": "1 вложение осталось в Microsoft (слишком большое или не читается).", "saltatiPochi": "Вложений осталось в Microsoft: {n} (слишком большие или не читаются).",
+    "negati": "Microsoft не отдала вложения, даже их названия. Задач с такими вложениями: {n}. Файлы всё ещё в To Do: скачайте их оттуда до 30 июня 2027 года.",
+    "negatiUno": "Microsoft не отдала вложения 1 задачи, даже их названия. Они всё ещё в To Do: скачайте их оттуда до 30 июня 2027 года.",
+    "doveRimasti": "Список есть ниже и на отдельном листе в файле Excel.",
+    "mancate": "Microsoft не дала прочитать эти списки, и здесь их не хватает: {liste}.",
+    "corte": "Очень длинных заметок: {n}. Они переносятся в сокращении, а целиком есть в полной копии.",
+    "corteUno": "1 очень длинная заметка переносится в сокращении, а целиком есть в полной копии.", "cortePochi": "Очень длинных заметок: {n}. Они переносятся в сокращении, а целиком есть в полной копии.",
+    "annullato": "Чтение остановлено. Можно начать заново в любой момент.",
+    "sonoFinte": "Это списки для примера, не ваши. Файлы можно скачать и открыть.", "titoloFinte": "Вот как выглядят списки.", "scaricato": "Скачано: {nome}. Файл среди загрузок на этом устройстве.", "tuttoFatto": "В выбранных списках всё уже сделано: выберите другие или отметьте и выполненные задачи.",
+    "vista": "Так они выглядят в {{app}}",
+    "vistaTutte": "Все списки",
+    "vistaProva": "Попробуйте отметить одну задачу: это предпросмотр, ничего не изменится.",
+    "vistaParti": {"ritardo": "Просрочено", "oggi": "Сегодня", "prossimi": "Ближайшие 7 дней", "dopo": "Позже", "senza": "Без даты"},
+    "condivisa": "общий",
+    "daFareFatte": "осталось: {a}, выполнено: {b}",
+    "fatteAnche": "Перенести и выполненные задачи ({n})",
+    "tutte": "Выбрать все",
+    "nessuna": "Снять все",
+    "porti": "К переносу — {liste}, {attivita}.",
+    "sceltaVuota": "Выберите хотя бы один список.",
+    "copia": "Копировать",
+    "copiato": "Скопировано",
+    "nonCopiato": "Не удалось: выделите текст и скопируйте его",
+    "icsNiente": "Ни у одной из выбранных задач нет срока или напоминания: в календарь ничего бы не попало.",
+    "icsSenza": "Задач без даты: {n}. В календарь они не попадут: заберите их и в Excel.",
+    "icsSenzaUno": "1 задача без даты в календарь не попадёт: заберите её и в Excel.", "icsSenzaPochi": "Задач без даты: {n}. В календарь они не попадут: заберите их и в Excel.",
+    "parte": "Часть {n} из {tot}",
+    "troppe": "Списков слишком много, чтобы перенести их так. Скачайте zip: в {{app}} выберите «Перенесите заметки сюда», затем Microsoft To Do.",
+    "conAllegati": "Вложения переносятся только в zip: скачайте его и в {{app}} выберите «Перенесите заметки сюда», затем Microsoft To Do.",
+    "nonPassa": "Перенести списки автоматически не получилось. Скачайте zip: в {{app}} выберите «Перенесите заметки сюда», затем Microsoft To Do.",
+    "googleTasto": "Войти через Google и перенести списки",
+    "googleTastoRiprendi": "Продолжить",
+    "googleFinestra": "Открылось окно Google: выберите аккаунт и разрешите создавать задачи.",
+    "googleAvanti": "Переношу в Google Задачи: {fatte} из {tot}. Не закрывайте страницу.",
+    "googleFatto": "Готово. В Google Задачах теперь — {liste}, всего пунктов: {tot}.",
+    "googleFermo": "Остановлено.",
+    "googleRiprendi": "Уже перенесено {fatte} из {tot}: перенос продолжится с этого места, без повторов. Не закрывайте эту страницу: если её обновить, всё начнётся сначала.",
+    "permessoDato": "Разрешение дано: теперь сотрудники вашей организации могут войти и забрать свои списки.",
+    "messaggio": "Привет! Microsoft To Do закрывается 30 июня 2027 года, а этими списками мы пользовались вместе: {liste}. На этой бесплатной странице можно забрать свою копию, а потом решим, где продолжить: {pagina}",
+    "messaggioAdmin": "Здравствуйте! Я хочу забрать свои списки из Microsoft To Do, пока сервис не закрылся 30 июня 2027 года. Инструмент {{app}} просит только одно разрешение, Tasks.Read: он читает задачи того, кто вошёл, и ничего не меняет. Для наших аккаунтов его должен одобрить администратор, вот здесь: {permesso}\n\nСам инструмент с пояснениями: {pagina}",
+    "errori": {
+      "rifiutato": "Доступ не разрешён: списки не прочитаны. Если вы попросили разрешение у того, кто управляет вашим аккаунтом, войдите ещё раз, когда его получите.",
+      "amministratore": "Этот рабочий или учебный аккаунт не даёт прочитать списки без разрешения того, кто им управляет. Выше есть готовое сообщение для него.",
+      "permessoNegato": "Разрешение для организации не дано.",
+      "accesso": "Войти в Microsoft не удалось, или время входа истекло. Попробуйте ещё раз.",
+      "casella": "В этом аккаунте Microsoft нет списков To Do. Если вы пользуетесь To Do с другим аккаунтом, войдите в него.",
+      "rete": "Не удаётся связаться с Microsoft. Проверьте подключение и попробуйте ещё раз.",
+      "server": "Microsoft отвечает не так, как должна. Попробуйте через несколько минут.",
+      "richiesta": "Microsoft не поняла запрос. Попробуйте через несколько минут.",
+      "memoria": "Браузер не даёт запомнить вход между страницами (возможно, это окно в режиме инкогнито, где данные заблокированы). Попробуйте в обычном окне.",
+      "troppo": "Zip слишком большой для этого браузера. Скачайте таблицу и текст или попробуйте на компьютере.",
+      "finestra": "Браузер заблокировал окно Google. Разрешите этому сайту открывать окна и попробуйте ещё раз.",
+      "rifiutatoGoogle": "Google не дал разрешения: ничего нового не создано.",
+      "permessoGoogle": "Нет разрешения создавать задачи: попробуйте ещё раз и в окне Google оставьте галочку на этом разрешении.",
+      "accessoGoogle": "Войти в Google не удалось, или время входа истекло.",
+      "quotaGoogle": "На сегодня Google больше не принимает задачи от этого инструмента. Попробуйте завтра, а Excel и календарь работают и сейчас.",
+      "google": "Google отвечает не так, как должен. Попробуйте через несколько минут."
+    },
+    "separatore": ";",
+    "colonne": ["Список", "Задача", "Состояние", "Важное", "Срок", "Напоминание", "Повтор", "Шаги", "Заметки", "Категории", "Создана", "Выполнена", "Ссылки", "Вложения"],
+    "colonneListe": ["Список", "Осталось", "Выполнено", "Общий"],
+    "foglioAttivita": "Задачи",
+    "foglioListe": "Списки",
+    "foglioRimasti": "Вложения, оставшиеся в To Do",
+    "condivisaDaTe": "Доступ открыли вы",
+    "condivisaDaAltri": "Доступ открыли вам",
+    "stati": { "notStarted": "Не начата", "inProgress": "В работе", "completed": "Выполнена", "waitingOnOthers": "Ожидание", "deferred": "Отложена" },
+    "si": "Да",
+    "ripete": { "daily": ["каждый день", "раз в {n} дн.", "раз в {n} дн."], "weekly": ["каждую неделю", "раз в {n} нед.", "раз в {n} нед."], "absoluteMonthly": ["каждый месяц", "раз в {n} мес.", "раз в {n} мес."], "relativeMonthly": ["каждый месяц", "раз в {n} мес.", "раз в {n} мес."], "absoluteYearly": ["каждый год", "раз в {n} лет", "раз в {n} года"], "relativeYearly": ["каждый год", "раз в {n} лет", "раз в {n} года"] },
+    "giorni": { "monday": "пн", "tuesday": "вт", "wednesday": "ср", "thursday": "чт", "friday": "пт", "saturday": "сб", "sunday": "вс" },
+    "posti": { "first": "1-й в месяце:", "second": "2-й в месяце:", "third": "3-й в месяце:", "fourth": "4-й в месяце:", "last": "последний в месяце:" },
+    "senzaNome": "Список без названия",
+    "senzaTitolo": "Задача без названия",
+    "vuota": "Пустой список",
+    "scadenza": "срок",
+    "promemoria": "напоминание",
+    "siRipete": "повторяется",
+    "importante": "важное",
+    "allegatiRimasti": "Вложения, в полной копии:",
+    "allegatoIgnoto": "вложение осталось в To Do (Microsoft не сообщает его название)",
+    "rimasto": "осталось в To Do",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "spiski-microsoft-to-do",
+    "nomeCsv": "spiski.csv",
+    "nomeMd": "spiski.md",
+    "esempio": [
+      { "nome": "Дом", "condivisa": true, "attivita": [
+        { "titolo": "Сходить за продуктами", "tra": 1, "ora": "18:00", "passi": ["Хлеб", "Молоко", "Кофе"], "importante": true },
+        { "titolo": "Заплатить за квартиру", "tra": 5, "ogni": "absoluteMonthly", "nota": "Перевод с общего счёта." },
+        { "titolo": "Вынести макулатуру", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "Вызвать сантехника", "fatta": true }
+      ] },
+      { "nome": "Работа", "attivita": [
+        { "titolo": "Подготовиться к совещанию", "tra": 3, "ora": "09:00", "passi": ["Цифры за месяц", "Повестка дня"] },
+        { "titolo": "Ответить Юле" }
+      ] },
+      { "nome": "Что почитать", "attivita": [
+        { "titolo": "Мастер и Маргарита" },
+        { "titolo": "Двенадцать стульев" }
+      ] }
+    ]
+  }</script>
+</main>

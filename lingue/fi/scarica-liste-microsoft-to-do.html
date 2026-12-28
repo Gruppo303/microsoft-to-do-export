@@ -16,7 +16,7 @@
           <p class="lettore-zona-titolo">Kirjaudu tilillä, jolla käytät To Dota</p>
           <p class="tenue">Microsoftin sivu avautuu. Vastaa kyllä, niin palaat tänne automaattisesti.</p>
           <button type="button" class="pulsante grande lettore-scegli" data-entra>Kirjaudu Microsoft-tilillä</button>
-          <label class="piccolo"><input type="checkbox" data-allegati checked> Hae myös liitteet (kestää kauemmin)</label>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Yritä hakea myös liitteet (Microsoft ei tällä hetkellä anna niitä henkilökohtaisilta tileiltä)</label>
           <button type="button" class="trasloco-testo" data-esempio>Katso ensin esimerkkilistoilla, miten tämä toimii</button>
           <p class="lettore-garanzia"><b>Listasi kulkevat Microsoftilta selaimeesi.</b> Sivu pyytää Microsoftilta vain yhden käyttöoikeuden, tehtäviesi lukemisen, ja valmistelee kaiken täällä: listat eivät kulje palvelimemme kautta. <a href="#controlla">Näin voit tarkistaa sen</a></p>
           <div class="trasloco-dubbi">
@@ -41,8 +41,14 @@
         <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
           <h2 class="lettore-riassunto">Tässä ovat listasi.</h2>
           <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>Katso ne {{app}}-sovelluksessa</button></p>{{/registrati}}
           <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Kirjaudu Microsoft-tilillä</button></div>
           <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>Tehtävät, joiden liitteet ovat yhä To Dossa</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
 
           <section class="trasloco-passo" aria-labelledby="quali-titolo">
             <div class="trasloco-testa">
@@ -64,7 +70,8 @@
               <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Muistutukset</b><small>Applelta</small></button>
             </div>
 
-            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
               <p>Listat, vaiheet, määräpäivät, muistutukset, toistot ja muistiinpanot asettuvat paikoilleen sekä tietokoneella että puhelimessa. {{app}} avautuu selaimessa: luot{{#gratis}} ilmaisen{{/gratis}} tilin tai kirjaudut omallesi, katsot, mitä on tulossa, ja vahvistat.</p>
               <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Vie listat {{app}}-sovellukseen</a>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>Kirjaudu Microsoft-tilillä</button>
@@ -93,7 +100,7 @@
             </div>
 
             {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
-              <p>Listat, tehtävät, vaiheet, muistiinpanot, määräpäivät ja rastit siirtyvät samassa järjestyksessä. Google Tasks säilyttää päivän muttei kellonaikaa, ja toistot pitää asettaa uudelleen käsin: kellonaika ja toisto on kirjoitettu muistiinpanoihin.</p>
+              <p>Listat, tehtävät, vaiheet, muistiinpanot, määräpäivät ja rastit siirtyvät. Google Tasks säilyttää päivän muttei kellonaikaa, ja toistot pitää asettaa uudelleen käsin: kellonaika ja toisto on kirjoitettu muistiinpanoihin.</p>
               <button type="button" class="pulsante" data-fai="google" data-solo-vere>Kirjaudu Google-tilillä ja vie listat</button>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>Kirjaudu Microsoft-tilillä</button>
               <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
@@ -117,6 +124,10 @@
               <p>Määräpäivät, kellonajat ja toistot jäävät kirjoitetuiksi otsikon viereen, eivätkä muistiinpanot siirry. Jos tarvitset päivämääriä, joista saat ilmoituksen, Applen Kalenterin tiedosto tuo ne kaikki kerralla.</p>
               <p class="piccolo tenue">Microsoftilla on myös oma keino: lisää tili iPhoneen, niin tehtävät näkyvät Muistutuksissa. Ne pysyvät kuitenkin Microsoft-tilillä: jos haluat säilyttää ne sulkemisen jälkeen, siirrä ne omaan listaasi. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Microsoftin ohje, englanniksi</a></p>
             </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>Tiedosto on kopio, eikä se päivity. Jos haluat jatkaa tehtävien merkitsemistä tehdyiksi, katso, miltä listasi näyttävät {{app}}-sovelluksessa.</p>
+              <button type="button" class="secondario" data-guarda>Katso ne {{app}}-sovelluksessa</button>
+            </div>{{/registrati}}
           </section>
 
           <section class="trasloco-passo" data-condivise hidden>
@@ -132,7 +143,7 @@
 
           <section class="trasloco-passo">
             <h3>Säilytä myös täydellinen kopio</h3>
-            <p>Kaikki listat ja kaikki, mitä Microsoft antaa kustakin tehtävästä, myös valmiit tehtävät ja liitteet. Se vaatii yhden napsautuksen, ja vuoden päästä saatat kaivata sitä.</p>
+            <p>Kaikki listat ja kaikki, mitä Microsoft antaa kustakin tehtävästä, myös valmiit tehtävät, sekä liitteet, jotka Microsoft antoi lukea. Se vaatii yhden napsautuksen, ja vuoden päästä saatat kaivata sitä.</p>
             <div class="lettore-pulsanti">
               <button type="button" class="secondario" data-scarica-zip>Täydellinen kopio (.zip)</button>
               <button type="button" class="secondario" data-scarica-csv>Taulukko (.csv)</button>
@@ -164,7 +175,7 @@
             <tr><th scope="row">Tärkeä</th><td class="si">kyllä</td><td class="si">kyllä</td><td>kuvauksessa</td>{{#google}}<td>muistiinpanoissa</td>{{/google}}<td>otsikossa</td></tr>
             <tr><th scope="row">Päiväämättömät tehtävät</th><td class="si">kyllä</td><td class="si">kyllä</td><td class="no">ei</td>{{#google}}<td class="si">kyllä</td>{{/google}}<td class="si">kyllä</td></tr>
             <tr><th scope="row">Valmiit tehtävät</th><td class="si">kyllä</td><td class="si">kyllä</td><td class="no">ei</td>{{#google}}<td class="si">kyllä</td>{{/google}}<td class="no">ei</td></tr>
-            <tr><th scope="row">Liitteet</th><td class="si">kyllä</td><td>nimi</td><td>nimi</td>{{#google}}<td>nimi</td>{{/google}}<td class="no">ei</td></tr>
+            <tr><th scope="row">Liitteet</th><td>vain jos Microsoft antaa ne</td><td>vain merkintä</td><td>vain merkintä</td>{{#google}}<td>vain merkintä</td>{{/google}}<td class="no">ei</td></tr>
           </tbody>
         </table>
       </div>
@@ -176,7 +187,7 @@
     <div class="contenitore stretto testo-guida">
       <h2 id="app-titolo">Etsitkö tehtävillesi uutta paikkaa?</h2>
       <p>{{app}} on tämän sivuston{{#gratis}} ilmainen{{/gratis}} ohjelma: listat ja määräajat, tarralaput työpöydällä ja muistutukset, jotka kirjoitat niin kuin puhut. Tietokoneella se toimii myös ilman nettiä, ja voit käyttää sitä selaimessa ja puhelimella.</p>
-      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
       {{dettagli_scarica}}
     </div>
   </section>
@@ -205,7 +216,7 @@
         </details>
         <details>
           <summary>Joitakin liitteitä puuttuu.</summary>
-          <div class="risposta"><p>Yli 25 Mt:n liitteet, yhteensä 1 Gt:n ylittävät liitteet ja ne, joita Microsoft ei anna lukea, jäävät sinne: lataa ne To Dosta. Täydellisessä kopiossa näkyvät niiden nimet.</p></div>
+          <div class="risposta"><p>Henkilökohtaisilta tileiltä Microsoft ei tällä hetkellä anna tälle sivulle liitteitä eikä edes niiden nimiä (tarkistettu 27. joulukuuta 2026), vaikka sen dokumentaation mukaan pelkkä lukuoikeus riittää. Työ- ja koulutileiltä sivu yrittää hakea ne. Kun Microsoft kieltäytyy, kerromme, missä tehtävissä liitteitä on: avaa ne To Dossa ja lataa tiedostot ennen 30. kesäkuuta 2027. Myös yli 25 Mt:n liitteet ja yhteensä 1 Gt:n ylittävät liitteet jäävät sinne.</p></div>
         </details>
         <details>
           <summary>Toimiiko tämä puhelimella?</summary>
@@ -230,13 +241,20 @@
     "allegatiUno": "1 liite",
     "liste": "{n} listaa",
     "listeUno": "1 lista",
-    "saltati": "{n} liitettä jäi Microsoftille (liian suuria tai lukukelvottomia): niiden nimet näkyvät tiedostoissa.",
-    "saltatiUno": "1 liite jäi Microsoftille (liian suuri tai lukukelvoton): sen nimi näkyy tiedostoissa.",
+    "saltati": "{n} liitettä jäi Microsoftille (liian suuria tai lukukelvottomia).",
+    "saltatiUno": "1 liite jäi Microsoftille (liian suuri tai lukukelvoton).",
+    "negati": "Microsoft ei antanut {n} tehtävän liitteitä eikä edes niiden nimiä. Ne ovat yhä To Dossa: lataa ne sieltä ennen 30. kesäkuuta 2027.",
+    "negatiUno": "Microsoft ei antanut 1 tehtävän liitteitä eikä edes niiden nimiä. Ne ovat yhä To Dossa: lataa ne sieltä ennen 30. kesäkuuta 2027.",
+    "doveRimasti": "Luettelo on alla ja Excel-tiedostossa omalla välilehdellään.",
     "mancate": "Microsoft ei antanut lukea näitä luetteloita, joten ne puuttuvat täältä: {liste}.",
     "corte": "{n} hyvin pitkää muistiinpanoa saapuu lyhennettynä: kokonaisina ne ovat täydellisessä kopiossa.",
     "corteUno": "1 hyvin pitkä muistiinpano saapuu lyhennettynä: kokonaisena se on täydellisessä kopiossa.",
     "annullato": "Lukeminen keskeytettiin. Voit aloittaa uudelleen milloin vain.",
     "sonoFinte": "Nämä ovat esimerkkilistoja, eivät omiasi. Voit ladata tiedostot ja avata ne.", "titoloFinte": "Tältä listat näyttävät.", "scaricato": "Ladattu: {nome}. Löydät sen tämän laitteen latauksista.", "tuttoFatto": "Valituissa listoissa ei ole enää tehtävää: valitse muita tai ota mukaan myös valmiit tehtävät.",
+    "vista": "Näin ne näkyvät {{app}}-sovelluksessa",
+    "vistaTutte": "Kaikki listat",
+    "vistaProva": "Kokeile merkitä yksi tehdyksi: tämä on esikatselu, mikään ei muutu.",
+    "vistaParti": {"ritardo": "Myöhässä", "oggi": "Tänään", "prossimi": "Seuraavat 7 päivää", "dopo": "Myöhemmin", "senza": "Ei päivämäärää"},
     "condivisa": "jaettu",
     "daFareFatte": "{a} tekemättä, {b} valmiina",
     "fatteAnche": "Ota mukaan myös valmiit tehtävät ({n})",
@@ -287,6 +305,7 @@
     "colonneListe": ["Lista", "Tekemättä", "Valmiit", "Jaettu"],
     "foglioAttivita": "Tehtävät",
     "foglioListe": "Listat",
+    "foglioRimasti": "Liitteet yhä To Dossa",
     "condivisaDaTe": "Sinun jakamasi",
     "condivisaDaAltri": "Jaettu kanssasi",
     "stati": { "notStarted": "Tekemättä", "inProgress": "Kesken", "completed": "Valmis", "waitingOnOthers": "Odottaa", "deferred": "Lykätty" },
@@ -302,7 +321,8 @@
     "siRipete": "toistuu",
     "importante": "tärkeä",
     "allegatiRimasti": "Liitteet, täydellisessä kopiossa:",
-    "allegatoIgnoto": "liite (Microsoft ei kerro sen nimeä)",
+    "allegatoIgnoto": "liite, joka on yhä To Dossa (Microsoft ei kerro sen nimeä)",
+    "rimasto": "yhä To Dossa",
     "nomeCalendario": "Microsoft To Do",
     "nomeZip": "microsoft-to-do-listat",
     "nomeCsv": "listat.csv",

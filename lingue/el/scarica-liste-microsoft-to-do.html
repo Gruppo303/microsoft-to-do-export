@@ -16,7 +16,7 @@
           <p class="lettore-zona-titolo">Συνδεθείτε με τον λογαριασμό που έχετε στο To Do</p>
           <p class="tenue">Ανοίγει η σελίδα της Microsoft: λέτε ναι και γυρίζετε αυτόματα εδώ.</p>
           <button type="button" class="pulsante grande lettore-scegli" data-entra>Σύνδεση με Microsoft</button>
-          <label class="piccolo"><input type="checkbox" data-allegati checked> Να ληφθούν και τα συνημμένα (αργεί περισσότερο)</label>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Δοκιμή λήψης και των συνημμένων (για τους προσωπικούς λογαριασμούς η Microsoft προς το παρόν τα αρνείται)</label>
           <button type="button" class="trasloco-testo" data-esempio>Δείτε πρώτα πώς δουλεύει, με λίστες παραδείγματος</button>
           <p class="lettore-garanzia"><b>Οι λίστες πάνε από τη Microsoft στο πρόγραμμα περιήγησής σας.</b> Η σελίδα ζητά από τη Microsoft μία μόνο άδεια, να διαβάσει τις εργασίες σας, και τα ετοιμάζει όλα εδώ: δεν περνούν από τον διακομιστή μας. <a href="#controlla">Πώς να το ελέγξετε</a></p>
           <div class="trasloco-dubbi">
@@ -41,8 +41,14 @@
         <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
           <h2 class="lettore-riassunto">Να οι λίστες σας.</h2>
           <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>Δείτε τις στο {{app}}</button></p>{{/registrati}}
           <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Σύνδεση με Microsoft</button></div>
           <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>Εργασίες με συνημμένα που έμειναν στο To Do</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
 
           <section class="trasloco-passo" aria-labelledby="quali-titolo">
             <div class="trasloco-testa">
@@ -64,7 +70,8 @@
               <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Υπομνήσεις</b><small>της Apple</small></button>
             </div>
 
-            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
               <p>Λίστες, βήματα, προθεσμίες, υπενθυμίσεις, επαναλήψεις και σημειώσεις γυρίζουν στη θέση τους, στον υπολογιστή και στο κινητό. Το {{app}} ανοίγει στο πρόγραμμα περιήγησης: δημιουργείτε{{#gratis}} δωρεάν{{/gratis}} λογαριασμό ή συνδέεστε στον δικό σας, βλέπετε τι πρόκειται να έρθει και επιβεβαιώνετε.</p>
               <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Μεταφορά των λιστών στο {{app}}</a>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>Σύνδεση με Microsoft</button>
@@ -93,7 +100,7 @@
             </div>
 
             {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
-              <p>Έρχονται λίστες, εργασίες, βήματα, σημειώσεις, προθεσμίες και τσεκαρίσματα, με την ίδια σειρά. Το Google Tasks κρατά την ημέρα αλλά όχι την ώρα, και τις επαναλήψεις τις ξαναβάζετε με το χέρι: την ώρα και την επανάληψη θα τις βρείτε γραμμένες στις σημειώσεις.</p>
+              <p>Έρχονται λίστες, εργασίες, βήματα, σημειώσεις, προθεσμίες και τσεκαρίσματα. Το Google Tasks κρατά την ημέρα αλλά όχι την ώρα, και τις επαναλήψεις τις ξαναβάζετε με το χέρι: την ώρα και την επανάληψη θα τις βρείτε γραμμένες στις σημειώσεις.</p>
               <button type="button" class="pulsante" data-fai="google" data-solo-vere>Σύνδεση με Google και μεταφορά των λιστών</button>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>Σύνδεση με Microsoft</button>
               <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
@@ -117,6 +124,10 @@
               <p>Προθεσμίες, ώρες και επαναλήψεις μένουν γραμμένες δίπλα στον τίτλο, και οι σημειώσεις δεν περνούν. Αν χρειάζεστε ημερομηνίες που ειδοποιούν, το αρχείο για το Ημερολόγιο της Apple τις φέρνει όλες μαζί.</p>
               <p class="piccolo tenue">Υπάρχει και ένας δρόμος της Microsoft: προσθέτετε τον λογαριασμό στο iPhone και οι εργασίες εμφανίζονται στις Υπομνήσεις. Μένουν όμως στον λογαριασμό Microsoft: για να τις κρατήσετε μετά το κλείσιμο, μεταφέρετέ τις σε δική σας λίστα. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Ο οδηγός της Microsoft, στα αγγλικά</a></p>
             </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>Το αρχείο είναι αντίγραφο και δεν ενημερώνεται. Αν θέλετε να συνεχίσετε να τσεκάρετε εργασίες, δείτε πώς φαίνονται οι λίστες σας στο {{app}}.</p>
+              <button type="button" class="secondario" data-guarda>Δείτε τις στο {{app}}</button>
+            </div>{{/registrati}}
           </section>
 
           <section class="trasloco-passo" data-condivise hidden>
@@ -132,7 +143,7 @@
 
           <section class="trasloco-passo">
             <h3>Κρατήστε και ένα πλήρες αντίγραφο</h3>
-            <p>Όλες οι λίστες με όσα δίνει η Microsoft για κάθε εργασία, μαζί με τις ολοκληρωμένες και τα συνημμένα. Κοστίζει ένα κλικ, και σε έναν χρόνο ίσως το θέλετε.</p>
+            <p>Όλες οι λίστες με όσα δίνει η Microsoft για κάθε εργασία, μαζί με τις ολοκληρωμένες, και τα συνημμένα που η Microsoft άφησε να διαβαστούν. Κοστίζει ένα κλικ, και σε έναν χρόνο ίσως το θέλετε.</p>
             <div class="lettore-pulsanti">
               <button type="button" class="secondario" data-scarica-zip>Πλήρες αντίγραφο (.zip)</button>
               <button type="button" class="secondario" data-scarica-csv>Πίνακας (.csv)</button>
@@ -164,7 +175,7 @@
             <tr><th scope="row">Σημαντική</th><td class="si">ναι</td><td class="si">ναι</td><td>στην περιγραφή</td>{{#google}}<td>γραμμένο στις σημειώσεις</td>{{/google}}<td>γραμμένο στον τίτλο</td></tr>
             <tr><th scope="row">Εργασίες χωρίς ημερομηνία</th><td class="si">ναι</td><td class="si">ναι</td><td class="no">όχι</td>{{#google}}<td class="si">ναι</td>{{/google}}<td class="si">ναι</td></tr>
             <tr><th scope="row">Ολοκληρωμένες εργασίες</th><td class="si">ναι</td><td class="si">ναι</td><td class="no">όχι</td>{{#google}}<td class="si">ναι</td>{{/google}}<td class="no">όχι</td></tr>
-            <tr><th scope="row">Συνημμένα</th><td class="si">ναι</td><td>το όνομα</td><td>το όνομα</td>{{#google}}<td>το όνομα</td>{{/google}}<td class="no">όχι</td></tr>
+            <tr><th scope="row">Συνημμένα</th><td>μόνο αν τα δώσει η Microsoft</td><td>μόνο σημειωμένα</td><td>μόνο σημειωμένα</td>{{#google}}<td>μόνο σημειωμένα</td>{{/google}}<td class="no">όχι</td></tr>
           </tbody>
         </table>
       </div>
@@ -176,7 +187,7 @@
     <div class="contenitore stretto testo-guida">
       <h2 id="app-titolo">Αν ψάχνετε νέο μέρος για τις εκκρεμότητές σας</h2>
       <p>Το {{app}} είναι το{{#gratis}} δωρεάν{{/gratis}} πρόγραμμα αυτού του ιστότοπου: λίστες και προθεσμίες, αυτοκόλλητες σημειώσεις στην επιφάνεια εργασίας, υπενθυμίσεις γραμμένες όπως μιλάτε. Στον υπολογιστή δουλεύει και χωρίς διαδίκτυο, και το χρησιμοποιείτε από το πρόγραμμα περιήγησης και από το κινητό.</p>
-      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
       {{dettagli_scarica}}
     </div>
   </section>
@@ -205,7 +216,7 @@
         </details>
         <details>
           <summary>Λείπουν συνημμένα.</summary>
-          <div class="risposta"><p>Τα συνημμένα πάνω από 25 MB, όσα ξεπερνούν συνολικά το 1 GB και όσα η Microsoft δεν αφήνει να διαβαστούν μένουν εκεί: κατεβάστε τα από το To Do. Στο πλήρες αντίγραφο θα βρείτε τα ονόματά τους.</p></div>
+          <div class="risposta"><p>Για τους προσωπικούς λογαριασμούς η Microsoft προς το παρόν δεν δίνει σε αυτή τη σελίδα τα συνημμένα, ούτε καν τα ονόματά τους (έλεγχος στις 27 Δεκεμβρίου 2026), παρότι η τεκμηρίωσή της λέει ότι αρκεί η άδεια μόνο για ανάγνωση. Για τους λογαριασμούς εργασίας ή σχολείου η σελίδα προσπαθεί να τα πάρει. Όταν η Microsoft αρνείται, σας λέμε ποιες εργασίες έχουν συνημμένα: ανοίξτε τις στο To Do και κατεβάστε τα αρχεία πριν από τις 30 Ιουνίου 2027. Εκεί μένουν και τα συνημμένα πάνω από 25 MB και όσα ξεπερνούν συνολικά το 1 GB.</p></div>
         </details>
         <details>
           <summary>Δουλεύει από το κινητό;</summary>
@@ -230,13 +241,20 @@
     "allegatiUno": "1 συνημμένο",
     "liste": "{n} λίστες",
     "listeUno": "1 λίστα",
-    "saltati": "{n} συνημμένα έμειναν στη Microsoft (πολύ μεγάλα ή δεν διαβάζονται): στα αρχεία θα βρείτε τα ονόματά τους.",
-    "saltatiUno": "1 συνημμένο έμεινε στη Microsoft (πολύ μεγάλο ή δεν διαβάζεται): στα αρχεία θα βρείτε το όνομά του.",
+    "saltati": "{n} συνημμένα έμειναν στη Microsoft (πολύ μεγάλα ή δεν διαβάζονται).",
+    "saltatiUno": "1 συνημμένο έμεινε στη Microsoft (πολύ μεγάλο ή δεν διαβάζεται).",
+    "negati": "Η Microsoft δεν έδωσε τα συνημμένα {n} εργασιών, ούτε καν τα ονόματά τους. Είναι ακόμα στο To Do: κατεβάστε τα από εκεί πριν από τις 30 Ιουνίου 2027.",
+    "negatiUno": "Η Microsoft δεν έδωσε τα συνημμένα 1 εργασίας, ούτε καν τα ονόματά τους. Είναι ακόμα στο To Do: κατεβάστε τα από εκεί πριν από τις 30 Ιουνίου 2027.",
+    "doveRimasti": "Η λίστα είναι παρακάτω και σε ξεχωριστό φύλλο του Excel.",
     "mancate": "Η Microsoft δεν άφησε να διαβαστούν αυτές οι λίστες, και εδώ λείπουν: {liste}.",
     "corte": "{n} πολύ μεγάλες σημειώσεις φτάνουν συντομευμένες: ολόκληρες είναι στο πλήρες αντίγραφο.",
     "corteUno": "1 πολύ μεγάλη σημείωση φτάνει συντομευμένη: ολόκληρη είναι στο πλήρες αντίγραφο.",
     "annullato": "Η ανάγνωση σταμάτησε. Μπορείτε να ξεκινήσετε ξανά όποτε θέλετε.",
     "sonoFinte": "Αυτές είναι λίστες παραδείγματος, όχι οι δικές σας. Τα αρχεία μπορείτε να τα κατεβάσετε και να τα ανοίξετε.", "titoloFinte": "Έτσι φαίνονται οι λίστες.", "scaricato": "Κατέβηκε: {nome}. Θα το βρείτε στις λήψεις αυτής της συσκευής.", "tuttoFatto": "Στις λίστες που διαλέξατε δεν μένει τίποτα να γίνει: διαλέξτε άλλες ή τσεκάρετε και τις ολοκληρωμένες εργασίες.",
+    "vista": "Έτσι φαίνονται στο {{app}}",
+    "vistaTutte": "Όλες οι λίστες",
+    "vistaProva": "Δοκιμάστε να τσεκάρετε μία: είναι προεπισκόπηση, δεν αλλάζει τίποτα.",
+    "vistaParti": {"ritardo": "Καθυστερημένες", "oggi": "Σήμερα", "prossimi": "Επόμενες 7 ημέρες", "dopo": "Αργότερα", "senza": "Χωρίς ημερομηνία"},
     "condivisa": "κοινόχρηστη",
     "daFareFatte": "{a} εκκρεμούν, {b} ολοκληρωμένες",
     "fatteAnche": "Να μεταφερθούν και οι ολοκληρωμένες εργασίες ({n})",
@@ -287,6 +305,7 @@
     "colonneListe": ["Λίστα", "Εκκρεμούν", "Ολοκληρωμένες", "Κοινόχρηστη"],
     "foglioAttivita": "Εργασίες",
     "foglioListe": "Λίστες",
+    "foglioRimasti": "Συνημμένα που έμειναν στο To Do",
     "condivisaDaTe": "Κοινοποιήθηκε από εσάς",
     "condivisaDaAltri": "Κοινοποιήθηκε σε εσάς",
     "stati": { "notStarted": "Εκκρεμεί", "inProgress": "Σε εξέλιξη", "completed": "Ολοκληρώθηκε", "waitingOnOthers": "Σε αναμονή", "deferred": "Αναβλήθηκε" },
@@ -302,7 +321,8 @@
     "siRipete": "επαναλαμβάνεται",
     "importante": "σημαντική",
     "allegatiRimasti": "Συνημμένα, στο πλήρες αντίγραφο:",
-    "allegatoIgnoto": "συνημμένο (η Microsoft δεν δίνει το όνομά του)",
+    "allegatoIgnoto": "συνημμένο που έμεινε στο To Do (η Microsoft δεν δίνει το όνομά του)",
+    "rimasto": "έμεινε στο To Do",
     "nomeCalendario": "Microsoft To Do",
     "nomeZip": "listes-microsoft-to-do",
     "nomeCsv": "listes.csv",

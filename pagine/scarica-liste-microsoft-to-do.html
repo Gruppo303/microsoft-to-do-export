@@ -16,7 +16,7 @@
           <p class="lettore-zona-titolo">Entra con l'account dove usi To Do</p>
           <p class="tenue">Si apre la pagina di Microsoft: dici di sì e torni qui da solo.</p>
           <button type="button" class="pulsante grande lettore-scegli" data-entra>Entra con Microsoft</button>
-          <label class="piccolo"><input type="checkbox" data-allegati checked> Prendi anche gli allegati (ci mette di più)</label>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Prova a prendere anche gli allegati (con gli account personali Microsoft oggi li rifiuta)</label>
           <button type="button" class="trasloco-testo" data-esempio>Prima guarda come funziona, con liste di esempio</button>
           <p class="lettore-garanzia"><b>Le liste vanno da Microsoft al tuo browser.</b> La pagina chiede a Microsoft un permesso solo, leggere le tue attività, e prepara tutto qui: non passano dal nostro server. <a href="#controlla">Come controllarlo</a></p>
           <div class="trasloco-dubbi">
@@ -41,8 +41,14 @@
         <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
           <h2 class="lettore-riassunto">Ecco le tue liste.</h2>
           <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>Guardale in {{app}}</button></p>{{/registrati}}
           <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Entra con Microsoft</button></div>
           <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>Quali attività hanno allegati rimasti in To Do</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
 
           <section class="trasloco-passo" aria-labelledby="quali-titolo">
             <div class="trasloco-testa">
@@ -64,7 +70,8 @@
               <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Promemoria</b><small>di Apple</small></button>
             </div>
 
-            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
               <p>Liste, passaggi, scadenze, promemoria, ripetizioni e note tornano al loro posto, sul computer e sul telefono. Si apre {{app}} nel browser: crei un account{{#gratis}} gratis{{/gratis}} o entri nel tuo, guardi che cosa arriva e confermi.</p>
               <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Porta le liste in {{app}}</a>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>Entra con Microsoft</button>
@@ -93,7 +100,7 @@
             </div>
 
             {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
-              <p>Arrivano liste, attività, passaggi, note, scadenze e spunte, nello stesso ordine. Google Attività tiene il giorno ma non l'ora, e le ripetizioni si rimettono a mano: ora e ripetizione le trovi scritte nelle note.</p>
+              <p>Arrivano liste, attività, passaggi, note, scadenze e spunte. Google Attività tiene il giorno ma non l'ora, e le ripetizioni si rimettono a mano: ora e ripetizione le trovi scritte nelle note.</p>
               <button type="button" class="pulsante" data-fai="google" data-solo-vere>Entra con Google e porta le liste</button>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>Entra con Microsoft</button>
               <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
@@ -117,6 +124,10 @@
               <p>Scadenze, ore e ripetizioni restano scritte accanto al titolo, e le note non passano. Se ti servono date che avvisano, il file per il Calendario di Apple le porta tutte in una volta.</p>
               <p class="piccolo tenue">C'è anche una strada di Microsoft: colleghi l'account all'iPhone e le attività compaiono in Promemoria. Restano però nell'account Microsoft: per tenerle dopo la chiusura vanno spostate in una lista tua. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">La guida di Microsoft, in inglese</a></p>
             </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>Il file è una copia, e non si aggiorna. Se vuoi continuare a spuntare le attività, guarda come si vedono in {{app}}.</p>
+              <button type="button" class="secondario" data-guarda>Guardale in {{app}}</button>
+            </div>{{/registrati}}
           </section>
 
           <section class="trasloco-passo" data-condivise hidden>
@@ -132,7 +143,7 @@
 
           <section class="trasloco-passo">
             <h3>Tieni anche una copia completa</h3>
-            <p>Tutte le liste con quello che Microsoft dà di ogni attività, comprese quelle già fatte e gli allegati. Costa un clic, e fra un anno potresti volerla.</p>
+            <p>Tutte le liste con quello che Microsoft dà di ogni attività, comprese quelle già fatte, e gli allegati che Microsoft ha lasciato leggere. Costa un clic, e fra un anno potresti volerla.</p>
             <div class="lettore-pulsanti">
               <button type="button" class="secondario" data-scarica-zip>Copia completa (.zip)</button>
               <button type="button" class="secondario" data-scarica-csv>Tabella (.csv)</button>
@@ -164,7 +175,7 @@
             <tr><th scope="row">Importante</th><td class="si">sì</td><td class="si">sì</td><td>nella descrizione</td>{{#google}}<td>scritto nelle note</td>{{/google}}<td>scritto nel titolo</td></tr>
             <tr><th scope="row">Attività senza data</th><td class="si">sì</td><td class="si">sì</td><td class="no">no</td>{{#google}}<td class="si">sì</td>{{/google}}<td class="si">sì</td></tr>
             <tr><th scope="row">Attività già fatte</th><td class="si">sì</td><td class="si">sì</td><td class="no">no</td>{{#google}}<td class="si">sì</td>{{/google}}<td class="no">no</td></tr>
-            <tr><th scope="row">Allegati</th><td class="si">sì</td><td>il nome</td><td>il nome</td>{{#google}}<td>il nome</td>{{/google}}<td class="no">no</td></tr>
+            <tr><th scope="row">Allegati</th><td>solo se Microsoft li dà</td><td>solo segnati</td><td>solo segnati</td>{{#google}}<td>solo segnati</td>{{/google}}<td class="no">no</td></tr>
           </tbody>
         </table>
       </div>
@@ -176,7 +187,7 @@
     <div class="contenitore stretto testo-guida">
       <h2 id="app-titolo">Se cerchi un posto nuovo per le cose da fare</h2>
       <p>{{app}} è il programma di questo sito{{#gratis}}, gratuito{{/gratis}}: liste e scadenze, foglietti sul desktop, promemoria scritti come si parla. Sul computer funziona anche senza internet, e puoi usarlo dal browser e dal telefono.</p>
-      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
       {{dettagli_scarica}}
     </div>
   </section>
@@ -205,7 +216,7 @@
         </details>
         <details>
           <summary>Mancano degli allegati.</summary>
-          <div class="risposta"><p>Gli allegati più grandi di 25 MB, quelli oltre 1 GB in tutto e quelli che Microsoft non lascia leggere restano là: scaricali da To Do. Nella copia completa trovi il loro nome.</p></div>
+          <div class="risposta"><p>Con gli account personali oggi Microsoft non dà gli allegati a questa pagina, nemmeno i nomi (controllato il 27 dicembre 2026), anche se nella sua documentazione scrive che il permesso di sola lettura basta. Con gli account di lavoro o di scuola la pagina prova a prenderli. Quando Microsoft li rifiuta, ti diciamo quali attività li hanno: aprile in To Do e scaricali prima del 30 giugno 2027. Restano là anche gli allegati più grandi di 25 MB e quelli oltre 1 GB in tutto.</p></div>
         </details>
         <details>
           <summary>Funziona dal telefono?</summary>
@@ -230,13 +241,20 @@
     "allegatiUno": "1 allegato",
     "liste": "{n} liste",
     "listeUno": "1 lista",
-    "saltati": "{n} allegati sono rimasti su Microsoft (troppo grandi o non leggibili): nei file trovi il loro nome.",
-    "saltatiUno": "1 allegato è rimasto su Microsoft (troppo grande o non leggibile): nei file trovi il suo nome.",
+    "saltati": "{n} allegati sono rimasti su Microsoft (troppo grandi o non leggibili).",
+    "saltatiUno": "1 allegato è rimasto su Microsoft (troppo grande o non leggibile).",
+    "negati": "Microsoft non ha dato gli allegati di {n} attività, nemmeno i nomi. Sono ancora in To Do: scaricali da lì prima del 30 giugno 2027.",
+    "negatiUno": "Microsoft non ha dato gli allegati di 1 attività, nemmeno i nomi. Sono ancora in To Do: scaricali da lì prima del 30 giugno 2027.",
+    "doveRimasti": "L'elenco è qui sotto e in un foglio a parte dell'Excel.",
     "mancate": "Microsoft non ha lasciato leggere queste liste, e qui mancano: {liste}.",
     "corte": "{n} note molto lunghe arrivano accorciate: per intero sono nella copia completa.",
     "corteUno": "1 nota molto lunga arriva accorciata: per intero è nella copia completa.",
     "annullato": "Lettura fermata. Puoi ricominciare quando vuoi.",
     "sonoFinte": "Queste sono liste di esempio, non le tue. I file li puoi scaricare e aprire.", "titoloFinte": "Ecco come si vedono le liste.", "scaricato": "Scaricato: {nome}. Lo trovi fra i download di questo dispositivo.", "tuttoFatto": "Nelle liste scelte non resta niente da fare: scegline altre, o spunta anche le attività già fatte.",
+    "vista": "Così le vedi in {{app}}",
+    "vistaTutte": "Tutte le liste",
+    "vistaProva": "Prova a spuntarne una: è un'anteprima, non cambia niente.",
+    "vistaParti": {"ritardo": "In ritardo", "oggi": "Oggi", "prossimi": "Prossimi 7 giorni", "dopo": "Più avanti", "senza": "Senza data"},
     "condivisa": "condivisa",
     "daFareFatte": "{a} da fare, {b} già fatte",
     "fatteAnche": "Porta anche le attività già fatte ({n})",
@@ -287,6 +305,7 @@
     "colonneListe": ["Lista", "Da fare", "Fatte", "Condivisa"],
     "foglioAttivita": "Attività",
     "foglioListe": "Liste",
+    "foglioRimasti": "Allegati rimasti in To Do",
     "condivisaDaTe": "Condivisa da te",
     "condivisaDaAltri": "Condivisa con te",
     "stati": { "notStarted": "Da fare", "inProgress": "In corso", "completed": "Fatta", "waitingOnOthers": "In attesa", "deferred": "Rimandata" },
@@ -302,7 +321,8 @@
     "siRipete": "si ripete",
     "importante": "importante",
     "allegatiRimasti": "Allegati, nella copia completa:",
-    "allegatoIgnoto": "allegato (Microsoft non ne dà il nome)",
+    "allegatoIgnoto": "allegato rimasto in To Do (Microsoft non ne dà il nome)",
+    "rimasto": "rimasto in To Do",
     "nomeCalendario": "Microsoft To Do",
     "nomeZip": "liste-microsoft-to-do",
     "nomeCsv": "liste.csv",

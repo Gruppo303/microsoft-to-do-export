@@ -1,0 +1,347 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">मुफ़्त टूल</span>
+      <h1>Microsoft To Do की आपकी लिस्ट, जहां चाहें वहां।</h1>
+      <p>Excel में, कैलेंडर में, {{#google}}Google Tasks में, {{/google}}Apple के रिमाइंडर में या {{app}} में। मुफ़्त है, और कुछ इंस्टॉल नहीं करना।</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft ने बताया है</a> कि To Do के ऐप 30 जून 2027 को बंद हो जाएंगे।</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="अपनी लिस्ट साथ ले जाएं">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">उसी अकाउंट से साइन इन करें जिससे To Do चलता है</p>
+          <p class="tenue">Microsoft का पेज खुलेगा। वहां अनुमति दें, और आप यहीं लौट आएंगे।</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Microsoft से साइन इन करें</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> अटैचमेंट भी लाने की कोशिश करें (निजी अकाउंट के अटैचमेंट Microsoft फ़िलहाल नहीं देता)</label>
+          <button type="button" class="trasloco-testo" data-esempio>पहले नमूने की लिस्ट से देख लें कि यह कैसे काम करता है</button>
+          <p class="lettore-garanzia"><b>आपकी लिस्ट Microsoft से सीधे आपके ब्राउज़र में आती हैं।</b> पेज Microsoft से सिर्फ़ एक अनुमति मांगता है, आपके काम पढ़ने की, और सब कुछ यहीं तैयार करता है: वे हमारे सर्वर से होकर नहीं गुज़रतीं। <a href="#controlla">खुद कैसे जांचें</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Microsoft आपसे क्या पूछता है</summary>
+              <p>वहां ऐप का नाम, {{app}}, और सिर्फ़ एक अनुमति दिखेगी: आपके काम पढ़ना। न ईमेल, न कॉन्टैक्ट, न फ़ाइलें, और ऐसा कुछ भी नहीं जिससे आपकी लिस्ट बदल सके।</p>
+              <p>नाम के बगल में “unverified” लिखा हो सकता है। Microsoft यह तब लिखता है जब ऐप बनाने वाला उसके पार्टनर कंपनियों वाले प्रोग्राम में शामिल नहीं होता।</p>
+            </details>
+            <details data-lavoro>
+              <summary>ऑफ़िस या स्कूल का अकाउंट: आम तौर पर एक अनुमति और चाहिए</summary>
+              <p>वहां फ़ैसला अकाउंट संभालने वाले का होता है, और आम तौर पर उसे सबके लिए एक बार अनुमति देनी होती है। अगर साइन इन करते समय रोक दिया जाए, तो यह मैसेज भेजें।</p>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="अकाउंट संभालने वाले के लिए मैसेज" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>मैसेज कॉपी करें</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="पढ़ी गई लिस्ट" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>रोकें</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">ये रहीं आपकी लिस्ट।</h2>
+          <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>{{app}} में देखें</button></p>{{/registrati}}
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Microsoft से साइन इन करें</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>किन कामों के अटैचमेंट To Do में ही रह गए हैं</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. कौन-सी ले जानी हैं</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. कहां ले जानी हैं</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>सब कुछ अपनी जगह पर</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>या Google Sheets</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>कैलेंडर</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Tasks</b><small>स्टेप के साथ</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>रिमाइंडर</b><small>Apple वाला</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
+              <p>लिस्ट, स्टेप, आखिरी तारीख, रिमाइंडर, दोहराव और नोट, सब अपनी-अपनी जगह पहुंच जाते हैं, आपके कंप्यूटर और फ़ोन पर। {{app}} ब्राउज़र में खुलता है: {{#gratis}}मुफ़्त {{/gratis}}अकाउंट बनाएं या अपने अकाउंट से साइन इन करें, देखें कि क्या-क्या आ रहा है और कन्फ़र्म करें।</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>लिस्ट {{app}} में ले जाएं</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Microsoft से साइन इन करें</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>zip डाउनलोड करें</button>
+              <p class="piccolo tenue" data-solo-vere>लिस्ट इसी ब्राउज़र के अंदर {{app}} तक जाती हैं, उससे बाहर नहीं निकलतीं। अगर आप उन्हें वहां न जोड़ें, तो दो घंटे बाद {{app}} जब पहली बार खुलेगा, उन्हें डिलीट कर देगा। कन्फ़र्म करने पर नोट आपके {{app}} अकाउंट में सेव हो जाते हैं।</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>एक फ़ाइल, जिसमें हर लाइन में एक काम है: आखिरी तारीख और रिमाइंडर असली तारीखें हैं, और फ़िल्टर पहले से लगे हैं। दूसरी शीट में आपकी लिस्ट हैं। यह Google Sheets, LibreOffice और Numbers में भी खुलती है।</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Excel के लिए डाउनलोड करें (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>आखिरी तारीख या रिमाइंडर वाला हर बाकी काम एक इवेंट बन जाता है, और जो काम दोहराए जाते हैं, वे वहां भी दोहराए जाते रहेंगे। नोट, स्टेप और लिंक विवरण में मिलेंगे।</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">कैलेंडर डाउनलोड करें (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google Calendar</b> यह फ़ाइल सिर्फ़ कंप्यूटर पर पढ़ता है: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=hi" rel="noopener">तरीका, Google के हेल्प पेज पर</a>।</li>
+                <li><b>Apple Calendar:</b> डाउनलोड की हुई फ़ाइल खोलें और चुनें कि उसे किस कैलेंडर में डालना है।</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/en-us/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">तरीका, Microsoft के हेल्प पेज पर (अंग्रेज़ी में)</a>।</li>
+              </ul>
+              <p class="piccolo tenue">इनके लिए एक अलग नया कैलेंडर बना लेना अच्छा रहेगा: मन बदले, तो उसे डिलीट करें और आपका कैलेंडर जैसा था वैसा ही रहेगा।</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>लिस्ट, काम, स्टेप, नोट, आखिरी तारीख और टिक, सब पहुंच जाते हैं। Google Tasks दिन तो रखता है, पर समय नहीं, और दोहराव फिर से हाथ से लगाना होता है: समय और दोहराव नोट में लिखे मिलेंगे।</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Google से साइन इन करें और लिस्ट ले जाएं</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Microsoft से साइन इन करें</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Google में पहुंचाए गए काम" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>रोकें</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Google Tasks खोलें</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>लिस्ट आपके ब्राउज़र से सीधे Google को जाती हैं, हमसे होकर नहीं। अगर उसी नाम की लिस्ट वहां पहले से है, तो उसे छेड़ा नहीं जाता: नई का नाम “… (To Do)” होता है।</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>Apple का रिमाइंडर ऐप कोई फ़ाइल नहीं खोलता, इसलिए यहां कॉपी-पेस्ट करना होगा, एक-एक लिस्ट करके।</p>
+              <p class="lettore-avviso">यह तरीका Mac पर, macOS 27 या उससे नए पर चलता है। iPhone पर और पुराने सिस्टम में सारी लाइनें एक ही रिमाइंडर में रह जाती हैं।</p>
+              <ol class="trasloco-passi">
+                <li>रिमाइंडर ऐप में उसी नाम की लिस्ट बनाएं और उसमें एक नया रिमाइंडर शुरू करें।</li>
+                <li>नीचे उस लिस्ट के बगल में “कॉपी करें” दबाएं।</li>
+                <li>रिमाइंडर ऐप में लौटें और नए रिमाइंडर में पेस्ट करें: हर लाइन एक रिमाइंडर बन जाएगी।</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>आखिरी तारीख, समय और दोहराव टाइटल के बगल में लिखे रहते हैं, और नोट साथ नहीं आते। अगर ऐसी तारीखें चाहिए जो याद दिलाएं, तो Apple Calendar वाली फ़ाइल उन्हें एक साथ ले आती है।</p>
+              <p class="piccolo tenue">Microsoft का भी एक तरीका है: iPhone में अपना अकाउंट जोड़ें और काम रिमाइंडर ऐप में दिखने लगेंगे। पर वे Microsoft अकाउंट में ही रहते हैं: To Do बंद होने के बाद भी उन्हें रखना हो, तो अपनी किसी लिस्ट में डाल लें। <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Microsoft की गाइड (अंग्रेज़ी में)</a></p>
+            </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>फ़ाइल एक कॉपी है और अपडेट नहीं होती। आगे भी काम पूरे होने पर निशान लगाना चाहें, तो देखें कि आपकी लिस्ट {{app}} में कैसी दिखती हैं।</p>
+              <button type="button" class="secondario" data-guarda>{{app}} में देखें</button>
+            </div>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>क्या ये किसी के साथ शेयर थीं?</h3>
+            <p>ये शेयर की हुई थीं: <b data-condivise-nomi></b>। कोई भी फ़ाइल लोगों को साथ नहीं ले जा सकती: हर कोई अपनी कॉपी ले, फिर नई जगह पर दोबारा शेयर करें। जो लोग आपके साथ इन्हें इस्तेमाल करते थे, उन्हें यह मैसेज भेजें।</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="उन लोगों के लिए मैसेज जिनके साथ लिस्ट शेयर थीं" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>मैसेज कॉपी करें</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>भेजें</button>
+            </div>
+            {{#registrati}}<p>अगर आप अपनी लिस्ट {{app}} में ले आएं, तो बाकी लोगों को शुरू से कुछ नहीं करना: हर शेयर की हुई लिस्ट का एक लिंक बनाएं, और जिसे वह मिले, वह बिना अकाउंट के चीज़ें देख, टिक और जोड़ सकता है।</p>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>एक पूरी कॉपी भी रख लें</h3>
+            <p>आपकी सारी लिस्ट, और हर काम के बारे में वह सब जो Microsoft देता है, पूरे हुए काम भी, और वे अटैचमेंट जिन्हें Microsoft ने पढ़ने दिया। बस एक क्लिक लगता है, और साल भर बाद शायद काम आ जाए।</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>पूरी कॉपी (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>स्प्रेडशीट (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>टेक्स्ट (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>किसी और अकाउंट से फिर शुरू करें</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">क्या पहुंचता है, और कहां</h2>
+        <p>हर ऐप अलग-अलग चीज़ें संभालकर रखता है। देखें कि आपके कामों की कौन-सी बात कहां पहुंचती है।</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">क्या</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">कैलेंडर</th>{{#google}}<th scope="col">Google Tasks</th>{{/google}}<th scope="col">Apple रिमाइंडर</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">लिस्ट</th><td class="si">हां</td><td>एक कॉलम में</td><td>विवरण में</td>{{#google}}<td class="si">हां</td>{{/google}}<td>एक-एक करके</td></tr>
+            <tr><th scope="row">आखिरी तारीख</th><td class="si">हां</td><td class="si">हां</td><td class="si">हां</td>{{#google}}<td>दिन, समय नहीं</td>{{/google}}<td>टाइटल में लिखी</td></tr>
+            <tr><th scope="row">समय वाला रिमाइंडर</th><td class="si">हां</td><td>तारीख और समय</td><td class="si">हां, सही समय पर</td>{{#google}}<td>नोट में लिखा</td>{{/google}}<td>टाइटल में लिखा</td></tr>
+            <tr><th scope="row">दोहराव</th><td class="si">हां</td><td>शब्दों में लिखा</td><td class="si">हां</td>{{#google}}<td>नोट में लिखा</td>{{/google}}<td>टाइटल में लिखा</td></tr>
+            <tr><th scope="row">स्टेप</th><td class="si">हां, टिक के साथ</td><td>एक कॉलम में</td><td>विवरण में</td>{{#google}}<td class="si">हां, टिक के साथ</td>{{/google}}<td>अलग-अलग लाइनों में</td></tr>
+            <tr><th scope="row">नोट</th><td class="si">हां</td><td class="si">हां</td><td>विवरण में</td>{{#google}}<td class="si">हां</td>{{/google}}<td class="no">नहीं</td></tr>
+            <tr><th scope="row">ज़रूरी</th><td class="si">हां</td><td class="si">हां</td><td>विवरण में</td>{{#google}}<td>नोट में लिखा</td>{{/google}}<td>टाइटल में लिखा</td></tr>
+            <tr><th scope="row">बिना तारीख वाले काम</th><td class="si">हां</td><td class="si">हां</td><td class="no">नहीं</td>{{#google}}<td class="si">हां</td>{{/google}}<td class="si">हां</td></tr>
+            <tr><th scope="row">पूरे हुए काम</th><td class="si">हां</td><td class="si">हां</td><td class="no">नहीं</td>{{#google}}<td class="si">हां</td>{{/google}}<td class="no">नहीं</td></tr>
+            <tr><th scope="row">अटैचमेंट</th><td>सिर्फ़ अगर Microsoft दे</td><td>सिर्फ़ लिखा रहता है कि हैं</td><td>सिर्फ़ लिखा रहता है कि हैं</td>{{#google}}<td>सिर्फ़ लिखा रहता है कि हैं</td>{{/google}}<td class="no">नहीं</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">“My Day”, लिस्ट के ग्रुप, आपका बनाया क्रम और जिसे काम सौंपा गया उसका नाम, ये कहीं नहीं जाते: Microsoft इन्हें किसी ऐप को नहीं देता।</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">कामों के लिए नई जगह चाहिए?</h2>
+      <p>{{app}} इसी साइट का {{#gratis}}मुफ़्त {{/gratis}}ऐप है: लिस्ट और आखिरी तारीख, डेस्कटॉप पर स्टिकी नोट, बोलचाल की भाषा में लिखे रिमाइंडर। कंप्यूटर पर यह इंटरनेट के बिना भी चलता है, और ब्राउज़र और फ़ोन पर भी इस्तेमाल हो सकता है।</p>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">अक्सर पूछे जाने वाले सवाल</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>क्या मेरी लिस्ट आपके सर्वर से होकर जाती हैं?</summary>
+          <div class="risposta">
+            <p>उन्हें पढ़ने और फ़ाइलें बनाने के लिए, नहीं। आपका ब्राउज़र उन्हें सीधे Microsoft से मांगता है और सारा काम यहीं करता है। पेज का कोड सिर्फ़ <code>login.microsoftonline.com</code> और <code>graph.microsoft.com</code> से{{#google}}, और Google Tasks चुनने पर <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code> से{{/google}} कनेक्ट हो सकता है: यह पेज का <code>connect-src</code> नियम है, और ब्राउज़र इसे लागू करवाता है। कोड सबके लिए खुला है: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">GitHub पर पढ़ें</a>।</p>
+            <p>{{app}} चुनने पर, कन्फ़र्म करते ही लिस्ट आपके अकाउंट में चली जाती हैं, वैसे ही जैसे वहां लिखा कोई भी नोट।</p>
+            <p>यह खुद देखें: F12 दबाएं, नेटवर्क वाला टैब खोलें और जब पेज आपकी लिस्ट पढ़े, तब रिक्वेस्ट देखते रहें।</p>
+          </div>
+        </details>
+        <details>
+          <summary>पेज मेरे अकाउंट के साथ क्या-क्या कर सकता है?</summary>
+          <div class="risposta"><p>सिर्फ़ आपके To Do के काम पढ़ सकता है: उन्हें बदल या डिलीट नहीं कर सकता, और उसे आपका मेलबॉक्स, कॉन्टैक्ट या फ़ाइलें नहीं दिखतीं। ईमेल में से उसे सिर्फ़ वे मैसेज दिखते हैं जिन पर आपने फ़्लैग लगाया है, जैसे To Do उन्हें दिखाता है। यह एक्सेस पढ़ना पूरा होने तक इसी टैब में रहता है, फिर मिटा दिया जाता है। अनुमति जब चाहें अपने Microsoft अकाउंट से हटाएं: निजी अकाउंट के लिए <code>microsoft.com/consent</code> पर, ऑफ़िस या स्कूल के अकाउंट के लिए <code>myapps.microsoft.com</code> पर।</p></div>
+        </details>
+        <details>
+          <summary>क्या कामों की कोई सीमा है?</summary>
+          <div class="risposta"><p>पढ़ने और डाउनलोड करने के लिए नहीं, और पैसे भी नहीं लगते। कई हज़ार काम हों, तो पढ़ने में कुछ मिनट लगते हैं, क्योंकि Microsoft उन्हें थोड़ा-थोड़ा करके देता है: पेज खुला रखें। {{app}} एक बार में 20,000 तक काम लेता है: उससे ज़्यादा हों, तो पहले कुछ लिस्ट चुनें और बाकी बाद में।</p></div>
+        </details>
+        <details>
+          <summary>कुछ अटैचमेंट नहीं आए।</summary>
+          <div class="risposta"><p>निजी अकाउंट के अटैचमेंट Microsoft फ़िलहाल इस पेज को नहीं देता, उनके नाम भी नहीं (27 दिसंबर 2026 को जांचा गया), जबकि उसके अपने डॉक्यूमेंटेशन में लिखा है कि सिर्फ़ पढ़ने की अनुमति काफ़ी है। ऑफ़िस या स्कूल के अकाउंट में पेज उन्हें लाने की कोशिश करता है। जब Microsoft मना कर दे, तो यहां दिखता है कि किन कामों में अटैचमेंट हैं: उन्हें To Do में खोलें और 30 जून 2027 से पहले डाउनलोड कर लें। 25 MB से बड़े अटैचमेंट और कुल 1 GB के बाद वाले भी वहीं रह जाते हैं।</p></div>
+        </details>
+        <details>
+          <summary>क्या यह फ़ोन पर चलता है?</summary>
+          <div class="risposta"><p>हां, किसी भी नए ब्राउज़र में। Google Calendar के लिए कंप्यूटर चाहिए, क्योंकि Google फ़ोन पर फ़ाइल इंपोर्ट नहीं करता।</p></div>
+        </details>
+        <details>
+          <summary>क्या Microsoft खुद एक्सपोर्ट का कोई तरीका नहीं देगा?</summary>
+          <div class="risposta"><p>उसने 30 जून 2027 से पहले एक तरीका देने का वादा किया है, पर यह नहीं बताया कि कब और किस फ़ॉर्मैट में। चाहें तो उसका इंतज़ार करें: यह पेज उनके लिए है जिन्हें अपनी लिस्ट अभी चाहिए, या सीधे किसी और ऐप में ले जानी हैं।</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "hi-IN",
+    "entro": "Microsoft में साइन इन हो रहा है…",
+    "leggo": "आपकी लिस्ट पढ़ी जा रही हैं: {liste} में से {fatte}",
+    "aspetto": "Microsoft थोड़ा रुकने को कह रहा है: {n} सेकंड में काम अपने-आप फिर शुरू होगा।",
+    "attivita": "{n} काम",
+    "attivitaUno": "1 काम",
+    "allegati": "{n} अटैचमेंट",
+    "allegatiUno": "1 अटैचमेंट",
+    "liste": "{n} लिस्ट",
+    "listeUno": "1 लिस्ट",
+    "saltati": "{n} अटैचमेंट Microsoft पर ही रह गए (बहुत बड़े थे या पढ़े नहीं जा सके)।",
+    "saltatiUno": "1 अटैचमेंट Microsoft पर ही रह गया (बहुत बड़ा था या पढ़ा नहीं जा सका)।",
+    "negati": "Microsoft ने {n} कामों के अटैचमेंट नहीं दिए, उनके नाम भी नहीं। वे अब भी To Do में हैं: 30 जून 2027 से पहले उन्हें वहां से डाउनलोड कर लें।",
+    "negatiUno": "Microsoft ने 1 काम के अटैचमेंट नहीं दिए, उनके नाम भी नहीं। वे अब भी To Do में हैं: 30 जून 2027 से पहले उन्हें वहां से डाउनलोड कर लें।",
+    "doveRimasti": "इनकी लिस्ट नीचे है, और Excel फ़ाइल में एक अलग शीट पर भी।",
+    "mancate": "Microsoft ने ये लिस्ट पढ़ने नहीं दीं, इसलिए ये यहां नहीं हैं: {liste}।",
+    "corte": "{n} बहुत लंबे नोट छोटे करके आ रहे हैं: पूरी कॉपी में वे पूरे हैं।",
+    "corteUno": "1 बहुत लंबा नोट छोटा करके आ रहा है: पूरी कॉपी में वह पूरा है।",
+    "annullato": "पढ़ना रोक दिया गया। जब चाहें फिर शुरू करें।",
+    "sonoFinte": "ये नमूने की लिस्ट हैं, आपकी नहीं। इनकी फ़ाइलें डाउनलोड करके खोली जा सकती हैं।", "titoloFinte": "आपकी लिस्ट कुछ ऐसी दिखेंगी।", "scaricato": "डाउनलोड हो गया: {nome}। यह इस डिवाइस के डाउनलोड में मिलेगा।", "tuttoFatto": "चुनी हुई लिस्ट में कोई काम बाकी नहीं है: दूसरी लिस्ट चुनें, या पूरे हुए कामों पर भी टिक करें।",
+    "vista": "{{app}} में ये ऐसी दिखती हैं",
+    "vistaTutte": "सभी लिस्ट",
+    "vistaProva": "किसी एक पर निशान लगाकर देखें: यह सिर्फ़ झलक है, कुछ नहीं बदलता।",
+    "vistaParti": {"ritardo": "तारीख निकल गई", "oggi": "आज", "prossimi": "अगले 7 दिन", "dopo": "इसके बाद", "senza": "बिना तारीख"},
+    "condivisa": "शेयर की हुई",
+    "daFareFatte": "{a} बाकी, {b} पूरे",
+    "fatteAnche": "पूरे हुए काम भी ले जाएं ({n})",
+    "tutte": "सब चुनें",
+    "nessuna": "सब हटाएं",
+    "porti": "साथ जा रहा है: {liste}, {attivita}।",
+    "sceltaVuota": "कम से कम एक लिस्ट चुनें।",
+    "copia": "कॉपी करें",
+    "copiato": "कॉपी हो गया",
+    "nonCopiato": "कॉपी नहीं हुआ: टेक्स्ट चुनें और कॉपी करें",
+    "icsNiente": "चुने हुए किसी भी काम में आखिरी तारीख या रिमाइंडर नहीं है: कैलेंडर में कुछ नहीं पहुंचेगा।",
+    "icsSenza": "{n} कामों में तारीख नहीं है और वे कैलेंडर में नहीं जाते: उन्हें Excel में भी ले लें।",
+    "icsSenzaUno": "1 काम में तारीख नहीं है और वह कैलेंडर में नहीं जाता: उसे Excel में भी ले लें।",
+    "parte": "{tot} में से भाग {n}",
+    "troppe": "लिस्ट इतनी ज़्यादा हैं कि इस तरह नहीं जा सकतीं। zip डाउनलोड करें: {{app}} में “अपने नोट यहां लाएं” चुनें, फिर Microsoft To Do।",
+    "conAllegati": "अटैचमेंट सिर्फ़ zip के साथ जाते हैं: उसे डाउनलोड करें, और {{app}} में “अपने नोट यहां लाएं” चुनें, फिर Microsoft To Do।",
+    "nonPassa": "आपकी लिस्ट अपने-आप नहीं पहुंच पाईं। zip डाउनलोड करें: {{app}} में “अपने नोट यहां लाएं” चुनें, फिर Microsoft To Do।",
+    "googleTasto": "Google से साइन इन करें और लिस्ट ले जाएं",
+    "googleTastoRiprendi": "फिर शुरू करें",
+    "googleFinestra": "Google की विंडो खुल गई है: अकाउंट चुनें और काम बनाने की अनुमति दें।",
+    "googleAvanti": "Google Tasks में जा रहे हैं: {tot} में से {fatte}। पेज खुला रखें।",
+    "googleFatto": "हो गया: Google Tasks में {liste}, कुल {tot} चीज़ें।",
+    "googleFermo": "रुक गया।",
+    "googleRiprendi": "{tot} में से {fatte} पहुंच चुके हैं: फिर शुरू करने पर काम वहीं से आगे बढ़ेगा, कुछ दोबारा नहीं जाएगा। यह पेज खुला रखें: इसे रीलोड करने पर सब शुरू से होगा।",
+    "permessoDato": "अनुमति मिल गई: अब आपके संगठन के लोग साइन इन करके अपनी लिस्ट साथ ले जा सकते हैं।",
+    "messaggio": "नमस्ते! Microsoft To Do 30 जून 2027 को बंद हो रहा है, और हमारी ये लिस्ट शेयर की हुई हैं: {liste}। इस मुफ़्त पेज से अपनी कॉपी ले लें, फिर तय कर लेंगे कि आगे कहां चलाना है: {pagina}",
+    "messaggioAdmin": "नमस्ते, Microsoft To Do 30 जून 2027 को बंद हो रहा है और उससे पहले मुझे अपनी लिस्ट वहां से निकालनी हैं। {{app}} का टूल सिर्फ़ एक अनुमति मांगता है, Tasks.Read: वह साइन इन करने वाले के काम पढ़ता है और कुछ नहीं बदलता। हमारे अकाउंट के लिए एडमिन को इसे मंज़ूर करना होगा, यहां: {permesso}\n\nटूल और उसकी जानकारी: {pagina}",
+    "errori": {
+      "rifiutato": "साइन इन की अनुमति नहीं दी गई: आपकी लिस्ट नहीं पढ़ी गईं। अगर आपने अकाउंट संभालने वाले से अनुमति मांगी है, तो वह मिलने के बाद फिर से साइन इन करें।",
+      "amministratore": "ऑफ़िस या स्कूल का यह अकाउंट अपने संभालने वाले की अनुमति के बिना लिस्ट पढ़ने नहीं देता। उन्हें भेजने के लिए मैसेज ठीक ऊपर तैयार है।",
+      "permessoNegato": "संगठन के लिए अनुमति नहीं दी गई।",
+      "accesso": "Microsoft से साइन इन नहीं हुआ या उसका समय खत्म हो गया। फिर कोशिश करें।",
+      "casella": "इस Microsoft अकाउंट में पढ़ने के लिए To Do की कोई लिस्ट नहीं है। अगर To Do किसी और अकाउंट से चलता है, तो उससे साइन इन करें।",
+      "rete": "Microsoft से कनेक्ट नहीं हो पा रहा। इंटरनेट कनेक्शन देखें और फिर कोशिश करें।",
+      "server": "Microsoft से ठीक जवाब नहीं मिल रहा। कुछ मिनट बाद फिर कोशिश करें।",
+      "richiesta": "Microsoft को यह रिक्वेस्ट समझ नहीं आया। कुछ मिनट बाद फिर कोशिश करें।",
+      "memoria": "ब्राउज़र पेज को साइन इन याद नहीं रखने दे रहा (शायद यह ऐसी प्राइवेट विंडो है जो डेटा रोकती है)। सामान्य विंडो में फिर कोशिश करें।",
+      "troppo": "इस ब्राउज़र के लिए zip बहुत बड़ी है। स्प्रेडशीट और टेक्स्ट डाउनलोड करें, या कंप्यूटर से फिर कोशिश करें।",
+      "finestra": "ब्राउज़र ने Google की विंडो रोक दी। इस साइट के लिए पॉप-अप की अनुमति दें और फिर कोशिश करें।",
+      "rifiutatoGoogle": "Google से अनुमति नहीं मिली: कुछ नया नहीं बनाया गया।",
+      "permessoGoogle": "काम बनाने की अनुमति नहीं मिली: फिर कोशिश करें और Google की विंडो में उस अनुमति पर टिक लगा रहने दें।",
+      "accessoGoogle": "Google से साइन इन नहीं हुआ या उसका समय खत्म हो गया।",
+      "quotaGoogle": "Google आज इस टूल से और काम नहीं ले रहा। कल फिर कोशिश करें; तब तक Excel और कैलेंडर चलते रहेंगे।",
+      "google": "Google से ठीक जवाब नहीं मिल रहा। कुछ मिनट बाद फिर कोशिश करें।"
+    },
+    "separatore": ",",
+    "colonne": ["लिस्ट", "काम", "स्थिति", "ज़रूरी", "आखिरी तारीख", "रिमाइंडर", "दोहराव", "स्टेप", "नोट", "कैटेगरी", "कब बना", "कब पूरा हुआ", "लिंक", "अटैचमेंट"],
+    "colonneListe": ["लिस्ट", "बाकी", "पूरे", "शेयर"],
+    "foglioAttivita": "काम",
+    "foglioListe": "लिस्ट",
+    "foglioRimasti": "To Do में रह गए अटैचमेंट",
+    "condivisaDaTe": "आपने शेयर की",
+    "condivisaDaAltri": "आपके साथ शेयर की गई",
+    "stati": { "notStarted": "बाकी", "inProgress": "चल रहा है", "completed": "पूरा", "waitingOnOthers": "इंतज़ार में", "deferred": "बाद के लिए" },
+    "si": "हां",
+    "ripete": { "daily": ["हर दिन", "हर {n} दिन में"], "weekly": ["हर हफ़्ते", "हर {n} हफ़्ते में"], "absoluteMonthly": ["हर महीने", "हर {n} महीने में"], "relativeMonthly": ["हर महीने", "हर {n} महीने में"], "absoluteYearly": ["हर साल", "हर {n} साल में"], "relativeYearly": ["हर साल", "हर {n} साल में"] },
+    "giorni": { "monday": "सोम", "tuesday": "मंगल", "wednesday": "बुध", "thursday": "गुरु", "friday": "शुक्र", "saturday": "शनि", "sunday": "रवि" },
+    "posti": { "first": "पहला", "second": "दूसरा", "third": "तीसरा", "fourth": "चौथा", "last": "आखिरी" },
+    "senzaNome": "बिना नाम की लिस्ट",
+    "senzaTitolo": "बिना टाइटल का काम",
+    "vuota": "खाली लिस्ट",
+    "scadenza": "आखिरी तारीख",
+    "promemoria": "रिमाइंडर",
+    "siRipete": "दोहराव",
+    "importante": "ज़रूरी",
+    "allegatiRimasti": "अटैचमेंट, पूरी कॉपी में:",
+    "allegatoIgnoto": "To Do में रह गया अटैचमेंट (Microsoft इसका नाम नहीं देता)",
+    "rimasto": "To Do में ही है",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "microsoft-to-do-lists",
+    "nomeCsv": "lists.csv",
+    "nomeMd": "lists.md",
+    "esempio": [
+      { "nome": "घर", "condivisa": true, "attivita": [
+        { "titolo": "घर का सामान", "tra": 1, "ora": "18:00", "passi": ["आटा", "दूध", "चाय पत्ती"], "importante": true },
+        { "titolo": "किराया देना", "tra": 5, "ogni": "absoluteMonthly", "nota": "जॉइंट अकाउंट से ट्रांसफ़र करना है।" },
+        { "titolo": "कूड़ा बाहर रखना", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "प्लंबर को फ़ोन करना", "fatta": true }
+      ] },
+      { "nome": "ऑफ़िस", "attivita": [
+        { "titolo": "मीटिंग की तैयारी", "tra": 3, "ora": "09:00", "passi": ["इस महीने के आंकड़े", "मीटिंग का एजेंडा"] },
+        { "titolo": "प्रिया को जवाब देना" }
+      ] },
+      { "nome": "पढ़ने वाली किताबें", "attivita": [
+        { "titolo": "गोदान" },
+        { "titolo": "राग दरबारी" }
+      ] }
+    ]
+  }</script>
+</main>

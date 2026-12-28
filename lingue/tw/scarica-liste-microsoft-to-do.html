@@ -1,0 +1,347 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">免費工具</span>
+      <h1>把 Microsoft To Do 清單搬到你想要的地方。</h1>
+      <p>搬到 Excel、行事曆、{{#google}}Google Tasks、{{/google}}Apple 提醒事項或 {{app}}。免費，什麼都不用裝。</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft 已經宣布</a>，To Do 的 App 將在 2027 年 6 月 30 日停用。</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="帶走你的清單">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">用你平常用 To Do 的帳戶登入</p>
+          <p class="tenue">會打開 Microsoft 的頁面：你同意之後，就會自動回到這裡。</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>使用 Microsoft 登入</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> 試著把附件也一起帶走（個人 Microsoft 帳戶的附件，目前 Microsoft 不給）</label>
+          <button type="button" class="trasloco-testo" data-esempio>先用範例清單看看怎麼運作</button>
+          <p class="lettore-garanzia"><b>清單直接從 Microsoft 到你的瀏覽器。</b>頁面只向 Microsoft 要一項權限，就是讀取你的工作，其他都在這裡處理：不經過我們的伺服器。<a href="#controlla">怎麼查證</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Microsoft 會問你什麼</summary>
+              <p>App 的名稱 {{app}}，還有一項權限：讀取你的工作。不碰郵件、連絡人或檔案，也不會更改你的清單。</p>
+              <p>名稱旁邊可能會寫「未驗證」。只要做這個 App 的人沒有加入 Microsoft 的企業合作夥伴計畫，Microsoft 就會加上這幾個字。</p>
+            </details>
+            <details data-lavoro>
+              <summary>公司或學校帳戶：通常還需要一項許可</summary>
+              <p>這種帳戶由管理員決定，通常要由管理員替所有人許可一次。如果登入時被擋下來，就把這段訊息傳給管理員。</p>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="給帳戶管理員的訊息" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>複製訊息</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="已讀取的清單" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>停止</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">這是你的清單。</h2>
+          <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>在 {{app}} 裡查看</button></p>{{/registrati}}
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>使用 Microsoft 登入</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>哪些工作還有附件留在 To Do</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. 要搬哪些</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. 搬到哪裡</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>全都放對位置</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>或 Google 試算表</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>行事曆</b><small>Google、Apple、Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Tasks</b><small>包含步驟</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>提醒事項</b><small>Apple 的 App</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
+              <p>清單、步驟、截止日、提醒、重複和備註，都會放到對的位置，電腦和手機上都看得到。{{app}} 會在瀏覽器裡打開：{{#gratis}}免費{{/gratis}}建立帳號，或登入你的帳號，看看會搬進來什麼，再確認。</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>把清單搬到 {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>使用 Microsoft 登入</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>下載 zip 檔</button>
+              <p class="piccolo tenue" data-solo-vere>清單只在這個瀏覽器裡交給 {{app}}，不會傳出去。如果你沒有搬進去，兩小時後第一次打開 {{app}} 時就會刪除。你確認之後，筆記才會存到你的 {{app}} 帳號。</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>一個檔案，每項工作一列：截止日和提醒都是真的日期格式，篩選也已經開好。第二張工作表是清單。用 Google 試算表、LibreOffice 和 Numbers 也打得開。</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">下載 Excel 檔 (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>還沒完成、有截止日或提醒的工作，都會變成行程；會重複的，之後也照樣重複。備註、步驟和連結都在說明裡。</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">下載行事曆檔 (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google 日曆</b>只能用電腦匯入檔案：<a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=zh-TW" rel="noopener">做法請看 Google 的說明</a>。</li>
+                <li><b>Apple 行事曆：</b>打開下載的檔案，再選要放進哪個行事曆。</li>
+                <li><b>Outlook：</b><a class="collegamento" href="https://support.microsoft.com/zh-tw/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">做法請看 Microsoft 的說明</a>。</li>
+              </ul>
+              <p class="piccolo tenue">建議另外開一個新的行事曆來放：如果改變主意，刪掉它就好，你原本的行事曆完全不變。</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>清單、工作、步驟、備註、截止日和打勾狀態都會過來。Google Tasks 只保留日期，不保留時間，重複也要自己重新設定：時間和重複方式都寫在備註裡。</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>使用 Google 登入，把清單搬過去</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>使用 Microsoft 登入</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="已搬到 Google 的工作" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>停止</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>打開 Google Tasks</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>清單直接從你的瀏覽器到 Google，不經過我們。如果你已經有同名的清單，不會動到它：新的清單會叫做「… (To Do)」。</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>「提醒事項」不能匯入任何檔案，所以這裡要複製貼上，一次一份清單。</p>
+              <p class="lettore-avviso">這個做法適用於 macOS 27 以上的 Mac。在 iPhone 或更舊的系統上，所有行都會擠在同一則提醒裡。</p>
+              <ol class="trasloco-passi">
+                <li>在「提醒事項」裡建立一個同名的列表，再在裡面新增一則提醒。</li>
+                <li>在下面按清單旁邊的「複製」。</li>
+                <li>回到「提醒事項」，在新的提醒裡貼上，每一行就會變成一則提醒。</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>截止日、時間和重複方式會寫在標題旁邊，備註不會過去。如果你需要會通知的日期，用 Apple 行事曆的檔案可以一次全部帶過去。</p>
+              <p class="piccolo tenue">Microsoft 也有自己的方法：把帳戶連到 iPhone，工作就會出現在「提醒事項」裡。不過它們還是在 Microsoft 帳戶裡：想在停用後留著，就要移到你自己的列表。<a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Microsoft 的說明（英文）</a></p>
+            </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>檔案只是副本，不會更新。如果想繼續勾選待辦，看看你的清單在 {{app}} 裡的樣子。</p>
+              <button type="button" class="secondario" data-guarda>在 {{app}} 裡查看</button>
+            </div>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>有跟別人共用嗎？</h3>
+            <p>這些是共用的：<b data-condivise-nomi></b>。不管用哪種檔案，都沒辦法把人一起帶過去：每個人各自帶走自己的一份，再到新的地方重新共用。把這段訊息傳給一起用的人吧。</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="給一起共用清單的人的訊息" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>複製訊息</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>傳送</button>
+            </div>
+            {{#registrati}}<p>如果你把清單搬到 {{app}}，就不用每個人都重來一次：每份共用清單建立一個連結，收到的人看得到項目，可以打勾、新增，不用帳號。</p>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>也留一份完整的副本</h3>
+            <p>所有清單，加上 Microsoft 提供的每項工作的全部資料，包括已完成的工作，以及 Microsoft 讓我們讀取的附件。只要點一下，一年後你可能會慶幸有留。</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>完整副本 (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>表格 (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>純文字 (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>換一個帳戶重新開始</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">什麼會過去，會放到哪裡</h2>
+        <p>每個程式能存的東西不一樣。下面是你的工作在各個程式裡會留下什麼。</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">項目</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">行事曆</th>{{#google}}<th scope="col">Google Tasks</th>{{/google}}<th scope="col">Apple 提醒事項</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">清單</th><td class="si">有</td><td>在一欄裡</td><td>在說明裡</td>{{#google}}<td class="si">有</td>{{/google}}<td>一次一份</td></tr>
+            <tr><th scope="row">截止日</th><td class="si">有</td><td class="si">有</td><td class="si">有</td>{{#google}}<td>只有日期，沒有時間</td>{{/google}}<td>寫在標題裡</td></tr>
+            <tr><th scope="row">有時間的提醒</th><td class="si">有</td><td>日期和時間</td><td class="si">有，時間也對</td>{{#google}}<td>寫在備註裡</td>{{/google}}<td>寫在標題裡</td></tr>
+            <tr><th scope="row">重複</th><td class="si">有</td><td>用文字寫出</td><td class="si">有</td>{{#google}}<td>寫在備註裡</td>{{/google}}<td>寫在標題裡</td></tr>
+            <tr><th scope="row">步驟</th><td class="si">有，打勾也在</td><td>在一欄裡</td><td>在說明裡</td>{{#google}}<td class="si">有，打勾也在</td>{{/google}}<td>各自一行</td></tr>
+            <tr><th scope="row">備註</th><td class="si">有</td><td class="si">有</td><td>在說明裡</td>{{#google}}<td class="si">有</td>{{/google}}<td class="no">沒有</td></tr>
+            <tr><th scope="row">重要</th><td class="si">有</td><td class="si">有</td><td>在說明裡</td>{{#google}}<td>寫在備註裡</td>{{/google}}<td>寫在標題裡</td></tr>
+            <tr><th scope="row">沒有日期的工作</th><td class="si">有</td><td class="si">有</td><td class="no">沒有</td>{{#google}}<td class="si">有</td>{{/google}}<td class="si">有</td></tr>
+            <tr><th scope="row">已完成的工作</th><td class="si">有</td><td class="si">有</td><td class="no">沒有</td>{{#google}}<td class="si">有</td>{{/google}}<td class="no">沒有</td></tr>
+            <tr><th scope="row">附件</th><td>Microsoft 有給才有</td><td>只有註記</td><td>只有註記</td>{{#google}}<td>只有註記</td>{{/google}}<td class="no">沒有</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">「我的一天」、清單群組、手動排的順序，以及工作指派給誰，不管搬到哪裡都帶不走：Microsoft 不提供給任何 App。</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">如果你在找新的待辦程式</h2>
+      <p>{{app}} 就是這個網站的{{#gratis}}免費{{/gratis}}程式：有清單和截止日、桌面便利貼，提醒用平常的話寫就行。在電腦上沒有網路也能用，也可以用瀏覽器和手機打開。</p>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">常見問題</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>我的清單會經過你們的伺服器嗎？</summary>
+          <div class="risposta">
+            <p>讀取清單和準備檔案時都不會。瀏覽器直接向 Microsoft 要資料，然後就在這裡處理。頁面的程式碼只能連到 <code>login.microsoftonline.com</code> 和 <code>graph.microsoft.com</code>{{#google}}，選了 Google Tasks 的話，還有 <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code>{{/google}}：這是頁面的 <code>connect-src</code> 規則，由瀏覽器強制執行。程式碼是公開的：<a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">到 GitHub 看</a>。</p>
+            <p>如果你選 {{app}}，清單會在你確認之後存進你的帳號，就跟你在那裡寫的其他筆記一樣。</p>
+            <p>你可以自己查證：按 F12，打開「網路」分頁，在頁面讀取清單時看看有哪些要求。</p>
+          </div>
+        </details>
+        <details>
+          <summary>這個頁面能對我的帳戶做什麼？</summary>
+          <div class="risposta"><p>只能讀取 To Do 的工作：不能修改或刪除，也看不到郵件、連絡人或檔案。至於電子郵件，只看得到你標了旗標的那些，就跟 To Do 顯示的一樣。登入狀態只在這個分頁裡保留到讀取完成，之後就丟掉。這項權限隨時可以從你的 Microsoft 帳戶移除：個人帳戶到 <code>microsoft.com/consent</code>，公司或學校帳戶到 <code>myapps.microsoft.com</code>。</p></div>
+        </details>
+        <details>
+          <summary>工作數量有上限嗎？</summary>
+          <div class="risposta"><p>讀取和下載都沒有上限，也不用付錢。如果有好幾千項工作，讀取要花幾分鐘，因為 Microsoft 是一點一點給的：頁面先不要關。{{app}} 一次最多可以搬進 20,000 項：超過的話，先選一部分清單，再搬其他的。</p></div>
+        </details>
+        <details>
+          <summary>少了一些附件。</summary>
+          <div class="risposta"><p>如果是個人帳戶，目前 Microsoft 不把附件交給這個頁面，連檔名也不給（2026 年 12 月 27 日查證），雖然它的文件寫著，只要有唯讀權限就夠了。如果是公司或學校帳戶，頁面會試著讀取附件。Microsoft 拒絕時，我們會告訴你哪些工作有附件：請在 2027 年 6 月 30 日之前，到 To Do 打開那些工作，把附件下載下來。超過 25 MB 的附件，以及總共超過 1 GB 之後的附件，也會留在那裡。</p></div>
+        </details>
+        <details>
+          <summary>手機可以用嗎？</summary>
+          <div class="risposta"><p>可以，近期版本的瀏覽器都行。Google 日曆要用電腦，因為手機上的 Google 不能匯入檔案。</p></div>
+        </details>
+        <details>
+          <summary>Microsoft 不會提供自己的匯出方式嗎？</summary>
+          <div class="risposta"><p>Microsoft 答應會在 2027 年 6 月 30 日之前提供，但沒說什麼時候，也沒說是什麼格式。你想等也可以：這個頁面是給想現在就帶走清單，或想馬上搬到別的程式的人用的。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "zh-TW",
+    "entro": "正在登入 Microsoft…",
+    "leggo": "正在讀取清單：{fatte} / {liste}",
+    "aspetto": "Microsoft 要我們等一下：{n} 秒後自動繼續。",
+    "attivita": "{n} 項工作",
+    "attivitaUno": "1 項工作",
+    "allegati": "{n} 個附件",
+    "allegatiUno": "1 個附件",
+    "liste": "{n} 份清單",
+    "listeUno": "1 份清單",
+    "saltati": "有 {n} 個附件留在 Microsoft（太大或無法讀取）。",
+    "saltatiUno": "有 1 個附件留在 Microsoft（太大或無法讀取）。",
+    "negati": "有 {n} 項工作的附件，Microsoft 沒有給，連檔名也沒有。附件還在 To Do 裡：請在 2027 年 6 月 30 日之前到那裡下載。",
+    "negatiUno": "有 1 項工作的附件，Microsoft 沒有給，連檔名也沒有。附件還在 To Do 裡：請在 2027 年 6 月 30 日之前到那裡下載。",
+    "doveRimasti": "清單列在下面，Excel 檔裡也有單獨一張工作表。",
+    "mancate": "Microsoft 不讓我們讀取這些清單，所以這裡沒有：{liste}。",
+    "corte": "有 {n} 則很長的備註會縮短：完整內容在完整副本裡。",
+    "corteUno": "有 1 則很長的備註會縮短：完整內容在完整副本裡。",
+    "annullato": "已停止讀取。隨時可以重新開始。",
+    "sonoFinte": "這些是範例清單，不是你的。檔案可以下載來打開看看。", "titoloFinte": "清單看起來會像這樣。", "scaricato": "已下載：{nome}。就在這台裝置的下載項目裡。", "tuttoFatto": "選取的清單裡沒有還沒完成的工作：選其他清單，或勾選已完成的工作。",
+    "vista": "在 {{app}} 裡是這樣",
+    "vistaTutte": "所有清單",
+    "vistaProva": "試著勾選一項：這只是預覽，什麼都不會改變。",
+    "vistaParti": {"ritardo": "逾期", "oggi": "今天", "prossimi": "接下來 7 天", "dopo": "之後", "senza": "沒有日期"},
+    "condivisa": "共用",
+    "daFareFatte": "{a} 項未完成，{b} 項已完成",
+    "fatteAnche": "已完成的工作也一起搬（{n}）",
+    "tutte": "全選",
+    "nessuna": "全部取消",
+    "porti": "要搬的有 {liste}、{attivita}。",
+    "sceltaVuota": "至少選一份清單。",
+    "copia": "複製",
+    "copiato": "已複製",
+    "nonCopiato": "沒有複製成功：請選取文字再複製",
+    "icsNiente": "選取的工作都沒有截止日或提醒：行事曆裡什麼都不會出現。",
+    "icsSenza": "有 {n} 項工作沒有日期，不會放進行事曆：請另外下載 Excel 檔。",
+    "icsSenzaUno": "有 1 項工作沒有日期，不會放進行事曆：請另外下載 Excel 檔。",
+    "parte": "第 {n} 部分，共 {tot} 部分",
+    "troppe": "你的清單太多，沒辦法直接搬。請下載 zip 檔，在 {{app}} 裡選「把筆記搬過來」，再選 Microsoft To Do。",
+    "conAllegati": "附件要用 zip 檔才搬得過去：下載後，在 {{app}} 裡選「把筆記搬過來」，再選 Microsoft To Do。",
+    "nonPassa": "清單沒能自動搬過去。請下載 zip 檔，在 {{app}} 裡選「把筆記搬過來」，再選 Microsoft To Do。",
+    "googleTasto": "使用 Google 登入，把清單搬過去",
+    "googleTastoRiprendi": "繼續",
+    "googleFinestra": "Google 的視窗打開了：選擇帳戶，並允許建立工作。",
+    "googleAvanti": "正在搬到 Google Tasks：{fatte} / {tot}。頁面先不要關。",
+    "googleFatto": "完成：{liste}已搬到 Google Tasks，總共 {tot} 個項目。",
+    "googleFermo": "已停止。",
+    "googleRiprendi": "{tot} 項裡已經搬了 {fatte} 項：繼續時會從這裡接著搬，不會重複。這個頁面不要關：重新整理就會從頭開始。",
+    "permessoDato": "已許可：現在你組織裡的人都可以登入，帶走自己的清單。",
+    "messaggio": "嗨！Microsoft To Do 會在 2027 年 6 月 30 日停用，這些清單是我們一起用的：{liste}。用這個免費頁面可以帶走你自己的一份，之後我們再決定改用哪裡：{pagina}",
+    "messaggioAdmin": "你好，我想在 Microsoft To Do 於 2027 年 6 月 30 日停用之前，把我的清單帶走。{{app}} 這個工具只需要一項權限 Tasks.Read：讀取登入者的工作，不會更改任何東西。我們的帳戶要由管理員在這裡許可：{permesso}\n\n工具和說明：{pagina}",
+    "errori": {
+      "rifiutato": "你沒有同意登入，所以清單沒有讀取。如果你已經請帳戶管理員許可，等許可後再登入一次。",
+      "amministratore": "這個公司或學校帳戶，沒有管理員許可就不能讀取清單。上面有一段現成的訊息，可以傳給管理員。",
+      "permessoNegato": "組織的許可沒有通過。",
+      "accesso": "Microsoft 登入沒有成功，或已經過期。請再試一次。",
+      "casella": "這個 Microsoft 帳戶沒有可以讀取的 To Do 清單。如果你是用別的帳戶使用 To Do，就用那個帳戶登入。",
+      "rete": "連不上 Microsoft。請檢查網路連線，再試一次。",
+      "server": "Microsoft 的回應不正常。過幾分鐘再試一次。",
+      "richiesta": "Microsoft 看不懂這個要求。過幾分鐘再試一次。",
+      "memoria": "瀏覽器沒辦法在換頁時記住登入狀態（你可能用了無痕視窗，而且封鎖了資料）。請用一般視窗再試一次。",
+      "troppo": "zip 檔太大，這個瀏覽器處理不了。請改下載表格和純文字，或用電腦再試一次。",
+      "finestra": "瀏覽器擋住了 Google 的視窗。請允許這個網站打開彈出式視窗，再試一次。",
+      "rifiutatoGoogle": "Google 沒有給許可：沒有建立任何新東西。",
+      "permessoGoogle": "少了建立工作的權限：再試一次，並在 Google 的視窗裡保留那一項的勾選。",
+      "accessoGoogle": "Google 登入已過期，或沒有成功。",
+      "quotaGoogle": "今天 Google 不再接受這個工具新增工作。請明天再試；Excel 和行事曆現在還是能用。",
+      "google": "Google 的回應不正常。過幾分鐘再試一次。"
+    },
+    "separatore": ",",
+    "colonne": ["清單", "工作", "狀態", "重要", "截止日", "提醒", "重複", "步驟", "備註", "類別", "建立時間", "完成時間", "連結", "附件"],
+    "colonneListe": ["清單", "未完成", "已完成", "共用"],
+    "foglioAttivita": "工作",
+    "foglioListe": "清單",
+    "foglioRimasti": "留在 To Do 的附件",
+    "condivisaDaTe": "由你共用",
+    "condivisaDaAltri": "別人與你共用",
+    "stati": { "notStarted": "未開始", "inProgress": "進行中", "completed": "已完成", "waitingOnOthers": "等待中", "deferred": "已延後" },
+    "si": "是",
+    "ripete": { "daily": ["每天", "每 {n} 天"], "weekly": ["每週", "每 {n} 週"], "absoluteMonthly": ["每個月", "每 {n} 個月"], "relativeMonthly": ["每個月", "每 {n} 個月"], "absoluteYearly": ["每年", "每 {n} 年"], "relativeYearly": ["每年", "每 {n} 年"] },
+    "giorni": { "monday": "週一", "tuesday": "週二", "wednesday": "週三", "thursday": "週四", "friday": "週五", "saturday": "週六", "sunday": "週日" },
+    "posti": { "first": "第一個", "second": "第二個", "third": "第三個", "fourth": "第四個", "last": "最後一個" },
+    "senzaNome": "未命名清單",
+    "senzaTitolo": "無標題工作",
+    "vuota": "空的清單",
+    "scadenza": "截止日",
+    "promemoria": "提醒",
+    "siRipete": "重複",
+    "importante": "重要",
+    "allegatiRimasti": "附件（在完整副本裡）：",
+    "allegatoIgnoto": "留在 To Do 的附件（Microsoft 沒有提供檔名）",
+    "rimasto": "留在 To Do",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "microsoft-to-do-lists",
+    "nomeCsv": "lists.csv",
+    "nomeMd": "lists.md",
+    "esempio": [
+      { "nome": "家裡", "condivisa": true, "attivita": [
+        { "titolo": "去超市買東西", "tra": 1, "ora": "18:00", "passi": ["吐司", "牛奶", "咖啡"], "importante": true },
+        { "titolo": "繳房租", "tra": 5, "ogni": "absoluteMonthly", "nota": "從共同帳戶轉帳。" },
+        { "titolo": "倒垃圾、拿回收", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "打電話給水電師傅", "fatta": true }
+      ] },
+      { "nome": "工作", "attivita": [
+        { "titolo": "準備開會", "tra": 3, "ora": "09:00", "passi": ["這個月的數字", "議程"] },
+        { "titolo": "回覆雅婷" }
+      ] },
+      { "nome": "想看的書", "attivita": [
+        { "titolo": "天橋上的魔術師" },
+        { "titolo": "小王子" }
+      ] }
+    ]
+  }</script>
+</main>

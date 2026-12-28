@@ -16,7 +16,7 @@
           <p class="lettore-zona-titolo">Zaloguj się na konto, na którym używasz To Do</p>
           <p class="tenue">Otworzy się strona Microsoftu: wyrażasz zgodę i wracasz tutaj automatycznie.</p>
           <button type="button" class="pulsante grande lettore-scegli" data-entra>Zaloguj się przez Microsoft</button>
-          <label class="piccolo"><input type="checkbox" data-allegati checked> Pobierz też załączniki (to potrwa dłużej)</label>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Spróbuj pobrać też załączniki (w przypadku kont osobistych Microsoft obecnie ich odmawia)</label>
           <button type="button" class="trasloco-testo" data-esempio>Najpierw zobacz, jak to działa, na przykładowych listach</button>
           <p class="lettore-garanzia"><b>Listy trafiają od Microsoftu prosto do Twojej przeglądarki.</b> Strona prosi Microsoft tylko o jedno uprawnienie, odczyt Twoich zadań, i wszystko przygotowuje na miejscu: listy nie przechodzą przez nasz serwer. <a href="#controlla">Jak to sprawdzić</a></p>
           <div class="trasloco-dubbi">
@@ -41,8 +41,14 @@
         <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
           <h2 class="lettore-riassunto">Oto Twoje listy.</h2>
           <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>Zobacz je w {{app}}</button></p>{{/registrati}}
           <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Zaloguj się przez Microsoft</button></div>
           <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>Zadania, których załączniki zostały w To Do</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
 
           <section class="trasloco-passo" aria-labelledby="quali-titolo">
             <div class="trasloco-testa">
@@ -64,7 +70,8 @@
               <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Przypomnienia</b><small>Apple</small></button>
             </div>
 
-            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
               <p>Listy, kroki, terminy, przypomnienia, powtarzanie i notatki wracają na swoje miejsce, na komputerze i w telefonie. W przeglądarce otworzy się {{app}}: zakładasz {{#gratis}}darmowe {{/gratis}}konto albo logujesz się na swoje, sprawdzasz, co zostanie dodane, i potwierdzasz.</p>
               <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Przenieś listy do {{app}}</a>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>Zaloguj się przez Microsoft</button>
@@ -93,7 +100,7 @@
             </div>
 
             {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
-              <p>Przenoszą się listy, zadania, kroki, notatki, terminy i odhaczenia, w tej samej kolejności. Lista zadań Google zachowuje dzień, ale nie godzinę, a powtarzanie trzeba ustawić ręcznie: godzinę i sposób powtarzania znajdziesz zapisane w notatkach.</p>
+              <p>Przenoszą się listy, zadania, kroki, notatki, terminy i odhaczenia. Lista zadań Google zachowuje dzień, ale nie godzinę, a powtarzanie trzeba ustawić ręcznie: godzinę i sposób powtarzania znajdziesz zapisane w notatkach.</p>
               <button type="button" class="pulsante" data-fai="google" data-solo-vere>Zaloguj się przez Google i przenieś listy</button>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>Zaloguj się przez Microsoft</button>
               <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
@@ -117,6 +124,10 @@
               <p>Terminy, godziny i powtarzanie zostają zapisane obok tytułu, a notatki się nie przenoszą. Jeśli potrzebujesz dat z powiadomieniami, plik dla Kalendarza Apple przeniesie je wszystkie naraz.</p>
               <p class="piccolo tenue">Jest też sposób od Microsoftu: dodajesz konto do iPhone’a i zadania pojawiają się w Przypomnieniach. Zostają jednak na koncie Microsoft: aby zachować je po zamknięciu To Do, trzeba je przenieść na własną listę. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Instrukcja Microsoftu, po angielsku</a></p>
             </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>Plik to kopia i nie aktualizuje się. Jeśli chcesz dalej odhaczać zadania, zobacz, jak Twoje listy wyglądają w {{app}}.</p>
+              <button type="button" class="secondario" data-guarda>Zobacz je w {{app}}</button>
+            </div>{{/registrati}}
           </section>
 
           <section class="trasloco-passo" data-condivise hidden>
@@ -132,7 +143,7 @@
 
           <section class="trasloco-passo">
             <h3>Zachowaj też pełną kopię</h3>
-            <p>Wszystkie listy ze wszystkim, co Microsoft udostępnia o każdym zadaniu, razem z ukończonymi zadaniami i załącznikami. To jedno kliknięcie, a za rok taka kopia może Ci się przydać.</p>
+            <p>Wszystkie listy ze wszystkim, co Microsoft udostępnia o każdym zadaniu, razem z ukończonymi zadaniami, oraz załączniki, które Microsoft pozwolił odczytać. To jedno kliknięcie, a za rok taka kopia może Ci się przydać.</p>
             <div class="lettore-pulsanti">
               <button type="button" class="secondario" data-scarica-zip>Pełna kopia (.zip)</button>
               <button type="button" class="secondario" data-scarica-csv>Tabela (.csv)</button>
@@ -164,7 +175,7 @@
             <tr><th scope="row">Ważne</th><td class="si">tak</td><td class="si">tak</td><td>w opisie</td>{{#google}}<td>zapisane w notatkach</td>{{/google}}<td>zapisane w tytule</td></tr>
             <tr><th scope="row">Zadania bez daty</th><td class="si">tak</td><td class="si">tak</td><td class="no">nie</td>{{#google}}<td class="si">tak</td>{{/google}}<td class="si">tak</td></tr>
             <tr><th scope="row">Ukończone zadania</th><td class="si">tak</td><td class="si">tak</td><td class="no">nie</td>{{#google}}<td class="si">tak</td>{{/google}}<td class="no">nie</td></tr>
-            <tr><th scope="row">Załączniki</th><td class="si">tak</td><td>nazwa</td><td>nazwa</td>{{#google}}<td>nazwa</td>{{/google}}<td class="no">nie</td></tr>
+            <tr><th scope="row">Załączniki</th><td>tylko jeśli Microsoft je udostępni</td><td>tylko zaznaczone</td><td>tylko zaznaczone</td>{{#google}}<td>tylko zaznaczone</td>{{/google}}<td class="no">nie</td></tr>
           </tbody>
         </table>
       </div>
@@ -176,7 +187,7 @@
     <div class="contenitore stretto testo-guida">
       <h2 id="app-titolo">Jeśli szukasz nowego miejsca na swoje zadania</h2>
       <p>{{app}} to {{#gratis}}darmowy {{/gratis}}program od twórców tej strony: listy i terminy, karteczki na pulpicie, przypomnienia pisane tak, jak się mówi. Na komputerze działa też bez internetu, możesz go też używać w przeglądarce i w telefonie.</p>
-      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
       {{dettagli_scarica}}
     </div>
   </section>
@@ -205,7 +216,7 @@
         </details>
         <details>
           <summary>Brakuje części załączników.</summary>
-          <div class="risposta"><p>Załączniki większe niż 25 MB, te powyżej łącznego limitu 1 GB i te, których Microsoft nie pozwala odczytać, zostają na miejscu: pobierz je z To Do. Ich nazwy znajdziesz w pełnej kopii.</p></div>
+          <div class="risposta"><p>W przypadku kont osobistych Microsoft obecnie nie udostępnia tej stronie załączników ani nawet ich nazw (sprawdzono 27 grudnia 2026 r.), choć według jego dokumentacji wystarczy uprawnienie tylko do odczytu. W przypadku kont służbowych i szkolnych strona próbuje je pobrać. Gdy Microsoft odmówi, powiemy Ci, które zadania mają załączniki: otwórz je w To Do i pobierz pliki przed 30 czerwca 2027 r. Zostają tam też załączniki większe niż 25 MB i te powyżej łącznego limitu 1 GB.</p></div>
         </details>
         <details>
           <summary>Czy działa na telefonie?</summary>
@@ -230,13 +241,20 @@
     "allegatiUno": "1 załącznik",
     "allegatiPochi": "{n} załączniki", "liste": "{n} list",
     "listeUno": "1 lista",
-    "listePochi": "{n} listy", "saltati": "{n} załączników zostało w Microsoft (za duże lub niemożliwe do odczytania): w plikach znajdziesz ich nazwy.",
-    "saltatiUno": "1 załącznik został w Microsoft (za duży lub niemożliwy do odczytania): w plikach znajdziesz jego nazwę.",
-    "saltatiPochi": "{n} załączniki zostały w Microsoft (za duże lub niemożliwe do odczytania): w plikach znajdziesz ich nazwy.", "mancate": "Microsoft nie pozwolił odczytać tych list i tutaj ich brakuje: {liste}.",
+    "listePochi": "{n} listy", "saltati": "{n} załączników zostało w Microsoft (za duże lub niemożliwe do odczytania).",
+    "saltatiUno": "1 załącznik został w Microsoft (za duży lub niemożliwy do odczytania).",
+    "negati": "Microsoft nie udostępnił załączników {n} zadań ani nawet ich nazw. Nadal są w To Do: pobierz je stamtąd przed 30 czerwca 2027 r.",
+    "negatiUno": "Microsoft nie udostępnił załączników 1 zadania ani nawet ich nazw. Nadal są w To Do: pobierz je stamtąd przed 30 czerwca 2027 r.",
+    "doveRimasti": "Lista jest poniżej i w osobnym arkuszu w pliku Excela.",
+    "saltatiPochi": "{n} załączniki zostały w Microsoft (za duże lub niemożliwe do odczytania).", "mancate": "Microsoft nie pozwolił odczytać tych list i tutaj ich brakuje: {liste}.",
     "corte": "{n} bardzo długich notatek przyjdzie w skróconej formie: w całości są w pełnej kopii.",
     "corteUno": "1 bardzo długa notatka przyjdzie w skróconej formie: w całości jest w pełnej kopii.",
     "cortePochi": "{n} bardzo długie notatki przyjdą w skróconej formie: w całości są w pełnej kopii.", "annullato": "Odczyt zatrzymany. Możesz zacząć od nowa, kiedy chcesz.",
     "sonoFinte": "To przykładowe listy, nie Twoje. Pliki możesz pobrać i otworzyć.", "titoloFinte": "Tak wyglądają listy.", "scaricato": "Pobrano: {nome}. Plik jest w pobranych na tym urządzeniu.", "tuttoFatto": "Na wybranych listach nie ma już nic do zrobienia: wybierz inne albo zaznacz też ukończone zadania.",
+    "vista": "Tak wyglądają w {{app}}",
+    "vistaTutte": "Wszystkie listy",
+    "vistaProva": "Spróbuj odhaczyć jedno zadanie: to podgląd, nic się nie zmienia.",
+    "vistaParti": {"ritardo": "Zaległe", "oggi": "Dziś", "prossimi": "Najbliższe 7 dni", "dopo": "Później", "senza": "Bez daty"},
     "condivisa": "udostępniona",
     "daFareFatte": "do zrobienia: {a}, ukończone: {b}",
     "fatteAnche": "Przenieś też ukończone zadania ({n})",
@@ -287,6 +305,7 @@
     "colonneListe": ["Lista", "Do zrobienia", "Ukończone", "Udostępniona"],
     "foglioAttivita": "Zadania",
     "foglioListe": "Listy",
+    "foglioRimasti": "Załączniki pozostałe w To Do",
     "condivisaDaTe": "Udostępniona przez Ciebie",
     "condivisaDaAltri": "Udostępniona Tobie",
     "stati": { "notStarted": "Do zrobienia", "inProgress": "W toku", "completed": "Ukończone", "waitingOnOthers": "Oczekuje", "deferred": "Odłożone" },
@@ -302,7 +321,8 @@
     "siRipete": "powtarza się",
     "importante": "ważne",
     "allegatiRimasti": "Załączniki, w pełnej kopii:",
-    "allegatoIgnoto": "załącznik (Microsoft nie podaje jego nazwy)",
+    "allegatoIgnoto": "załącznik został w To Do (Microsoft nie podaje jego nazwy)",
+    "rimasto": "został w To Do",
     "nomeCalendario": "Microsoft To Do",
     "nomeZip": "listy-microsoft-to-do",
     "nomeCsv": "listy.csv",
