@@ -158,6 +158,23 @@ h1:lang(ja) {
 .trasloco-esito > .lettore-avviso {
   margin-top: 16px;
 }
+.trasloco-esito > .trasloco-guarda {
+  margin-top: 14px;
+}
+@media (min-width: 720px) {
+  .trasloco-esito {
+    position: relative;
+  }
+  .trasloco-esito > .trasloco-guarda {
+    position: absolute;
+    top: 28px;
+    inset-inline-end: 28px;
+    margin: 0;
+  }
+  .trasloco-esito > .lettore-riassunto {
+    padding-inline-end: 260px;
+  }
+}
 .trasloco-passo {
   margin-top: 28px;
   padding-top: 24px;
@@ -355,6 +372,22 @@ h1:lang(ja) {
 .trasloco-copie li + li {
   border-top: 1px solid var(--bordo);
 }
+.trasloco-rimasti {
+  margin: 0 0 16px;
+  text-align: start;
+}
+.trasloco-rimasti summary {
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.trasloco-rimasti .trasloco-copie {
+  margin: 4px 0 8px;
+}
+.trasloco-rimasti .trasloco-copie li {
+  display: block;
+  overflow-wrap: anywhere;
+}
 .trasloco-copie .trasloco-nome {
   overflow-wrap: anywhere;
   white-space: normal;
@@ -375,6 +408,12 @@ h1:lang(ja) {
   background:
     linear-gradient(to left, var(--foglio) 40%, transparent) right / 56px 100% no-repeat local,
     linear-gradient(to left, rgb(0 0 0 / 0.16), transparent) right / 22px 100% no-repeat scroll,
+    var(--foglio);
+}
+[dir='rtl'] .trasloco-tabella {
+  background:
+    linear-gradient(to right, var(--foglio) 40%, transparent) left / 56px 100% no-repeat local,
+    linear-gradient(to right, rgb(0 0 0 / 0.16), transparent) left / 22px 100% no-repeat scroll,
     var(--foglio);
 }
 .trasloco-tabella + p {
@@ -474,4 +513,212 @@ h1:lang(ja) {
   .trasloco-meta {
     transition: none;
   }
+}
+
+/* «Così le vedi in Spuntly» (trasloco-vista.js): le sue liste, prima dell'account. */
+.trasloco-pannello:focus {
+  outline: none;
+}
+.trasloco-pannello[data-pannello='spuntly'] {
+  scroll-margin-top: 96px;
+}
+.trasloco-vista {
+  margin: 0 0 20px;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--bordo);
+  border-radius: 14px;
+  background: var(--foglio);
+  box-shadow: var(--ombra-1);
+}
+.trasloco .vista-testa {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.vista-schede {
+  display: flex;
+  gap: 8px;
+  margin: 0 -20px;
+  padding: 3px 20px 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--bordo);
+}
+.vista-scheda {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  max-width: 240px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  background: var(--foglio);
+  color: var(--inchiostro);
+  font: 600 0.9375rem/1.2 var(--font);
+  cursor: pointer;
+}
+.vista-scheda > :first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vista-scheda:hover {
+  border-color: var(--bordo-forte);
+}
+.vista-scheda[aria-pressed='true'] {
+  border-color: var(--giallo);
+  background: var(--giallo);
+  color: var(--su-giallo, var(--inchiostro));
+}
+.trasloco .vista-parte {
+  margin: 16px 0 2px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.vista-parte.ritardo {
+  color: var(--rosso, #b3261e);
+}
+.vista-parte span {
+  color: var(--inchiostro-2);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.vista-dentro > .vista-parte:first-child {
+  margin-top: 12px;
+}
+.vista-righe {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vista-riga {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--bordo);
+}
+.vista-righe > .vista-riga:last-child {
+  border-bottom: 0;
+}
+.vista-tondo {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: -12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.vista-tondo::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1.5px solid var(--bordo-forte);
+  border-radius: 50%;
+  background: var(--foglio);
+  transition: background 0.15s var(--curva), border-color 0.15s var(--curva);
+}
+.vista-tondo::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 19px;
+  width: 6px;
+  height: 10px;
+  border: solid var(--inchiostro);
+  border-width: 0 2.2px 2.2px 0;
+  opacity: 0;
+  transform: rotate(42deg) scale(0.4);
+  transition: transform 0.18s var(--curva), opacity 0.1s;
+}
+.vista-tondo:hover::before {
+  border-color: var(--giallo);
+  background: var(--giallo-tenue);
+}
+.vista-tondo[aria-checked='true']::before {
+  border-color: var(--giallo);
+  background: var(--giallo);
+}
+.vista-tondo[aria-checked='true']::after {
+  opacity: 1;
+  transform: rotate(42deg);
+}
+.vista-corpo {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+}
+.vista-titolo {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+.vista-riga.fatta .vista-titolo {
+  color: var(--inchiostro-2);
+  text-decoration: line-through;
+}
+.vista-sotto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  color: var(--inchiostro-2);
+  font-size: 0.875rem;
+}
+.vista-sotto > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vista-stella {
+  flex: none;
+  color: var(--giallo-inchiostro);
+}
+.vista-altre {
+  min-height: 44px;
+  margin: 4px 0 0;
+  padding: 6px 16px;
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  background: var(--foglio);
+  color: var(--inchiostro);
+  font: 600 0.9375rem/1.2 var(--font);
+  cursor: pointer;
+}
+.vista-altre:hover {
+  border-color: var(--bordo-forte);
+}
+.trasloco .vista-prova {
+  margin: 12px 0 0;
+  color: var(--inchiostro-2);
+  font-size: 0.9375rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vista-tondo::before,
+  .vista-tondo::after,
+  .vista-titolo {
+    transition: none;
+  }
+}
+
+/* Dopo un file scaricato: come si va avanti. */
+.trasloco-poi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin: 4px 0 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--giallo-tenue);
+}
+.trasloco-poi p {
+  flex: 1 1 280px;
+  margin: 0;
 }

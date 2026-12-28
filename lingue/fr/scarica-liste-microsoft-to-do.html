@@ -16,7 +16,7 @@
           <p class="lettore-zona-titolo">Connectez-vous avec le compte que vous utilisez pour To Do</p>
           <p class="tenue">La page de Microsoft s’ouvre : vous dites oui et vous revenez ici automatiquement.</p>
           <button type="button" class="pulsante grande lettore-scegli" data-entra>Se connecter avec Microsoft</button>
-          <label class="piccolo"><input type="checkbox" data-allegati checked> Récupérer aussi les pièces jointes (c’est plus long)</label>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Essayer de récupérer aussi les pièces jointes (Microsoft les refuse actuellement pour les comptes personnels)</label>
           <button type="button" class="trasloco-testo" data-esempio>Voir d’abord comment ça marche, avec des listes d’exemple</button>
           <p class="lettore-garanzia"><b>Vos listes vont de Microsoft à votre navigateur.</b> La page demande à Microsoft une seule autorisation, lire vos tâches, et prépare tout ici : elles ne passent pas par notre serveur. <a href="#controlla">Comment le vérifier</a></p>
           <div class="trasloco-dubbi">
@@ -41,8 +41,14 @@
         <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
           <h2 class="lettore-riassunto">Voici vos listes.</h2>
           <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>Les voir dans {{app}}</button></p>{{/registrati}}
           <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Se connecter avec Microsoft</button></div>
           <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>Les tâches dont les pièces jointes sont restées dans To Do</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
 
           <section class="trasloco-passo" aria-labelledby="quali-titolo">
             <div class="trasloco-testa">
@@ -64,7 +70,8 @@
               <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Rappels</b><small>d’Apple</small></button>
             </div>
 
-            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
               <p>Listes, étapes, échéances, rappels, répétitions et notes retrouvent leur place, sur l’ordinateur et sur le téléphone. {{app}} s’ouvre dans le navigateur : vous créez un compte{{#gratis}} gratuit{{/gratis}} ou vous vous connectez au vôtre, vous regardez ce qui arrive et vous confirmez.</p>
               <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Emporter les listes dans {{app}}</a>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>Se connecter avec Microsoft</button>
@@ -93,7 +100,7 @@
             </div>
 
             {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
-              <p>Les listes, les tâches, les étapes, les notes, les échéances et les cases cochées arrivent dans le même ordre. Google Tasks garde le jour mais pas l’heure, et les répétitions sont à recréer à la main : vous trouverez l’heure et la répétition écrites dans les notes.</p>
+              <p>Les listes, les tâches, les étapes, les notes, les échéances et les cases cochées arrivent. Google Tasks garde le jour mais pas l’heure, et les répétitions sont à recréer à la main : vous trouverez l’heure et la répétition écrites dans les notes.</p>
               <button type="button" class="pulsante" data-fai="google" data-solo-vere>Se connecter avec Google et emporter les listes</button>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>Se connecter avec Microsoft</button>
               <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
@@ -117,6 +124,10 @@
               <p>Les échéances, les heures et les répétitions restent écrites à côté du titre, et les notes ne suivent pas. S’il vous faut des dates qui vous alertent, le fichier pour le Calendrier d’Apple les apporte toutes d’un coup.</p>
               <p class="piccolo tenue">Microsoft propose aussi une solution : vous ajoutez le compte à votre iPhone et les tâches apparaissent dans Rappels. Elles restent toutefois dans le compte Microsoft : pour les garder après la fermeture, il faut les déplacer dans une liste à vous. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Le guide de Microsoft, en anglais</a></p>
             </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>Le fichier est une copie et ne se met pas à jour. Pour continuer à cocher vos tâches, voyez à quoi ressemblent vos listes dans {{app}}.</p>
+              <button type="button" class="secondario" data-guarda>Les voir dans {{app}}</button>
+            </div>{{/registrati}}
           </section>
 
           <section class="trasloco-passo" data-condivise hidden>
@@ -132,7 +143,7 @@
 
           <section class="trasloco-passo">
             <h3>Gardez aussi une copie complète</h3>
-            <p>Toutes vos listes avec tout ce que Microsoft fournit pour chaque tâche, y compris les tâches terminées et les pièces jointes. Cela prend un clic, et dans un an vous serez peut-être content de l’avoir.</p>
+            <p>Toutes vos listes avec tout ce que Microsoft fournit pour chaque tâche, y compris les tâches terminées, et les pièces jointes que Microsoft a laissé lire. Cela prend un clic, et dans un an vous serez peut-être content de l’avoir.</p>
             <div class="lettore-pulsanti">
               <button type="button" class="secondario" data-scarica-zip>Copie complète (.zip)</button>
               <button type="button" class="secondario" data-scarica-csv>Tableau (.csv)</button>
@@ -164,7 +175,7 @@
             <tr><th scope="row">Important</th><td class="si">oui</td><td class="si">oui</td><td>dans la description</td>{{#google}}<td>écrit dans les notes</td>{{/google}}<td>écrit dans le titre</td></tr>
             <tr><th scope="row">Tâches sans date</th><td class="si">oui</td><td class="si">oui</td><td class="no">non</td>{{#google}}<td class="si">oui</td>{{/google}}<td class="si">oui</td></tr>
             <tr><th scope="row">Tâches terminées</th><td class="si">oui</td><td class="si">oui</td><td class="no">non</td>{{#google}}<td class="si">oui</td>{{/google}}<td class="no">non</td></tr>
-            <tr><th scope="row">Pièces jointes</th><td class="si">oui</td><td>le nom</td><td>le nom</td>{{#google}}<td>le nom</td>{{/google}}<td class="no">non</td></tr>
+            <tr><th scope="row">Pièces jointes</th><td>seulement si Microsoft les donne</td><td>seulement signalées</td><td>seulement signalées</td>{{#google}}<td>seulement signalées</td>{{/google}}<td class="no">non</td></tr>
           </tbody>
         </table>
       </div>
@@ -176,7 +187,7 @@
     <div class="contenitore stretto testo-guida">
       <h2 id="app-titolo">Si vous cherchez un nouvel endroit pour vos tâches</h2>
       <p>{{app}} est le programme{{#gratis}} gratuit{{/gratis}} de ce site : listes et échéances, pense-bêtes sur le bureau, rappels écrits comme on parle. Sur l’ordinateur, il marche aussi sans internet, et vous pouvez l’utiliser dans le navigateur et sur le téléphone.</p>
-      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
       {{dettagli_scarica}}
     </div>
   </section>
@@ -205,7 +216,7 @@
         </details>
         <details>
           <summary>Il manque des pièces jointes.</summary>
-          <div class="risposta"><p>Les pièces jointes de plus de 25 Mo, celles qui dépassent 1 Go au total et celles que Microsoft ne laisse pas lire restent là-bas : téléchargez-les depuis To Do. La copie complète indique leur nom.</p></div>
+          <div class="risposta"><p>Avec les comptes personnels, Microsoft ne donne actuellement pas les pièces jointes à cette page, pas même leur nom (vérifié le 27 décembre 2026), alors que sa documentation indique que l’autorisation de lecture seule suffit. Avec les comptes professionnels ou scolaires, la page essaie de les récupérer. Quand Microsoft refuse, nous vous disons quelles tâches en ont : ouvrez-les dans To Do et téléchargez les fichiers avant le 30 juin 2027. Les pièces jointes de plus de 25 Mo et celles qui dépassent 1 Go au total restent aussi là-bas.</p></div>
         </details>
         <details>
           <summary>Est-ce que ça marche sur téléphone ?</summary>
@@ -230,13 +241,20 @@
     "allegatiUno": "1 pièce jointe",
     "liste": "{n} listes",
     "listeUno": "1 liste",
-    "saltati": "{n} pièces jointes sont restées chez Microsoft (trop volumineuses ou illisibles) : les fichiers indiquent leur nom.",
-    "saltatiUno": "1 pièce jointe est restée chez Microsoft (trop volumineuse ou illisible) : les fichiers indiquent son nom.",
+    "saltati": "{n} pièces jointes sont restées chez Microsoft (trop volumineuses ou illisibles).",
+    "saltatiUno": "1 pièce jointe est restée chez Microsoft (trop volumineuse ou illisible).",
+    "negati": "Microsoft n’a pas donné les pièces jointes de {n} tâches, pas même leur nom. Elles sont toujours dans To Do : téléchargez-les depuis To Do avant le 30 juin 2027.",
+    "negatiUno": "Microsoft n’a pas donné les pièces jointes de 1 tâche, pas même leur nom. Elles sont toujours dans To Do : téléchargez-les depuis To Do avant le 30 juin 2027.",
+    "doveRimasti": "La liste est ci-dessous et, dans le fichier Excel, sur une feuille à part.",
     "mancate": "Microsoft n’a pas laissé lire ces listes, elles manquent ici : {liste}.",
     "corte": "{n} notes très longues arrivent raccourcies : la copie complète les contient en entier.",
     "corteUno": "1 note très longue arrive raccourcie : la copie complète la contient en entier.",
     "annullato": "Lecture arrêtée. Vous pouvez recommencer quand vous voulez.",
     "sonoFinte": "Ce sont des listes d’exemple, pas les vôtres. Vous pouvez télécharger les fichiers et les ouvrir.", "titoloFinte": "Voici à quoi ressemblent les listes.", "scaricato": "Téléchargé : {nome}. Vous le trouverez dans les téléchargements de cet appareil.", "tuttoFatto": "Il ne reste rien à faire dans les listes choisies : choisissez-en d’autres ou cochez aussi les tâches terminées.",
+    "vista": "Voici vos listes dans {{app}}",
+    "vistaTutte": "Toutes les listes",
+    "vistaProva": "Essayez d’en cocher une : c’est un aperçu, rien ne change.",
+    "vistaParti": {"ritardo": "En retard", "oggi": "Aujourd’hui", "prossimi": "7 prochains jours", "dopo": "Plus tard", "senza": "Sans date"},
     "condivisa": "partagée",
     "daFareFatte": "{a} à faire, {b} terminées",
     "fatteAnche": "Emporter aussi les tâches terminées ({n})",
@@ -287,6 +305,7 @@
     "colonneListe": ["Liste", "À faire", "Terminées", "Partagée"],
     "foglioAttivita": "Tâches",
     "foglioListe": "Listes",
+    "foglioRimasti": "Fichiers restés dans To Do",
     "condivisaDaTe": "Partagée par vous",
     "condivisaDaAltri": "Partagée avec vous",
     "stati": { "notStarted": "À faire", "inProgress": "En cours", "completed": "Terminée", "waitingOnOthers": "En attente", "deferred": "Reportée" },
@@ -302,7 +321,8 @@
     "siRipete": "se répète",
     "importante": "important",
     "allegatiRimasti": "Pièces jointes, dans la copie complète :",
-    "allegatoIgnoto": "pièce jointe (Microsoft ne donne pas son nom)",
+    "allegatoIgnoto": "pièce jointe restée dans To Do (Microsoft ne donne pas son nom)",
+    "rimasto": "restée dans To Do",
     "nomeCalendario": "Microsoft To Do",
     "nomeZip": "listes-microsoft-to-do",
     "nomeCsv": "listes.csv",

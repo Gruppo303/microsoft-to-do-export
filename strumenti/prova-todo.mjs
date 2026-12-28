@@ -71,6 +71,18 @@ await prova('csv per excel (formule neutralizzate, BOM, virgolette)', () => {
   att(c.split('\r\n').length === 4, 'righe ' + c.split('\r\n').length);
   att(T.comeCsv(LISTE, en).includes(',"Riga uno & due\nRiga tre €",'), 'en');
 });
+await prova('plurali: 1, 2, 5, 11, 21 nelle lingue con più forme', () => {
+  const quante = (l) => [1, 2, 5, 11, 21].map((n) => T.plurale('liste', n, testi(`../lingue/${l}/scarica-liste-microsoft-to-do.html`)).replace('{n}', n)).join('|');
+  const ogni = (l, interval) => T.ripetizioneDi({ pattern: { type: 'daily', interval } }, testi(`../lingue/${l}/scarica-liste-microsoft-to-do.html`));
+  const attesi = {
+    uk: '1 список|2 списки|5 списків|11 списків|21 список', ru: 'списков: 1|списков: 2|списков: 5|списков: 11|списков: 21',
+    pl: '1 lista|2 listy|5 list|11 list|21 list', en: '1 list|2 lists|5 lists|11 lists|21 lists',
+  };
+  for (const [l, a] of Object.entries(attesi)) att(quante(l) === a, l + ' ' + quante(l));
+  att([1, 2, 5, 11].map((n) => ogni('ar', n)).join('|') === 'كل يوم|كل يومين|كل 5 أيام|كل 11 يومًا', 'arabo');
+  att([2, 5].map((n) => ogni('he', n)).join('|') === 'כל יומיים|כל 5 ימים', 'ebraico');
+  att([2, 5].map((n) => ogni('pl', n)).join('|') === 'co 2 dni|co 5 dni' && ogni('uk', 21) === 'раз на 21 дн.', 'polacco e ucraino');
+});
 await prova('markdown', () => {
   const m = T.comeMarkdown(LISTE, it);
   att(m.startsWith('# Casa (prova)\n\n- [ ] =SOMMA(A1) formula finta (scade il 2026-12-24'), m.slice(0, 80));
@@ -183,11 +195,12 @@ await prova('lettura: Microsoft che dice di aspettare si ascolta', async () => {
   att(detto === 5, 'la pagina dice quanto si aspetta');
 });
 await prova('lettura: allegati negati, il resto c’è tutto e si dice', async () => {
-  for (const allegati of [403, 404, 400]) {
+  // 401 è quello che risponde agli account personali (27/12/2026), con tutto il resto che si legge.
+  for (const allegati of [401, 403, 404, 400]) {
     microsoft(TANTE, { allegati });
     const r = await L.leggiTutto('CHIAVE', true, () => {}, { si: false });
     intere(r);
-    att(r.stato.saltati === 3 && r.files.length === 0 && r.liste[5].tasks[0].attachments[0].skipped === 'unreadable', allegati + ' ' + JSON.stringify(r.stato));
+    att(r.stato.negati === 3 && r.stato.saltati === 0 && r.files.length === 0 && r.liste[5].tasks[0].attachments[0].skipped === 'unreadable', allegati + ' ' + JSON.stringify(r.stato));
   }
 });
 await prova('lettura: accesso scaduto, rete giù, fermata', async () => {
@@ -220,6 +233,26 @@ await prova('lettura: una lista rotta in qualunque modo manca lei sola; se lo so
   microsoft(TANTE, { guasto: (n, p) => (p && +p.split('/')[1].slice(1) > 8 ? [500] : null) });
   att((await L.leggiTutto('CHIAVE', true, () => {}, { si: false }).catch((e) => e.codice)) === 'server', 'quattordici su ventitré');
 }));
+await prova('lettura: elenco vuoto, più di cento allegati, file vuoto o rovinato: mai in silenzio', async () => {
+  const elenco = (v) => microsoft(TANTE, { guasto: (n, p) => (p.endsWith('/T5.0/attachments') ? [200, {}, JSON.stringify({ value: v })] : null) });
+  const letta = async (conFile) => {
+    const r = await L.leggiTutto('CHIAVE', conFile, () => {}, { si: false });
+    intere(r);
+    return [r, r.liste[5].tasks[0].attachments];
+  };
+  elenco([]);
+  let [r, a] = await letta(true);
+  att(r.stato.negati === 1 && a[0].skipped === 'unreadable', 'vuoto: ' + JSON.stringify(r.stato));
+  elenco(Array.from({ length: 130 }, (_, i) => ({ id: 'A' + i, name: `f${i}.txt`, size: 9 })));
+  [r, a] = await letta(true);
+  // Il lettore di Spuntly guarda i primi cento: devono essere quelli arrivati.
+  att(a.length === 130 && a.slice(0, 100).every((x) => x.file) && a.slice(100).every((x) => x.skipped === 'too_many') && r.stato.saltati === 30, 'centotrenta: ' + JSON.stringify(r.stato));
+  [r, a] = await letta(false);
+  att(a.length === 130 && a.every((x) => x.skipped === 'not_requested') && r.stato.saltati === 0, 'non chiesti');
+  elenco([{ id: 'A1', name: 'vuoto.txt', size: 9, contentBytes: '' }, { id: 'A2', name: 'rovinato.txt', size: 9, contentBytes: '%%%' }, { id: 'A3', name: 'zero.txt', size: 0, contentBytes: '' }]);
+  [r, a] = await letta(true);
+  att(a[0].skipped === 'unreadable' && a[1].skipped === 'unreadable' && a[2].file && r.stato.saltati === 2, 'vuoto e rovinato: ' + JSON.stringify(a));
+});
 await prova('lettura: un allegato rotto resta là e si conta; cinque di fila e non si chiedono più', () => inFretta(async () => {
   microsoft(TANTE, { guasto: (n, p) => (p.includes('T5.1/') && p.endsWith('$value') ? [500] : null) });
   let r = await L.leggiTutto('CHIAVE', true, () => {}, { si: false });
@@ -228,7 +261,20 @@ await prova('lettura: un allegato rotto resta là e si conta; cinque di fila e n
   const pieni = TANTE.map((l) => ({ ...l, tasks: l.tasks.map((x) => ({ ...x, hasAttachments: true })) }));
   const m = microsoft(pieni, { guasto: (n, p) => (p.includes('/attachments') ? [500] : null) });
   r = await L.leggiTutto('CHIAVE', true, () => {}, { si: false });
-  att(r.stato.saltati === QUANTE && r.files.length === 0 && m.n < 200, r.stato.saltati + ' ' + m.n);
+  att(r.stato.negati === QUANTE && r.files.length === 0 && m.n < 200, r.stato.negati + ' ' + m.n);
+  // Dove Microsoft dà gli elenchi e nega i file, i nomi arrivano tutti; e un elenco buono azzera il conto.
+  const n = microsoft(pieni, { guasto: (i, p) => (p.endsWith('$value') ? [401] : null) });
+  r = await L.leggiTutto('CHIAVE', true, () => {}, { si: false });
+  att(r.stato.negati === 0 && r.stato.saltati === QUANTE && n.n < QUANTE + 200, 'solo i file: ' + JSON.stringify(r.stato) + ' ' + n.n);
+  let giro = 0;
+  let negate = 0;
+  microsoft(pieni, { guasto: (i, p) => (p.endsWith('/attachments') && ++giro % 4 === 0 && ++negate ? [401] : null) });
+  r = await L.leggiTutto('CHIAVE', false, () => {}, { si: false });
+  att(negate > 5 && r.stato.negati === negate, 'uno su quattro: ' + r.stato.negati + ' su ' + negate);
+  // Un'attività sola che dice 401 non fa perdere gli allegati delle altre.
+  microsoft(TANTE, { guasto: (n, p) => (p.endsWith('/T5.1/attachments') ? [401] : null) });
+  r = await L.leggiTutto('CHIAVE', true, () => {}, { si: false });
+  att(r.stato.negati === 1 && r.files.length === 2, JSON.stringify(r.stato));
 }));
 await prova('lettura: accesso scaduto mentre arrivano gli allegati, le attività ci sono tutte', async () => {
   microsoft(TANTE, { guasto: (n, p) => (p.endsWith('$value') ? [401] : null) });
@@ -267,7 +313,8 @@ await prova('liste di esempio: forma di Microsoft, date vere', () => {
   att(T.comeIcs(l, it, { adesso: new Date(2026, 11, 22, 10), fuso: 'Europe/Rome' }).regoleLasciate === 0, 'regole');
 });
 await prova('ritorno: solo pagine di questo sito', () => {
-  for (const p of ['/scarica-liste-microsoft-to-do', '/en/export-microsoft-to-do']) att(L.nostra(p), p);
-  for (const p of ['//altrove.it', 'https://altrove.it', '/\\altrove.it', '/a//b', '/a?b', 'javascript:x', null, 3]) att(!L.nostra(p), String(p));
+  for (const p of ['/scarica-liste-microsoft-to-do', '/en/export-microsoft-to-do', '/scarica-liste-microsoft-to-do?lang=it']) att(L.nostra(p), p);
+  for (const p of ['//altrove.it', 'https://altrove.it', '/\\altrove.it', '/a//b', '/a?b', '/a?lang=it&x', '/a?lang=en', 'javascript:x', null, 3]) att(!L.nostra(p), String(p));
+  att(L.daRitrovare({ pathname: '/a', search: '?ref=x&lang=it' }) === '/a?lang=it' && L.daRitrovare({ pathname: '/a', search: '?ref=x' }) === '/a', 'lang=it si tiene');
 });
 if (process.exitCode) console.log('PROVE FALLITE'); else console.log('Tutte le prove passate.');

@@ -1,0 +1,347 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">เครื่องมือฟรี</span>
+      <h1>ย้ายลิสต์จาก Microsoft To Do ไปไหนก็ได้</h1>
+      <p>ไป Excel, ปฏิทิน, {{#google}}Google Tasks, {{/google}}แอปเตือนความจำของ Apple หรือ {{app}} ฟรีและไม่ต้องติดตั้งอะไร</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft ประกาศแล้ว</a>ว่าแอป To Do จะเลิกให้บริการวันที่ 30 มิถุนายน 2027</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="ย้ายลิสต์ของคุณออกมา">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">เข้าสู่ระบบด้วยบัญชีที่ใช้กับ To Do</p>
+          <p class="tenue">หน้าของ Microsoft จะเปิดขึ้น กดยอมรับแล้วจะกลับมาที่นี่เอง</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>เข้าสู่ระบบด้วย Microsoft</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> ลองเอาไฟล์แนบมาด้วย (ตอนนี้ Microsoft ไม่ให้ไฟล์แนบกับบัญชีส่วนตัว)</label>
+          <button type="button" class="trasloco-testo" data-esempio>ดูก่อนว่าทำงานอย่างไร ด้วยลิสต์ตัวอย่าง</button>
+          <p class="lettore-garanzia"><b>ลิสต์ส่งจาก Microsoft มาที่เบราว์เซอร์ของคุณโดยตรง</b> หน้านี้ขอสิทธิ์จาก Microsoft อย่างเดียว คืออ่านงานของคุณ แล้วเตรียมทุกอย่างตรงนี้ ไม่ผ่านเซิร์ฟเวอร์ของเรา <a href="#controlla">ตรวจดูเองได้</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Microsoft จะถามอะไรบ้าง</summary>
+              <p>ชื่อแอป คือ {{app}} และสิทธิ์อย่างเดียว: อ่านงานของคุณ ไม่ขออีเมล รายชื่อติดต่อ หรือไฟล์ และไม่ขอสิทธิ์แก้ไขลิสต์</p>
+              <p>ข้างชื่อแอปอาจมีคำว่า “ไม่ได้รับการตรวจสอบ” (unverified) Microsoft ใส่ไว้เมื่อคนทำแอปไม่ได้อยู่ในโปรแกรมสำหรับบริษัทพาร์ตเนอร์</p>
+            </details>
+            <details data-lavoro>
+              <summary>บัญชีที่ทำงานหรือโรงเรียน: ส่วนใหญ่ต้องขออนุญาตเพิ่ม</summary>
+              <p>บัญชีแบบนี้ผู้ดูแลบัญชีเป็นคนตัดสินใจ และมักต้องอนุญาตหนึ่งครั้งสำหรับทุกคน ถ้าเข้าสู่ระบบแล้วไปต่อไม่ได้ ส่งข้อความนี้ให้เขา</p>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="ข้อความถึงผู้ดูแลบัญชี" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>คัดลอกข้อความ</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="ลิสต์ที่อ่านแล้ว" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>หยุด</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">นี่คือลิสต์ของคุณ</h2>
+          <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>ดูใน {{app}}</button></p>{{/registrati}}
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>เข้าสู่ระบบด้วย Microsoft</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>งานไหนมีไฟล์แนบที่ยังอยู่ใน To Do</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. จะเอาอันไหนไป</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. จะย้ายไปไหน</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>ทุกอย่างอยู่ถูกที่</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>หรือ Google ชีต</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>ปฏิทิน</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Tasks</b><small>พร้อมขั้นตอน</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>เตือนความจำ</b><small>ของ Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
+              <p>ลิสต์ ขั้นตอน วันครบกำหนด การเตือน การทำซ้ำ และโน้ต จะกลับมาอยู่ถูกที่ ทั้งในคอมพิวเตอร์และมือถือ {{app}} จะเปิดในเบราว์เซอร์ สร้างบัญชี{{#gratis}}ฟรี{{/gratis}}หรือเข้าสู่ระบบ ดูว่ามีอะไรเข้ามาบ้าง แล้วยืนยัน</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>ย้ายลิสต์ไป {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>เข้าสู่ระบบด้วย Microsoft</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>ดาวน์โหลด zip</button>
+              <p class="piccolo tenue" data-solo-vere>ลิสต์จะส่งต่อให้ {{app}} ภายในเบราว์เซอร์นี้ ไม่ออกไปไหน ถ้าไม่ได้ย้ายเข้า {{app}} จะลบทิ้งเมื่อเปิดครั้งแรกหลังผ่านไปสองชั่วโมง พอคุณยืนยัน โน้ตจะบันทึกลงในบัญชี {{app}} ของคุณ</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>ไฟล์เดียว งานละหนึ่งแถว วันครบกำหนดและการเตือนเป็นวันที่จริง และเปิดตัวกรองไว้ให้แล้ว ชีตที่สองเป็นลิสต์ เปิดด้วย Google ชีต, LibreOffice และ Numbers ได้ด้วย</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">ดาวน์โหลดสำหรับ Excel (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>งานที่ยังไม่เสร็จและมีวันครบกำหนดหรือการเตือนจะกลายเป็นนัดหมาย งานที่ทำซ้ำก็ยังทำซ้ำต่อไป ส่วนโน้ต ขั้นตอน และลิงก์อยู่ในคำอธิบาย</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">ดาวน์โหลดปฏิทิน (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google ปฏิทิน</b> นำเข้าไฟล์ได้จากคอมพิวเตอร์เท่านั้น: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=th" rel="noopener">ดูวิธีในคู่มือของ Google</a></li>
+                <li><b>ปฏิทินของ Apple:</b> เปิดไฟล์ที่ดาวน์โหลด แล้วเลือกว่าจะใส่ในปฏิทินไหน</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/th-th/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">ดูวิธีในคู่มือของ Microsoft</a></li>
+              </ul>
+              <p class="piccolo tenue">แนะนำให้สร้างปฏิทินใหม่ไว้ใส่เฉพาะรายการเหล่านี้ ถ้าเปลี่ยนใจก็ลบทิ้งได้ ปฏิทินเดิมไม่เปลี่ยน</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>จะได้ลิสต์ งาน ขั้นตอน โน้ต วันครบกำหนด และเครื่องหมายติ๊กครบทุกอย่าง Google Tasks เก็บวันแต่ไม่เก็บเวลา และการทำซ้ำต้องตั้งใหม่เอง: เวลาและการทำซ้ำจะเขียนไว้ในโน้ต</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>เข้าสู่ระบบด้วย Google แล้วย้ายลิสต์</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>เข้าสู่ระบบด้วย Microsoft</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="งานที่ย้ายไป Google แล้ว" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>หยุด</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>เปิด Google Tasks</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>ลิสต์ส่งจากเบราว์เซอร์ของคุณไป Google โดยตรง ไม่ผ่านเรา ถ้ามีลิสต์ชื่อเดียวกันอยู่แล้ว จะไม่แตะต้องของเดิม ลิสต์ใหม่จะชื่อ “… (To Do)”</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>แอปเตือนความจำเปิดไฟล์ไม่ได้เลย จึงต้องคัดลอกแล้ววาง ทีละลิสต์</p>
+              <p class="lettore-avviso">วิธีนี้ใช้ได้ใน Mac ตั้งแต่ macOS 27 ส่วนใน iPhone และระบบรุ่นก่อนหน้า ทุกบรรทัดจะรวมอยู่ในรายการเตือนเดียว</p>
+              <ol class="trasloco-passi">
+                <li>ในแอปเตือนความจำ สร้างลิสต์ชื่อเดียวกัน แล้วสร้างรายการเตือนใหม่ข้างใน</li>
+                <li>กด “คัดลอก” ข้างลิสต์ด้านล่างนี้</li>
+                <li>กลับไปที่แอปเตือนความจำ วางในรายการเตือนใหม่ แต่ละบรรทัดจะกลายเป็นหนึ่งรายการ</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>วันครบกำหนด เวลา และการทำซ้ำจะเขียนไว้ข้างชื่อ ส่วนโน้ตไม่ได้ย้ายมาด้วย ถ้าอยากได้วันที่ที่เตือนได้จริง ไฟล์สำหรับปฏิทินของ Apple ย้ายให้ได้ทั้งหมดในครั้งเดียว</p>
+              <p class="piccolo tenue">Microsoft มีอีกวิธี: เพิ่มบัญชีใน iPhone แล้วงานจะขึ้นในแอปเตือนความจำ แต่งานยังอยู่ในบัญชี Microsoft ถ้าอยากเก็บไว้หลังปิดบริการ ต้องย้ายไปไว้ในลิสต์ของคุณเอง <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">คู่มือของ Microsoft (ภาษาอังกฤษ)</a></p>
+            </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>ไฟล์นี้เป็นสำเนาและไม่อัปเดต ถ้าอยากติ๊กงานต่อ ลองดูว่าลิสต์ของคุณใน {{app}} หน้าตาเป็นอย่างไร</p>
+              <button type="button" class="secondario" data-guarda>ดูใน {{app}}</button>
+            </div>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>เคยใช้ลิสต์ร่วมกับใครไหม?</h3>
+            <p>ลิสต์ที่แชร์ไว้: <b data-condivise-nomi></b> ไฟล์ไหนก็พาคนที่แชร์มาด้วยไม่ได้ แต่ละคนต้องย้ายสำเนาของตัวเอง แล้วค่อยแชร์กันใหม่ในที่ใหม่ ส่งข้อความนี้ให้คนที่เคยใช้ด้วยกัน</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="ข้อความถึงคนที่ใช้ลิสต์ร่วมกับคุณ" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>คัดลอกข้อความ</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>ส่ง</button>
+            </div>
+            {{#registrati}}<p>ถ้าย้ายลิสต์ไป {{app}} ไม่ต้องให้ทุกคนทำใหม่หมด แค่สร้างลิงก์ให้ลิสต์ที่แชร์แต่ละลิสต์ คนที่ได้ลิงก์จะเห็นรายการ ติ๊ก และเพิ่มรายการได้ ไม่ต้องมีบัญชี</p>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>เก็บสำเนาทั้งหมดไว้ด้วย</h3>
+            <p>ลิสต์ทั้งหมด พร้อมทุกอย่างที่ Microsoft ให้มาในแต่ละงาน รวมถึงงานที่เสร็จแล้ว และไฟล์แนบที่ Microsoft ยอมให้อ่าน แค่คลิกเดียว อีกปีหนึ่งอาจอยากได้ก็ได้</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>สำเนาทั้งหมด (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>ตาราง (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>ข้อความ (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>เริ่มใหม่ด้วยบัญชีอื่น</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">อะไรย้ายไปได้บ้าง ไปที่ไหน</h2>
+        <p>แต่ละโปรแกรมเก็บข้อมูลได้ไม่เหมือนกัน นี่คือสิ่งที่จะเหลืออยู่ในแต่ละที่</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">อะไร</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">ปฏิทิน</th>{{#google}}<th scope="col">Google Tasks</th>{{/google}}<th scope="col">เตือนความจำของ Apple</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ลิสต์</th><td class="si">ได้</td><td>อยู่ในคอลัมน์</td><td>อยู่ในคำอธิบาย</td>{{#google}}<td class="si">ได้</td>{{/google}}<td>ทีละลิสต์</td></tr>
+            <tr><th scope="row">วันครบกำหนด</th><td class="si">ได้</td><td class="si">ได้</td><td class="si">ได้</td>{{#google}}<td>ได้วัน ไม่มีเวลา</td>{{/google}}<td>เขียนไว้ในชื่อ</td></tr>
+            <tr><th scope="row">การเตือนพร้อมเวลา</th><td class="si">ได้</td><td>วันที่และเวลา</td><td class="si">ได้ ตรงเวลา</td>{{#google}}<td>เขียนไว้ในโน้ต</td>{{/google}}<td>เขียนไว้ในชื่อ</td></tr>
+            <tr><th scope="row">การทำซ้ำ</th><td class="si">ได้</td><td>เขียนไว้</td><td class="si">ได้</td>{{#google}}<td>เขียนไว้ในโน้ต</td>{{/google}}<td>เขียนไว้ในชื่อ</td></tr>
+            <tr><th scope="row">ขั้นตอน</th><td class="si">ได้ พร้อมเครื่องหมายติ๊ก</td><td>อยู่ในคอลัมน์</td><td>อยู่ในคำอธิบาย</td>{{#google}}<td class="si">ได้ พร้อมเครื่องหมายติ๊ก</td>{{/google}}<td>แยกเป็นบรรทัด</td></tr>
+            <tr><th scope="row">โน้ต</th><td class="si">ได้</td><td class="si">ได้</td><td>อยู่ในคำอธิบาย</td>{{#google}}<td class="si">ได้</td>{{/google}}<td class="no">ไม่ได้</td></tr>
+            <tr><th scope="row">สำคัญ</th><td class="si">ได้</td><td class="si">ได้</td><td>อยู่ในคำอธิบาย</td>{{#google}}<td>เขียนไว้ในโน้ต</td>{{/google}}<td>เขียนไว้ในชื่อ</td></tr>
+            <tr><th scope="row">งานที่ไม่มีวันที่</th><td class="si">ได้</td><td class="si">ได้</td><td class="no">ไม่ได้</td>{{#google}}<td class="si">ได้</td>{{/google}}<td class="si">ได้</td></tr>
+            <tr><th scope="row">งานที่เสร็จแล้ว</th><td class="si">ได้</td><td class="si">ได้</td><td class="no">ไม่ได้</td>{{#google}}<td class="si">ได้</td>{{/google}}<td class="no">ไม่ได้</td></tr>
+            <tr><th scope="row">ไฟล์แนบ</th><td>ได้เฉพาะเมื่อ Microsoft ให้มา</td><td>แค่จดไว้ว่ามี</td><td>แค่จดไว้ว่ามี</td>{{#google}}<td>แค่จดไว้ว่ามี</td>{{/google}}<td class="no">ไม่ได้</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">“วันของฉัน” กลุ่มของลิสต์ ลำดับที่จัดเอง และชื่อคนที่ได้รับมอบหมายงาน ย้ายไปไหนไม่ได้เลย เพราะ Microsoft ไม่ให้ข้อมูลนี้กับแอปไหน</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">ถ้ากำลังหาที่ใหม่ไว้จดสิ่งที่ต้องทำ</h2>
+      <p>{{app}} คือโปรแกรม{{#gratis}}ฟรี{{/gratis}}ของเว็บนี้: มีลิสต์และวันครบกำหนด โน้ตแปะหน้าจอ และตั้งเตือนด้วยการพิมพ์เหมือนที่พูด ในคอมพิวเตอร์ใช้ได้แม้ไม่มีเน็ต และใช้จากเบราว์เซอร์หรือมือถือก็ได้</p>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">คำถามที่พบบ่อย</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>ลิสต์ของฉันผ่านเซิร์ฟเวอร์ของเว็บนี้ไหม?</summary>
+          <div class="risposta">
+            <p>ตอนอ่านและเตรียมไฟล์ ไม่ผ่าน เบราว์เซอร์ขอข้อมูลจาก Microsoft โดยตรงแล้วทำงานตรงนี้ โค้ดของหน้านี้เชื่อมต่อได้เฉพาะ <code>login.microsoftonline.com</code> และ <code>graph.microsoft.com</code>{{#google}} กับ <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code> ถ้าเลือก Google Tasks{{/google}} ตามกฎ <code>connect-src</code> ของหน้านี้ ซึ่งเบราว์เซอร์เป็นตัวบังคับใช้ โค้ดเปิดเผยต่อสาธารณะ: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">อ่านได้บน GitHub</a></p>
+            <p>ถ้าเลือก {{app}} ลิสต์จะเข้าไปอยู่ในบัญชีเมื่อคุณยืนยัน เหมือนโน้ตทุกอันที่เขียนในนั้น</p>
+            <p>ดูเองได้: กด F12 เปิดแท็บเครือข่าย แล้วดูคำขอต่างๆ ขณะที่หน้านี้อ่านลิสต์</p>
+          </div>
+        </details>
+        <details>
+          <summary>หน้านี้ทำอะไรกับบัญชีของฉันได้บ้าง?</summary>
+          <div class="risposta"><p>อ่านงานใน To Do ได้อย่างเดียว แก้ไขหรือลบไม่ได้ และไม่เห็นอีเมล รายชื่อติดต่อ หรือไฟล์ อีเมลที่เห็นมีแค่ฉบับที่คุณติดธงไว้ ตามที่ To Do แสดง สิทธิ์เข้าถึงอยู่ในแท็บนี้จนอ่านเสร็จ แล้วก็ทิ้งไป คุณถอนสิทธิ์ได้ทุกเมื่อจากบัญชี Microsoft: บัญชีส่วนตัวที่ <code>microsoft.com/consent</code> บัญชีที่ทำงานหรือโรงเรียนที่ <code>myapps.microsoft.com</code></p></div>
+        </details>
+        <details>
+          <summary>จำกัดจำนวนงานไหม?</summary>
+          <div class="risposta"><p>การอ่านและดาวน์โหลดไม่จำกัด และไม่ต้องจ่ายอะไร ถ้ามีหลายพันงานจะใช้เวลาอ่านไม่กี่นาที เพราะ Microsoft ทยอยส่งมาให้ เปิดหน้านี้ค้างไว้ ส่วน {{app}} รับได้ครั้งละไม่เกิน 20,000 งาน ถ้ามีมากกว่านั้น เลือกลิสต์บางส่วนก่อน แล้วค่อยย้ายที่เหลือ</p></div>
+        </details>
+        <details>
+          <summary>ไฟล์แนบมาไม่ครบ</summary>
+          <div class="risposta"><p>ถ้าเป็นบัญชีส่วนตัว ตอนนี้ Microsoft ไม่ให้ไฟล์แนบกับหน้านี้ แม้แต่ชื่อไฟล์ก็ไม่ให้ (ตรวจสอบเมื่อวันที่ 27 ธันวาคม 2026) ทั้งที่เอกสารของ Microsoft เขียนว่าสิทธิ์อ่านอย่างเดียวก็พอ ถ้าเป็นบัญชีที่ทำงานหรือโรงเรียน หน้านี้จะลองดึงมาให้ เมื่อ Microsoft ไม่ให้ เราจะบอกว่างานไหนมีไฟล์แนบ ให้เปิดงานนั้นใน To Do แล้วดาวน์โหลดก่อนวันที่ 30 มิถุนายน 2027 ไฟล์แนบที่ใหญ่กว่า 25 MB และส่วนที่เกิน 1 GB เมื่อรวมกันทั้งหมด ก็จะยังอยู่ที่นั่นเหมือนกัน</p></div>
+        </details>
+        <details>
+          <summary>ใช้จากมือถือได้ไหม?</summary>
+          <div class="risposta"><p>ได้ ในเบราว์เซอร์รุ่นใหม่ๆ ทุกตัว แต่ถ้าจะใส่ Google ปฏิทินต้องใช้คอมพิวเตอร์ เพราะ Google นำเข้าไฟล์จากมือถือไม่ได้</p></div>
+        </details>
+        <details>
+          <summary>Microsoft จะมีวิธีส่งออกของตัวเองไหม?</summary>
+          <div class="risposta"><p>Microsoft สัญญาว่าจะมีก่อนวันที่ 30 มิถุนายน 2027 แต่ไม่ได้บอกว่าเมื่อไรหรือเป็นไฟล์แบบไหน จะรอก็ได้ หน้านี้มีไว้สำหรับคนที่อยากย้ายลิสต์ออกมาตอนนี้ หรือย้ายไปโปรแกรมอื่นทันที</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "th-TH-u-ca-gregory",
+    "entro": "กำลังเข้าสู่ระบบ Microsoft…",
+    "leggo": "กำลังอ่านลิสต์: {fatte} จาก {liste}",
+    "aspetto": "Microsoft ขอให้รอสักครู่ จะทำต่อเองในอีก {n} วินาที",
+    "attivita": "งาน {n} งาน",
+    "attivitaUno": "งาน 1 งาน",
+    "allegati": "ไฟล์แนบ {n} ไฟล์",
+    "allegatiUno": "ไฟล์แนบ 1 ไฟล์",
+    "liste": "ลิสต์ {n} ลิสต์",
+    "listeUno": "ลิสต์ 1 ลิสต์",
+    "saltati": "ไฟล์แนบ {n} ไฟล์ยังอยู่ที่ Microsoft (ใหญ่เกินไปหรืออ่านไม่ได้)",
+    "saltatiUno": "ไฟล์แนบ 1 ไฟล์ยังอยู่ที่ Microsoft (ใหญ่เกินไปหรืออ่านไม่ได้)",
+    "negati": "Microsoft ไม่ได้ให้ไฟล์แนบของงาน {n} งาน แม้แต่ชื่อไฟล์ก็ไม่ให้ ไฟล์ยังอยู่ใน To Do ดาวน์โหลดจากที่นั่นก่อนวันที่ 30 มิถุนายน 2027",
+    "negatiUno": "Microsoft ไม่ได้ให้ไฟล์แนบของงาน 1 งาน แม้แต่ชื่อไฟล์ก็ไม่ให้ ไฟล์ยังอยู่ใน To Do ดาวน์โหลดจากที่นั่นก่อนวันที่ 30 มิถุนายน 2027",
+    "doveRimasti": "ดูรายการได้ด้านล่าง และในชีตแยกของไฟล์ Excel",
+    "mancate": "Microsoft ไม่ให้อ่านลิสต์เหล่านี้ จึงไม่มีในหน้านี้: {liste}",
+    "corte": "โน้ตที่ยาวมาก {n} รายการจะถูกย่อให้สั้นลง ฉบับเต็มอยู่ในสำเนาทั้งหมด",
+    "corteUno": "โน้ตที่ยาวมาก 1 รายการจะถูกย่อให้สั้นลง ฉบับเต็มอยู่ในสำเนาทั้งหมด",
+    "annullato": "หยุดอ่านแล้ว เริ่มใหม่ได้ทุกเมื่อ",
+    "sonoFinte": "นี่คือลิสต์ตัวอย่าง ไม่ใช่ของคุณ ลองดาวน์โหลดไฟล์มาเปิดดูได้", "titoloFinte": "ลิสต์จะหน้าตาแบบนี้", "scaricato": "ดาวน์โหลดแล้ว: {nome} อยู่ในรายการดาวน์โหลดของอุปกรณ์นี้", "tuttoFatto": "ในลิสต์ที่เลือกไม่มีอะไรค้างอยู่แล้ว เลือกลิสต์อื่น หรือติ๊กให้เอางานที่เสร็จแล้วไปด้วย",
+    "vista": "ใน {{app}} จะเห็นแบบนี้",
+    "vistaTutte": "ทุกลิสต์",
+    "vistaProva": "ลองติ๊กดูสักรายการ นี่เป็นเพียงการแสดงตัวอย่าง ไม่มีอะไรเปลี่ยนแปลง",
+    "vistaParti": {"ritardo": "เลยกำหนด", "oggi": "วันนี้", "prossimi": "7 วันข้างหน้า", "dopo": "หลังจากนั้น", "senza": "ไม่มีวันที่"},
+    "condivisa": "แชร์อยู่",
+    "daFareFatte": "ต้องทำ {a} เสร็จแล้ว {b}",
+    "fatteAnche": "เอางานที่เสร็จแล้วไปด้วย ({n})",
+    "tutte": "เลือกทั้งหมด",
+    "nessuna": "ยกเลิกการเลือกทั้งหมด",
+    "porti": "จะย้าย{liste} {attivita}",
+    "sceltaVuota": "เลือกอย่างน้อยหนึ่งลิสต์",
+    "copia": "คัดลอก",
+    "copiato": "คัดลอกแล้ว",
+    "nonCopiato": "คัดลอกไม่ได้ เลือกข้อความแล้วคัดลอกเอง",
+    "icsNiente": "งานที่เลือกไม่มีวันครบกำหนดหรือการเตือนเลย ในปฏิทินจึงจะไม่มีอะไร",
+    "icsSenza": "งาน {n} งานไม่มีวันที่ จึงใส่ในปฏิทินไม่ได้ ดาวน์โหลดเป็น Excel ไว้ด้วย",
+    "icsSenzaUno": "งาน 1 งานไม่มีวันที่ จึงใส่ในปฏิทินไม่ได้ ดาวน์โหลดเป็น Excel ไว้ด้วย",
+    "parte": "ส่วนที่ {n} จาก {tot}",
+    "troppe": "ลิสต์ของคุณเยอะเกินกว่าจะส่งต่อแบบนี้ ดาวน์โหลด zip แล้วใน {{app}} เลือก “ดึงโน้ตเดิมมาไว้ที่นี่” จากนั้นเลือก Microsoft To Do",
+    "conAllegati": "ไฟล์แนบส่งต่อได้ด้วย zip เท่านั้น ดาวน์โหลด zip แล้วใน {{app}} เลือก “ดึงโน้ตเดิมมาไว้ที่นี่” จากนั้นเลือก Microsoft To Do",
+    "nonPassa": "ส่งลิสต์ต่อให้เองไม่สำเร็จ ดาวน์โหลด zip แล้วใน {{app}} เลือก “ดึงโน้ตเดิมมาไว้ที่นี่” จากนั้นเลือก Microsoft To Do",
+    "googleTasto": "เข้าสู่ระบบด้วย Google แล้วย้ายลิสต์",
+    "googleTastoRiprendi": "ทำต่อ",
+    "googleFinestra": "หน้าต่างของ Google เปิดขึ้นแล้ว เลือกบัญชีแล้วอนุญาตให้สร้างงาน",
+    "googleAvanti": "กำลังย้ายไป Google Tasks: {fatte} จาก {tot} เปิดหน้านี้ค้างไว้",
+    "googleFatto": "เรียบร้อย: {liste}อยู่ใน Google Tasks แล้ว ทั้งหมด {tot} รายการ",
+    "googleFermo": "หยุดแล้ว",
+    "googleRiprendi": "ย้ายไปแล้ว {fatte} จาก {tot} ถ้าทำต่อจะเริ่มจากตรงนั้นและไม่ซ้ำกัน เปิดหน้านี้ค้างไว้ ถ้าโหลดหน้าใหม่จะต้องเริ่มตั้งแต่ต้น",
+    "permessoDato": "อนุญาตแล้ว ตอนนี้คนในองค์กรของคุณเข้าสู่ระบบและย้ายลิสต์ของตัวเองได้",
+    "messaggio": "หวัดดี! Microsoft To Do จะปิดวันที่ 30 มิถุนายน 2027 และเราใช้ลิสต์เหล่านี้ด้วยกันอยู่: {liste} หน้านี้ใช้ฟรี ย้ายสำเนาของตัวเองออกมาก่อน แล้วค่อยตกลงกันว่าจะไปใช้ที่ไหนต่อ: {pagina}",
+    "messaggioAdmin": "สวัสดี ขอความช่วยเหลือเรื่องย้ายลิสต์ Microsoft To Do ออกมาก่อนปิดบริการวันที่ 30 มิถุนายน 2027 เครื่องมือ {{app}} ขอสิทธิ์อย่างเดียวคือ Tasks.Read: อ่านงานของคนที่เข้าสู่ระบบ และไม่แก้ไขอะไรเลย บัญชีขององค์กรเราต้องให้ผู้ดูแลระบบอนุญาตที่นี่: {permesso}\n\nตัวเครื่องมือและคำอธิบาย: {pagina}",
+    "errori": {
+      "rifiutato": "คุณไม่ได้อนุญาตให้เข้าถึง จึงยังไม่ได้อ่านลิสต์ ถ้าส่งคำขอไปให้ผู้ดูแลบัญชีแล้ว ให้เข้าสู่ระบบอีกครั้งเมื่อได้รับอนุญาต",
+      "amministratore": "บัญชีที่ทำงานหรือโรงเรียนนี้ต้องให้ผู้ดูแลบัญชีอนุญาตก่อนจึงจะอ่านลิสต์ได้ ด้านบนมีข้อความพร้อมส่งให้เขา",
+      "permessoNegato": "องค์กรยังไม่ได้อนุญาต",
+      "accesso": "เข้าสู่ระบบ Microsoft ไม่สำเร็จหรือหมดอายุแล้ว ลองใหม่อีกครั้ง",
+      "casella": "บัญชี Microsoft นี้ไม่มีลิสต์ To Do ให้อ่าน ถ้าใช้ To Do กับบัญชีอื่น ให้เข้าสู่ระบบด้วยบัญชีนั้น",
+      "rete": "ติดต่อ Microsoft ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่",
+      "server": "Microsoft ตอบกลับไม่ปกติ ลองใหม่ในอีกไม่กี่นาที",
+      "richiesta": "Microsoft ไม่เข้าใจคำขอ ลองใหม่ในอีกไม่กี่นาที",
+      "memoria": "เบราว์เซอร์ไม่ยอมให้จำการเข้าสู่ระบบข้ามหน้า (อาจเป็นหน้าต่างที่ไม่ระบุตัวตนที่บล็อกข้อมูลไว้) ลองใหม่ในหน้าต่างปกติ",
+      "troppo": "ไฟล์ zip ใหญ่เกินไปสำหรับเบราว์เซอร์นี้ ดาวน์โหลดเป็นตารางและข้อความแทน หรือลองจากคอมพิวเตอร์",
+      "finestra": "เบราว์เซอร์บล็อกหน้าต่างของ Google ไว้ อนุญาตป๊อปอัปสำหรับเว็บนี้แล้วลองใหม่",
+      "rifiutatoGoogle": "Google ยังไม่ได้ให้สิทธิ์ จึงไม่ได้สร้างอะไรใหม่",
+      "permessoGoogle": "ยังไม่มีสิทธิ์สร้างงาน ลองใหม่ แล้วในหน้าต่างของ Google ให้ติ๊กสิทธิ์นั้นไว้",
+      "accessoGoogle": "เข้าสู่ระบบ Google ไม่สำเร็จหรือหมดอายุแล้ว",
+      "quotaGoogle": "วันนี้ Google ไม่รับงานจากเครื่องมือนี้เพิ่มแล้ว ลองใหม่พรุ่งนี้ ระหว่างนี้ Excel และปฏิทินยังใช้ได้",
+      "google": "Google ตอบกลับไม่ปกติ ลองใหม่ในอีกไม่กี่นาที"
+    },
+    "separatore": ",",
+    "colonne": ["ลิสต์", "งาน", "สถานะ", "สำคัญ", "วันครบกำหนด", "เตือนความจำ", "ทำซ้ำ", "ขั้นตอน", "โน้ต", "หมวดหมู่", "สร้างเมื่อ", "เสร็จเมื่อ", "ลิงก์", "ไฟล์แนบ"],
+    "colonneListe": ["ลิสต์", "ต้องทำ", "เสร็จแล้ว", "การแชร์"],
+    "foglioAttivita": "งาน",
+    "foglioListe": "ลิสต์",
+    "foglioRimasti": "ไฟล์แนบที่ยังอยู่ใน To Do",
+    "condivisaDaTe": "คุณแชร์ให้คนอื่น",
+    "condivisaDaAltri": "คนอื่นแชร์ให้คุณ",
+    "stati": { "notStarted": "ต้องทำ", "inProgress": "กำลังทำ", "completed": "เสร็จแล้ว", "waitingOnOthers": "รอคนอื่น", "deferred": "เลื่อนไปก่อน" },
+    "si": "ใช่",
+    "ripete": { "daily": ["ทุกวัน", "ทุก {n} วัน"], "weekly": ["ทุกสัปดาห์", "ทุก {n} สัปดาห์"], "absoluteMonthly": ["ทุกเดือน", "ทุก {n} เดือน"], "relativeMonthly": ["ทุกเดือน", "ทุก {n} เดือน"], "absoluteYearly": ["ทุกปี", "ทุก {n} ปี"], "relativeYearly": ["ทุกปี", "ทุก {n} ปี"] },
+    "giorni": { "monday": "จ.", "tuesday": "อ.", "wednesday": "พ.", "thursday": "พฤ.", "friday": "ศ.", "saturday": "ส.", "sunday": "อา." },
+    "posti": { "first": "ครั้งที่ 1", "second": "ครั้งที่ 2", "third": "ครั้งที่ 3", "fourth": "ครั้งที่ 4", "last": "ครั้งสุดท้าย" },
+    "senzaNome": "ลิสต์ไม่มีชื่อ",
+    "senzaTitolo": "งานไม่มีชื่อ",
+    "vuota": "ลิสต์ว่าง",
+    "scadenza": "ครบกำหนด",
+    "promemoria": "เตือน",
+    "siRipete": "ทำซ้ำ",
+    "importante": "สำคัญ",
+    "allegatiRimasti": "ไฟล์แนบ อยู่ในสำเนาทั้งหมด:",
+    "allegatoIgnoto": "ไฟล์แนบที่ยังอยู่ใน To Do (Microsoft ไม่ได้บอกชื่อ)",
+    "rimasto": "ยังอยู่ใน To Do",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "microsoft-to-do-lists",
+    "nomeCsv": "lists.csv",
+    "nomeMd": "lists.md",
+    "esempio": [
+      { "nome": "บ้าน", "condivisa": true, "attivita": [
+        { "titolo": "ซื้อของเข้าบ้าน", "tra": 1, "ora": "18:00", "passi": ["ไข่", "นม", "กาแฟ"], "importante": true },
+        { "titolo": "จ่ายค่าเช่า", "tra": 5, "ogni": "absoluteMonthly", "nota": "โอนจากบัญชีกองกลาง" },
+        { "titolo": "เอาขยะรีไซเคิลออกไปทิ้ง", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "โทรหาช่างประปา", "fatta": true }
+      ] },
+      { "nome": "งาน", "attivita": [
+        { "titolo": "เตรียมประชุม", "tra": 3, "ora": "09:00", "passi": ["ตัวเลขของเดือนนี้", "วาระการประชุม"] },
+        { "titolo": "ตอบแพรว" }
+      ] },
+      { "nome": "หนังสือที่อยากอ่าน", "attivita": [
+        { "titolo": "สี่แผ่นดิน" },
+        { "titolo": "ความสุขของกะทิ" }
+      ] }
+    ]
+  }</script>
+</main>

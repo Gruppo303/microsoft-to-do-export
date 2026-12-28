@@ -223,9 +223,24 @@
     return s.slice(0, 10) + ' ' + s.slice(11, 16);
   }
 
-  /** Da 2 a 4 in polacco e in ceco (e 22, 23…): la forma «poche» della lingua. */
-  function pochi(n, t) {
-    return !!t.locale && new Intl.PluralRules(t.locale).select(n) === 'few';
+  /** La forma del plurale di `n` nella lingua dei testi: «few» da 2 a 4 in polacco e in ceco,
+   *  «two» in arabo e in ebraico. */
+  function forma(n, t) {
+    return t.locale ? new Intl.PluralRules(t.locale).select(n) : n === 1 ? 'one' : 'other';
+  }
+
+  /** Il testo di `chiave` per `n`: «…Uno», «…Pochi» (da 2 a 4) dove la lingua ce l'ha, o quello
+   *  di tutti gli altri. In ucraino «…Uno» vale anche per 21 e 31: lì ha il numero dentro. */
+  function plurale(chiave, n, t) {
+    var uno = t[chiave + 'Uno'];
+    var quale = forma(n, t);
+    if (n === 1 || (quale === 'one' && uno.indexOf('{n}') >= 0)) return uno;
+    return (quale === 'few' && t[chiave + 'Pochi']) || t[chiave];
+  }
+
+  /** La virgola fra le parole di un elenco, nella scrittura della pagina. */
+  function virgola(t) {
+    return { ja: '、', zh: '、', ar: '، ' }[String(t.locale).slice(0, 2)] || ', ';
   }
 
   function ripetizioneDi(rec, t) {
@@ -233,14 +248,16 @@
     if (!p || !p.type) return '';
     var n = p.interval > 1 ? p.interval : 1;
     var b = t.ripete && t.ripete[p.type];
-    var base = Array.isArray(b) ? (n === 1 ? b[0] : b[2] && pochi(n, t) ? b[2] : b[1]) : b || p.type;
+    // Le forme di `ripete`: ogni, ogni {n}, e dove servono da 2 a 4 e proprio 2.
+    var quale = n === 1 ? 0 : { few: 2, two: 3 }[forma(n, t)] || 1;
+    var base = Array.isArray(b) ? b[quale] || b[1] : b || p.type;
     var s = String(base).replace('{n}', n);
     var relativa = p.type === 'relativeMonthly' || p.type === 'relativeYearly';
     if ((p.type === 'weekly' || relativa) && p.daysOfWeek && p.daysOfWeek.length) {
       // «ogni mese (ultimo ven)»: senza il posto la regola non si capirebbe.
       s += ' (' + (relativa && t.posti && t.posti[p.index] ? t.posti[p.index] + ' ' : '') + p.daysOfWeek.map(function (g) {
         return (t.giorni && t.giorni[g]) || g;
-      }).join(', ') + ')';
+      }).join(virgola(t)) + ')';
     }
     return s;
   }
@@ -306,7 +323,7 @@
         var r = ripetizioneDi(a.recurrence, t);
         if (r) dati.push(r);
         if (a.importance === 'high') dati.push(t.importante);
-        out.push('- [' + (fatto ? 'x' : ' ') + '] ' + (a.title || '').replace(/\n/g, ' ') + (dati.length ? ' (' + dati.join(', ') + ')' : ''));
+        out.push('- [' + (fatto ? 'x' : ' ') + '] ' + (a.title || '').replace(/\n/g, ' ') + (dati.length ? ' (' + dati.join(virgola(t)) + ')' : ''));
         (a.checklistItems || []).forEach(function (c) {
           out.push('  - [' + (c.isChecked ? 'x' : ' ') + '] ' + (c.displayName || '').replace(/\n/g, ' '));
         });
@@ -318,7 +335,7 @@
           if (/^https?:\/\//i.test(lr.webUrl || '')) out.push('  ' + (lr.displayName ? lr.displayName + ': ' : '') + lr.webUrl);
         });
         (a.attachments || []).forEach(function (f) {
-          out.push('  📎 ' + (f.name || t.allegatoIgnoto) + (f.file ? ' (' + f.file + ')' : ''));
+          out.push('  📎 ' + allegatoDi(f, t) + (f.file ? ' (' + f.file + ')' : ''));
         });
       });
       out.push('');
@@ -352,10 +369,34 @@
       });
   }
 
-  /** I nomi degli allegati; dove Microsoft non ha dato nemmeno quello, si dice che c'era. */
+  /**
+   * Un allegato, per nome; se non è arrivato si dice che è rimasto in To Do, e dove Microsoft non
+   * ha dato nemmeno il nome si dice che c'era.
+   */
+  function allegatoDi(f, t) {
+    if (f.file) return f.name || f.file.replace(/^.*\//, '');
+    return f.name ? f.name + ' (' + t.rimasto + ')' : t.allegatoIgnoto;
+  }
+
+  /**
+   * Le attività con allegati rimasti in To Do, anche già fatte: { lista, attivita, file }. Non
+   * quelle di chi ha scelto di non portare gli allegati.
+   */
+  function rimastiDi(liste) {
+    return liste.reduce(function (out, l) {
+      (l.tasks || []).forEach(function (a) {
+        var file = (a.attachments || []).filter(function (f) {
+          return !f.file && f.skipped !== 'not_requested';
+        });
+        if (file.length) out.push({ lista: l, attivita: a, file: file });
+      });
+      return out;
+    }, []);
+  }
+
   function allegatiDi(a, t) {
     return (a.attachments || []).map(function (f) {
-      return f.name || t.allegatoIgnoto;
+      return allegatoDi(f, t);
     });
   }
 
@@ -392,8 +433,13 @@
       return (l.nome ? l.nome + ': ' : '') + l.url;
     });
     if (link.length) parti.push(link.join('\n'));
-    var file = allegatiDi(a, t);
-    if (file.length) parti.push(t.allegatiRimasti + ' ' + file.join(', '));
+    // Nella copia completa ci sono solo quelli arrivati: gli altri sono ancora in To Do.
+    var file = { si: [], no: [] };
+    (a.attachments || []).forEach(function (f) {
+      file[f.file ? 'si' : 'no'].push(allegatoDi(f, t));
+    });
+    if (file.si.length) parti.push(t.allegatiRimasti + ' ' + file.si.join(virgola(t)));
+    if (file.no.length) parti.push('📎 ' + file.no.join(virgola(t)));
     parti = parti.concat((coda || []).filter(Boolean));
     var resto = parti.join('\n\n');
     var intero = [testo, resto].filter(Boolean).join('\n\n');
@@ -433,7 +479,7 @@
       var r = ripetizioneDi(a.recurrence, t);
       if (r) dati.push(r);
       if (a.importance === 'high') dati.push(t.importante);
-      righe.push(titoloDi(a, t) + (dati.length ? ' (' + dati.join(', ') + ')' : ''));
+      righe.push(titoloDi(a, t) + (dati.length ? ' (' + dati.join(virgola(t)) + ')' : ''));
       (a.checklistItems || []).forEach(function (c) {
         var passo = String(c.displayName || '').replace(/\s+/g, ' ').trim();
         if (passo && !c.isChecked) righe.push('↳ ' + passo);
@@ -514,10 +560,12 @@
 
   /**
    * La cartella di Excel: un foglio con un'attività per riga (date vere, filtri accesi,
-   * titoli fermi) e uno con le liste. Le stringhe stanno nella tabella condivisa e non
+   * titoli fermi), uno con le liste e, se servono, uno con gli allegati rimasti in To Do. Questo
+   * guarda `lette` (tutto ciò che si è letto) e non `liste` (ciò che si porta): chi non porta le
+   * attività già fatte deve sapere lo stesso che lì c'era un file. Le stringhe stanno nella tabella condivisa e non
    * nelle celle, perché Numbers e qualche lettore vecchio leggono solo quella.
    */
-  function comeXlsx(liste, t, adesso) {
+  function comeXlsx(liste, t, adesso, lette) {
     var indice = new Map();
     var stringhe = [];
     var usi = 0;
@@ -605,21 +653,46 @@
     );
     var uno = foglio(righe, [22, 44, 13, 12, 13, 18, 22, 36, 48, 18, 13, 13, 32, 24]);
     var due_ = foglio(elenco, [34, 12, 12, 30]);
-    var nomi = [nomeFoglio(t.foglioAttivita), nomeFoglio(t.foglioListe)];
+    var fogli = [{ nome: nomeFoglio(t.foglioAttivita), xml: uno }, { nome: nomeFoglio(t.foglioListe), xml: due_ }];
+    var rimasti = rimastiDi(lette || liste);
+    if (rimasti.length) {
+      fogli.push({
+        nome: nomeFoglio(t.foglioRimasti),
+        xml: foglio(
+          [titoli([t.colonne[0], t.colonne[1], t.colonne[2], t.colonne[13]])].concat(
+            rimasti.map(function (r) {
+              return [testo(r.lista.displayName || t.senzaNome), testo(titoloDi(r.attivita, t)), testo((t.stati && t.stati[r.attivita.status]) || r.attivita.status || ''), testo(allegatiDi({ attachments: r.file }, t).join('\n'))];
+            }),
+          ),
+          [22, 44, 13, 60],
+        ),
+      });
+    }
+    // Excel non apre una cartella con due fogli dello stesso nome.
+    fogli.forEach(function (f, i) {
+      if (fogli.slice(0, i).some(function (g) { return g.nome.toLowerCase() === f.nome.toLowerCase(); })) f.nome = f.nome.slice(0, 29) + ' ' + (i + 1);
+    });
     var P = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
     var R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
     var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    function perFoglio(fn) {
+      return fogli.map(function (f, i) {
+        return fn(f, i + 1);
+      }).join('');
+    }
     return zip(
       [
-        ['[Content_Types].xml', X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="' + P + 'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="' + P + 'worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="' + P + 'worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="' + P + 'styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="' + P + 'sharedStrings+xml"/></Types>'],
+        ['[Content_Types].xml', X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="' + P + 'sheet.main+xml"/>' + perFoglio(function (f, n) { return '<Override PartName="/xl/worksheets/sheet' + n + '.xml" ContentType="' + P + 'worksheet+xml"/>'; }) + '<Override PartName="/xl/styles.xml" ContentType="' + P + 'styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="' + P + 'sharedStrings+xml"/></Types>'],
         ['_rels/.rels', X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + R + '/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-        ['xl/workbook.xml', X + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="' + R + '"><sheets><sheet name="' + xml(nomi[0]) + '" sheetId="1" r:id="rId1"/><sheet name="' + xml(nomi[1] === nomi[0] ? nomi[1].slice(0, 29) + ' 2' : nomi[1]) + '" sheetId="2" r:id="rId2"/></sheets></workbook>'],
-        ['xl/_rels/workbook.xml.rels', X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + R + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + R + '/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="' + R + '/styles" Target="styles.xml"/><Relationship Id="rId4" Type="' + R + '/sharedStrings" Target="sharedStrings.xml"/></Relationships>'],
-        ['xl/worksheets/sheet1.xml', uno],
-        ['xl/worksheets/sheet2.xml', due_],
+        ['xl/workbook.xml', X + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="' + R + '"><sheets>' + perFoglio(function (f, n) { return '<sheet name="' + xml(f.nome) + '" sheetId="' + n + '" r:id="rId' + n + '"/>'; }) + '</sheets></workbook>'],
+        ['xl/_rels/workbook.xml.rels', X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + perFoglio(function (f, n) { return '<Relationship Id="rId' + n + '" Type="' + R + '/worksheet" Target="worksheets/sheet' + n + '.xml"/>'; }) + '<Relationship Id="rId' + (fogli.length + 1) + '" Type="' + R + '/styles" Target="styles.xml"/><Relationship Id="rId' + (fogli.length + 2) + '" Type="' + R + '/sharedStrings" Target="sharedStrings.xml"/></Relationships>'],
         ['xl/styles.xml', STILI],
         ['xl/sharedStrings.xml', X + '<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="' + usi + '" uniqueCount="' + stringhe.length + '">' + stringhe.join('') + '</sst>'],
-      ].map(function (f) {
+      ].concat(
+        fogli.map(function (f, i) {
+          return ['xl/worksheets/sheet' + (i + 1) + '.xml', f.xml];
+        }),
+      ).map(function (f) {
         return { nome: f[0], dati: utf8(f[1]) };
       }),
       adesso,
@@ -1025,7 +1098,7 @@
     ripetizioneDi: ripetizioneDi,
     linkDi: linkDi,
     noteDi: noteDi,
-    pochi: pochi,
+    plurale: plurale,
     perPromemoria: perPromemoria,
     titoloDi: titoloDi,
     taglia: taglia,
@@ -1035,6 +1108,7 @@
     comeCsv: comeCsv,
     comeMarkdown: comeMarkdown,
     comeXlsx: comeXlsx,
+    rimastiDi: rimastiDi,
     corteXlsx: corteXlsx,
     comeIcs: comeIcs,
     soloQueste: soloQueste,

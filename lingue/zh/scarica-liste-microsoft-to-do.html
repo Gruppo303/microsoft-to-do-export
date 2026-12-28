@@ -16,7 +16,7 @@
           <p class="lettore-zona-titolo">用你使用 To Do 的账户登录</p>
           <p class="tenue">会打开 Microsoft 的页面：点同意，就自动回到这里。</p>
           <button type="button" class="pulsante grande lettore-scegli" data-entra>使用 Microsoft 登录</button>
-          <label class="piccolo"><input type="checkbox" data-allegati checked> 附件也一起取（耗时更长）</label>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> 也尝试获取附件（对个人账户，Microsoft 目前会拒绝）</label>
           <button type="button" class="trasloco-testo" data-esempio>先用示例列表看看怎么用</button>
           <p class="lettore-garanzia"><b>列表从 Microsoft 直接到你的浏览器。</b>这个页面只向 Microsoft 要一项权限：读取你的任务。一切都在这里准备好，不经过我们的服务器。<a href="#controlla">如何验证</a></p>
           <div class="trasloco-dubbi">
@@ -41,8 +41,14 @@
         <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
           <h2 class="lettore-riassunto">这就是你的列表。</h2>
           <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>在 {{app}} 里查看</button></p>{{/registrati}}
           <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>使用 Microsoft 登录</button></div>
           <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>附件仍留在 To Do 中的任务</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
 
           <section class="trasloco-passo" aria-labelledby="quali-titolo">
             <div class="trasloco-testa">
@@ -64,7 +70,8 @@
               <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>提醒事项</b><small>Apple</small></button>
             </div>
 
-            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
               <p>列表、步骤、截止日期、提醒、重复和备注都会回到原位，电脑和手机上都一样。{{app}} 会在浏览器中打开：注册一个{{#gratis}}免费{{/gratis}}账户或登录已有账户，看看要导入什么，然后确认。</p>
               <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>把列表带到 {{app}}</a>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>使用 Microsoft 登录</button>
@@ -93,7 +100,7 @@
             </div>
 
             {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
-              <p>列表、任务、步骤、备注、截止日期和完成标记会按原顺序搬过去。Google Tasks 只保留日期，不保留时间，重复需要手动重新设置：时间和重复方式会写在备注里。</p>
+              <p>列表、任务、步骤、备注、截止日期和完成标记会搬过去。Google Tasks 只保留日期，不保留时间，重复需要手动重新设置：时间和重复方式会写在备注里。</p>
               <button type="button" class="pulsante" data-fai="google" data-solo-vere>使用 Google 登录并带走列表</button>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>使用 Microsoft 登录</button>
               <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
@@ -117,6 +124,10 @@
               <p>截止日期、时间和重复方式会以文字写在标题旁边，备注带不过去。如果你需要到时会提醒的日期，Apple 日历的文件可以一次全部带过去。</p>
               <p class="piccolo tenue">Microsoft 也提供一种办法：在 iPhone 上添加这个账户，任务就会出现在“提醒事项”里。不过它们仍留在 Microsoft 账户中：要在停用后保留，需要移到你自己的列表里。 <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Microsoft 的指南（英文）</a></p>
             </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>文件只是副本，不会更新。如果想继续勾选待办，看看你的列表在 {{app}} 里的样子。</p>
+              <button type="button" class="secondario" data-guarda>在 {{app}} 里查看</button>
+            </div>{{/registrati}}
           </section>
 
           <section class="trasloco-passo" data-condivise hidden>
@@ -132,7 +143,7 @@
 
           <section class="trasloco-passo">
             <h3>再留一份完整副本</h3>
-            <p>包含所有列表，以及 Microsoft 为每个任务提供的全部内容，已完成的任务和附件也在内。点一下就好，一年后你可能会想要它。</p>
+            <p>包含所有列表，以及 Microsoft 为每个任务提供的全部内容，已完成的任务也在内，还有 Microsoft 允许读取的附件。点一下就好，一年后你可能会想要它。</p>
             <div class="lettore-pulsanti">
               <button type="button" class="secondario" data-scarica-zip>完整副本（.zip）</button>
               <button type="button" class="secondario" data-scarica-csv>表格（.csv）</button>
@@ -164,7 +175,7 @@
             <tr><th scope="row">重要</th><td class="si">是</td><td class="si">是</td><td>写在说明里</td>{{#google}}<td>写在备注里</td>{{/google}}<td>写在标题里</td></tr>
             <tr><th scope="row">无日期的任务</th><td class="si">是</td><td class="si">是</td><td class="no">否</td>{{#google}}<td class="si">是</td>{{/google}}<td class="si">是</td></tr>
             <tr><th scope="row">已完成的任务</th><td class="si">是</td><td class="si">是</td><td class="no">否</td>{{#google}}<td class="si">是</td>{{/google}}<td class="no">否</td></tr>
-            <tr><th scope="row">附件</th><td class="si">是</td><td>仅名称</td><td>仅名称</td>{{#google}}<td>仅名称</td>{{/google}}<td class="no">否</td></tr>
+            <tr><th scope="row">附件</th><td>仅当 Microsoft 提供时</td><td>仅作标注</td><td>仅作标注</td>{{#google}}<td>仅作标注</td>{{/google}}<td class="no">否</td></tr>
           </tbody>
         </table>
       </div>
@@ -176,7 +187,7 @@
     <div class="contenitore stretto testo-guida">
       <h2 id="app-titolo">如果你在给待办事项找个新去处</h2>
       <p>{{app}} 是本站的{{#gratis}}免费{{/gratis}}程序：列表和截止日期、桌面便利贴，还有像说话一样写出来的提醒。在电脑上没有网络也能用，也可以在浏览器和手机上使用。</p>
-      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
       {{dettagli_scarica}}
     </div>
   </section>
@@ -205,7 +216,7 @@
         </details>
         <details>
           <summary>有些附件没带过来。</summary>
-          <div class="risposta"><p>超过 25 MB 的附件、总量超出 1 GB 的部分，以及 Microsoft 不允许读取的附件会留在原处：请从 To Do 下载。完整副本里列有它们的名称。</p></div>
+          <div class="risposta"><p>对个人账户，Microsoft 目前不向本页面提供附件，连名称也不提供（2026 年 12 月 27 日核实），尽管其文档写明只读权限就够了。对工作或学校账户，页面会尝试获取。如果 Microsoft 拒绝，我们会告诉你哪些任务有附件：请在 To Do 中打开这些任务，并在 2027 年 6 月 30 日之前下载文件。超过 25 MB 的附件和总量超出 1 GB 的部分也会留在那里。</p></div>
         </details>
         <details>
           <summary>手机上能用吗？</summary>
@@ -230,13 +241,20 @@
     "allegatiUno": "1 个附件",
     "liste": "{n} 个列表",
     "listeUno": "1 个列表",
-    "saltati": "有 {n} 个附件留在了 Microsoft（太大或无法读取）：文件里列有它们的名称。",
-    "saltatiUno": "有 1 个附件留在了 Microsoft（太大或无法读取）：文件里列有它的名称。",
+    "saltati": "有 {n} 个附件留在了 Microsoft（太大或无法读取）。",
+    "saltatiUno": "有 1 个附件留在了 Microsoft（太大或无法读取）。",
+    "negati": "Microsoft 没有提供 {n} 个任务的附件，连名称也没有。它们仍在 To Do 中：请在 2027 年 6 月 30 日之前从那里下载。",
+    "negatiUno": "Microsoft 没有提供 1 个任务的附件，连名称也没有。它们仍在 To Do 中：请在 2027 年 6 月 30 日之前从那里下载。",
+    "doveRimasti": "清单见下方，Excel 中也有单独的工作表。",
     "mancate": "Microsoft 不允许读取这些列表，所以这里没有：{liste}。",
     "corte": "有 {n} 条很长的备注会被缩短：完整内容在完整副本里。",
     "corteUno": "有 1 条很长的备注会被缩短：完整内容在完整副本里。",
     "annullato": "已停止读取。你随时可以重新开始。",
     "sonoFinte": "这些是示例列表，不是你的。文件可以下载打开。", "titoloFinte": "列表看起来是这样的。", "scaricato": "已下载：{nome}。可以在这台设备的下载内容里找到。", "tuttoFatto": "所选列表里没有未完成的任务：请选择其他列表，或同时勾选已完成的任务。",
+    "vista": "在 {{app}} 里是这样的",
+    "vistaTutte": "所有列表",
+    "vistaProva": "试着勾选一项：这只是预览，什么都不会改变。",
+    "vistaParti": {"ritardo": "已逾期", "oggi": "今天", "prossimi": "未来 7 天", "dopo": "以后", "senza": "没有日期"},
     "condivisa": "已共享",
     "daFareFatte": "{a} 个待办，{b} 个已完成",
     "fatteAnche": "已完成的任务也带走（{n} 个）",
@@ -287,6 +305,7 @@
     "colonneListe": ["列表", "待办", "已完成", "共享"],
     "foglioAttivita": "任务",
     "foglioListe": "列表",
+    "foglioRimasti": "仍在 To Do 中的附件",
     "condivisaDaTe": "由你共享",
     "condivisaDaAltri": "与你共享",
     "stati": { "notStarted": "未开始", "inProgress": "进行中", "completed": "已完成", "waitingOnOthers": "等待中", "deferred": "已推迟" },
@@ -302,7 +321,8 @@
     "siRipete": "重复",
     "importante": "重要",
     "allegatiRimasti": "附件（见完整副本）：",
-    "allegatoIgnoto": "附件（Microsoft 未提供名称）",
+    "allegatoIgnoto": "仍在 To Do 中的附件（Microsoft 未提供名称）",
+    "rimasto": "仍在 To Do 中",
     "nomeCalendario": "Microsoft To Do",
     "nomeZip": "microsoft-to-do-lists",
     "nomeCsv": "lists.csv",

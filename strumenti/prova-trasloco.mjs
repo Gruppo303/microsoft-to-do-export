@@ -19,6 +19,7 @@ const qui = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 const T = require(join(qui, '../static/trasloco.js'));
 const G = require(join(qui, '../static/trasloco-google.js'));
+const V = require(join(qui, '../static/trasloco-vista.js'));
 const pagina = readFileSync(join(qui, '../pagine/scarica-liste-microsoft-to-do.html'), 'utf8');
 const da = pagina.indexOf('id="testi-todo">') + 16;
 const t = JSON.parse(pagina.slice(da, pagina.indexOf('</script>', da)));
@@ -214,9 +215,39 @@ for i in range(int(sys.argv[2])):
   return casi.length + ' casi';
 });
 await prova('tabella: ogni colonna ha la sua cella, collegamenti e allegati compresi', () => {
-  const righe = T.comeCsv([{ displayName: 'L', tasks: [{ title: 'x', status: 'notStarted', linkedResources: [{ webUrl: 'https://a.example/b' }], attachments: [{ name: 'foto.jpg' }, { name: null }] }] }], t).split('\r\n');
-  uguali(righe[1].split(t.separatore).slice(11), ['', 'https://a.example/b', `"foto.jpg\n${t.allegatoIgnoto}"`], 'in fondo');
+  const righe = T.comeCsv([{ displayName: 'L', tasks: [{ title: 'x', status: 'notStarted', linkedResources: [{ webUrl: 'https://a.example/b' }], attachments: [{ name: 'foto.jpg', file: 'attachments/1.bin' }, { name: 'video.mov', skipped: 'too_big' }, { name: null }] }] }], t).split('\r\n');
+  uguali(righe[1].split(t.separatore).slice(11), ['', 'https://a.example/b', `"foto.jpg\nvideo.mov (${t.rimasto})\n${t.allegatoIgnoto}"`], 'in fondo');
   uguali(righe[1].split(t.separatore).length, righe[0].split(t.separatore).length, 'colonne');
+});
+await prova('elenchi: la virgola è quella della scrittura', () => {
+  const l = { displayName: 'L', tasks: [{ title: 'x', status: 'notStarted', recurrence: { pattern: { type: 'weekly', interval: 1, daysOfWeek: ['monday', 'friday'] } } }] };
+  for (const [lingua, virgola] of [['it', ', '], ['ja', '、'], ['zh', '、'], ['tw', '、'], ['ar', '، ']]) {
+    const f = lingua === 'it' ? pagina : readFileSync(join(qui, `../lingue/${lingua}/scarica-liste-microsoft-to-do.html`), 'utf8');
+    const da = f.indexOf('id="testi-todo">') + 16;
+    const suoi = JSON.parse(f.slice(da, f.indexOf('</script>', da)));
+    const testo = T.comeMarkdown([l], suoi);
+    att(testo.includes(suoi.giorni.monday + virgola + suoi.giorni.friday), `${lingua}: ${testo}`);
+  }
+});
+await prova('excel: gli allegati rimasti in To Do hanno un foglio loro, anche di ciò che non si porta', () => {
+  const negato = [{ name: null, file: null, skipped: 'unreadable' }];
+  const lette = [{ displayName: 'Casa', tasks: [
+    { title: 'Aperta', status: 'notStarted', attachments: negato },
+    { title: 'Già fatta', status: 'completed', attachments: [{ name: 'fattura.pdf', skipped: 'too_big' }, { name: 'arrivato.txt', file: 'attachments/1.bin' }] },
+    { title: 'Senza sceglierli', status: 'notStarted', attachments: [{ name: 'x.txt', skipped: 'not_requested' }] },
+  ] }];
+  uguali(T.rimastiDi(lette).map((r) => r.attivita.title + ' ' + r.file.length), ['Aperta 1', 'Già fatta 1'], 'quali');
+  const f = join(dir, 'rimasti.xlsx');
+  writeFileSync(f, T.comeXlsx(T.scegli(lette, null, false), t, null, lette));
+  att(/No errors detected/.test(execFileSync('unzip', ['-t', f], { encoding: 'utf8' })), 'zip');
+  const leggi = (n) => execFileSync('unzip', ['-p', f, n], { encoding: 'utf8' });
+  att(leggi('xl/worksheets/sheet3.xml').includes('<autoFilter ref="A1:D3"/>'), 'due righe e i titoli');
+  att(leggi('xl/sharedStrings.xml').includes(`fattura.pdf (${t.rimasto})`), 'quella già fatta, col nome');
+  att(!execFileSync('unzip', ['-l', xlsx], { encoding: 'utf8' }).includes('sheet3') || T.rimastiDi(LISTE).length, 'senza allegati rimasti niente foglio');
+  uguali(T.comeCsv([{ displayName: 'L', tasks: [{ title: 'x', status: 'notStarted', attachments: [{ name: null, file: 'attachments/7.bin' }] }] }], t).split('\r\n')[1].split(t.separatore).pop(), '7.bin', 'arrivato senza nome: non è rimasto');
+  if (spawnSync('soffice', ['--version']).status !== 0) return 'LibreOffice non c’è';
+  execFileSync('soffice', ['--headless', `-env:UserInstallation=file://${dir}/lo`, '--convert-to', 'csv:Text - txt - csv (StarCalc):44,34,76,1,,0,false,true,false,false,false,-1', '--outdir', dir, f], { stdio: 'ignore', env: { ...process.env, LC_ALL: 'C.UTF-8' } });
+  att(readFileSync(join(dir, `rimasti-${t.foglioRimasti}.csv`), 'utf8').includes('Casa,Già fatta,'), 'LibreOffice lo apre');
 });
 await prova('excel: una nota che in una cella non ci sta si conta', () => {
   const l = [{ tasks: [40000, 100].map((n) => ({ title: 'x', body: { contentType: 'text', content: 'n'.repeat(n) } })) }];
@@ -226,6 +257,13 @@ await prova('calendario: nota lunghissima, restano passaggi, promemoria e lista'
   const r = T.comeIcs([{ id: 'L', displayName: 'Casa', tasks: [{ id: 'q', title: 'x', status: 'notStarted', dueDateTime: giorno('2026-12-30'), body: { contentType: 'text', content: 'z'.repeat(9800) }, checklistItems: [{ displayName: 'ultimo passo' }] }] }], t);
   const d = /DESCRIPTION:(z.*)/.exec(r.file[0].replace(/\r\n /g, ''))[1];
   att(r.corte === 1 && d.includes('ultimo passo') && d.includes('Lista: Casa') && d.length < 8100, d.slice(-80));
+});
+await prova('calendario: «nella copia completa» solo per gli allegati che ci sono davvero', () => {
+  const con = (attachments) => T.comeIcs([{ id: 'L', displayName: 'Casa', tasks: [{ id: 'q', title: 'x', status: 'notStarted', dueDateTime: giorno('2026-12-30'), attachments }] }], t).file[0].replace(/\r\n /g, '').replace(/\\,/g, ',');
+  const uno = con([{ name: 'a.jpg', file: 'attachments/1.bin' }, { name: null, skipped: 'unreadable' }]);
+  att(uno.includes(t.allegatiRimasti + ' a.jpg\\n') && uno.includes(t.allegatoIgnoto), uno);
+  const niente = con([{ name: null, skipped: 'unreadable' }]);
+  att(!niente.includes(t.allegatiRimasti) && niente.includes(t.allegatoIgnoto), niente);
 });
 await prova('testo: una «İ» non sposta il taglio dei blocchi di stile', () => {
   uguali(T.testoDi({ contentType: 'html', content: '<p>İİİİİİİİ İzmir</p><STYLE>p{color:red}</STYLE><p>fine</p>' }), 'İİİİİİİİ İzmir\nfine', 'turco');
@@ -565,6 +603,70 @@ await prova('google: cento traslochi con titoli uguali, perdite a caso e riprese
     }
     uguali([ok, g.liste.length, g.liste.reduce((n, l) => n + l.items.length, 0)], [true, 3, 90], 'seme ' + seme);
   }
+});
+
+await prova('«Così le vedi in Spuntly»: le sezioni di «Da fare», coi giorni di questo computer', () => {
+  const utc = (x) => ({ dateTime: x + '.0000000', timeZone: 'UTC' });
+  const a = (title, x = {}) => ({ id: title, title, status: 'notStarted', importance: 'normal', ...x });
+  const adesso = new Date(2027, 0, 12, 9, 0);
+  const liste = [
+    { id: 'A', displayName: 'Casa', tasks: [
+      a('senza'),
+      a('fatta', { status: 'completed', dueDateTime: utc('2027-01-12T00:00:00') }),
+      a('oggi', { dueDateTime: utc('2027-01-12T00:00:00') }),
+      a('oggi importante', { dueDateTime: utc('2027-01-12T00:00:00'), importance: 'high' }),
+      a('oggi alle sei', { dueDateTime: utc('2027-01-12T00:00:00'), isReminderOn: true, reminderDateTime: utc('2027-01-12T17:00:00') }),
+      a('fra sette', { dueDateTime: utc('2027-01-19T00:00:00') }),
+    ] },
+    { id: 'B', displayName: 'Lavoro', tasks: [
+      a('ieri', { dueDateTime: utc('2027-01-11T00:00:00') }),
+      a('fra otto', { dueDateTime: utc('2027-01-20T00:00:00') }),
+      // Senza scadenza vale il promemoria; alle 23:30 UTC a Roma è già domani.
+      a('promemoria', { isReminderOn: true, reminderDateTime: utc('2027-01-12T23:30:00') }),
+      // Il promemoria di un altro giorno non dà l'ora alla scadenza.
+      a('avviso prima', { dueDateTime: utc('2027-02-01T00:00:00'), isReminderOn: true, reminderDateTime: utc('2027-01-30T08:00:00') }),
+    ] },
+  ];
+  const p = V.parti(liste, adesso);
+  const titoli = Object.fromEntries(Object.entries(p).map(([k, r]) => [k, r.map((x) => x.a.title + (x.ora ? ' ' + x.ora : ''))]));
+  uguali(titoli, {
+    ritardo: ['ieri'],
+    oggi: ['oggi alle sei 18:00', 'oggi importante', 'oggi'],
+    prossimi: ['promemoria 00:30', 'fra sette'],
+    dopo: ['fra otto', 'avviso prima'],
+    senza: ['senza'],
+  }, 'sezioni');
+  // Come arrivano davvero: chi si ripete segue il promemoria (o le 9 della scadenza), una volta
+  // passata va a più tardi oggi; un promemoria passato di chi non si ripete non arriva.
+  const ogni = (type) => ({ recurrence: { pattern: { type, interval: 1 }, range: { type: 'noEnd', startDate: '2026-01-01' } } });
+  const suona = (x) => ({ isReminderOn: true, reminderDateTime: utc(x) });
+  const arrivo = V.parti([
+    { id: 'E', displayName: 'Email', wellknownListName: 'flaggedEmails', tasks: [a('posta', { dueDateTime: utc('2027-01-12T00:00:00') })] },
+    { id: 'R', displayName: 'Ripetute', tasks: [
+      a('scaduta', { ...ogni('daily'), dueDateTime: utc('2027-01-08T00:00:00') }),
+      a('ripete senza ora', { ...ogni('weekly'), dueDateTime: utc('2027-01-15T00:00:00') }),
+      a('suona prima', { ...ogni('absoluteMonthly'), dueDateTime: utc('2027-01-31T00:00:00'), ...suona('2027-01-14T07:00:00') }),
+      a('ripete e basta', ogni('daily')),
+      a('mai vista', { ...ogni('hourly'), dueDateTime: utc('2027-01-11T00:00:00') }),
+      a('suonata', suona('2027-01-02T07:00:00')),
+      a('in corso', { status: 'inProgress' }),
+    ] },
+  ], adesso);
+  uguali(Object.fromEntries(Object.entries(arrivo).map(([k, r]) => [k, r.map((x) => x.a.title + (x.ora ? ' ' + x.ora : ''))])), {
+    ritardo: ['mai vista'],
+    oggi: ['scaduta 10:00'],
+    prossimi: ['suona prima 08:00', 'ripete senza ora 09:00'],
+    dopo: [],
+    senza: ['in corso', 'ripete e basta', 'suonata'],
+  }, 'come arrivano');
+  // Cento in ritardo non nascondono il resto: tre per sezione, sette in tutto.
+  const tante = V.inVista(V.parti([{ id: 'C', tasks: [...Array.from({ length: 100 }, (_, i) => a('r' + i, { dueDateTime: utc('2027-01-01T00:00:00') })), ...liste[0].tasks, ...liste[1].tasks] }], adesso));
+  uguali(tante.map((x) => [x.parte, x.tutte, x.righe.length]), [['ritardo', 101, 3], ['oggi', 3, 3], ['prossimi', 2, 1]], 'quante se ne vedono');
+  uguali(V.inVista(V.parti([{ id: 'C', tasks: Array.from({ length: 100 }, (_, i) => a('r' + i)) }], adesso)).map((x) => x.righe.length), [7], 'una sezione sola si prende tutto il posto');
+  const molte = [...Array.from({ length: 130 }, (_, i) => a('r' + i, { dueDateTime: utc('2027-01-01T00:00:00') })), ...liste[0].tasks];
+  uguali(V.inVista(V.parti([{ id: 'C', tasks: molte }], adesso), 50).map((x) => [x.parte, x.righe.length]), [['ritardo', 53], ['oggi', 3], ['prossimi', 1]], 'chi chiede altre righe non perde quelle che vedeva');
+  uguali(V.inVista(V.parti([{ id: 'C', tasks: Array.from({ length: 100 }, (_, i) => a('r' + i)) }], adesso), 50).map((x) => x.righe.length), [57], 'cinquanta in più');
+  uguali(V.inVista(V.parti([], adesso)), [], 'niente liste, niente righe');
 });
 
 rmSync(dir, { recursive: true, force: true });

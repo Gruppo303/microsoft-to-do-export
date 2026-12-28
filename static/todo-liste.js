@@ -229,15 +229,20 @@
   /**
    * Legge tutte le liste, quattro alla volta, e poi gli allegati: se l'accesso scade mentre
    * arrivano i file, le attività ci sono già tutte. `avanti(stato)` riceve { liste, fatte,
-   * attivita, allegati, saltati, mancate, attesa }. Restituisce { liste, files, stato }, le
-   * liste nell'ordine di Microsoft (files = allegati già numerati per lo zip; `mancate` = i
-   * nomi delle liste che Microsoft non ha lasciato leggere).
+   * attivita, allegati, saltati, negati, mancate, attesa }. Restituisce { liste, files, stato },
+   * le liste nell'ordine di Microsoft (files = allegati già numerati per lo zip; `mancate` = i
+   * nomi delle liste che Microsoft non ha lasciato leggere; `negati` = le attività di cui non ha
+   * dato gli allegati, nemmeno i nomi).
    */
   function leggiTutto(token, conAllegati, avanti, fermo) {
-    var stato = { liste: 0, fatte: 0, attivita: 0, allegati: 0, saltati: 0, mancate: [], attesa: 0 };
-    /** Perché non si chiedono più allegati: accesso scaduto, o Microsoft che non ce la fa. */
-    var basta = '';
-    var rotti = 0;
+    var stato = { liste: 0, fatte: 0, attivita: 0, allegati: 0, saltati: 0, negati: 0, mancate: [], attesa: 0 };
+    /**
+     * Quante volte di fila Microsoft non ha dato gli elenchi degli allegati, o i file; `basta` = perché
+     * non si chiedono più (accesso negato o scaduto, o Microsoft che non ce la fa). Contati a parte:
+     * dove nega i file può dare l'elenco, e il nome serve lo stesso.
+     */
+    var elenchi = { rotti: 0, basta: '' };
+    var scarichi = { rotti: 0, basta: '' };
     var g = lettore(token, fermo, function (secondi) {
       stato.attesa = secondi;
       avanti(stato);
@@ -251,31 +256,56 @@
     /**
      * Un allegato (o tutti quelli di un'attività) che Microsoft non dà resta là, e si dice. Se
      * cinque di fila si rompono dalla parte sua, gli altri non si chiedono più: aspettare ogni
-     * volta i tentativi di uno per uno terrebbe ferma la pagina per ore.
+     * volta i tentativi di uno per uno terrebbe ferma la pagina per ore. Un 401 qui di solito non è
+     * l'accesso scaduto: agli account personali Microsoft nega così gli allegati, mentre tutto il
+     * resto si legge (docs/dev/trasloco-todo.md).
      */
-    function resta(e) {
-      if (e.codice === 'accesso' || (e.codice === 'server' && ++rotti >= 5)) basta = basta || e.codice;
+    function resta(e, conto) {
+      if ((e.codice === 'accesso' || e.codice === 'server') && ++conto.rotti >= 5) conto.basta = conto.basta || e.codice;
       return e.codice === 'accesso' || e.codice === 'richiesta' || e.codice === 'casella' || e.codice === 'server';
     }
 
     function allegatiDi(u, t) {
-      return (basta ? Promise.reject(errore(basta)) : g.tutti(u)).then(
+      return (elenchi.basta ? Promise.reject(errore(elenchi.basta)) : g.tutti(u)).then(
         function (metas) {
+          elenchi.rotti = 0;
+          // Dice che ci sono allegati e ne dà zero: come se li avesse negati.
+          if (!metas.length) return negato(t);
           t.attachments = [];
           return metas.slice(0, 100).reduce(function (p, m) {
             return p.then(function () {
               return allegato(u, t, m);
             });
-          }, Promise.resolve());
+          }, Promise.resolve()).then(function () {
+            // Oltre cento non si scaricano, ma si dicono. In fondo: chi importa in Spuntly guarda i
+            // primi cento (crates/ar-import/src/todo.rs), e devono essere quelli arrivati.
+            metas.slice(100).forEach(function (m) {
+              t.attachments.push({ name: m.name || null, contentType: m.contentType || null, size: m.size || 0, file: null, skipped: conAllegati ? 'too_many' : 'not_requested' });
+              if (conAllegati) stato.saltati++;
+            });
+          });
         },
         function (e) {
           // Microsoft può dare le attività e negare gli allegati: restano là, e si dice. Non si
           // perde tutto il resto per un permesso in meno.
-          if (!resta(e)) throw e;
-          t.attachments = [{ name: null, contentType: null, size: 0, file: null, skipped: 'unreadable' }];
-          stato.saltati++;
+          if (!resta(e, elenchi)) throw e;
+          negato(t);
         },
       );
+    }
+
+    function negato(t) {
+      t.attachments = [{ name: null, contentType: null, size: 0, file: null, skipped: 'unreadable' }];
+      stato.negati++;
+    }
+
+    /** I byte scritti nell'elenco; se sono rovinati è un allegato che non si legge, non una lettura che cade. */
+    function daBase64(s) {
+      try {
+        return Promise.resolve(base64InByte(s));
+      } catch (e) {
+        return Promise.reject(errore('richiesta'));
+      }
     }
 
     function allegato(u, t, m) {
@@ -292,10 +322,16 @@
       }
       // Contati prima di chiederli: se ne leggono più di uno insieme.
       totale += voce.size;
-      var dati = typeof m.contentBytes === 'string' ? Promise.resolve(base64InByte(m.contentBytes)) : basta ? Promise.reject(errore(basta)) : g.get(u + '/' + encodeURIComponent(m.id) + '/$value', true);
+      var dati = typeof m.contentBytes === 'string' ? daBase64(m.contentBytes) : scarichi.basta ? Promise.reject(errore(scarichi.basta)) : g.get(u + '/' + encodeURIComponent(m.id) + '/$value', true);
       return dati.then(
         function (b) {
-          rotti = 0;
+          scarichi.rotti = 0;
+          // Un file arrivato vuoto, che di là non lo è, non è un file salvato.
+          if (!b.length && voce.size > 0) {
+            voce.skipped = 'unreadable';
+            stato.saltati++;
+            return;
+          }
           if (b.length > MAX_ALLEGATO) {
             voce.skipped = 'too_big';
             stato.saltati++;
@@ -310,7 +346,7 @@
         function (e) {
           // La rete giù ferma tutto (mai «pronto» con allegati persi in silenzio); un allegato che
           // Microsoft non dà, o l'accesso scaduto, si salta e si conta.
-          if (!resta(e)) throw e;
+          if (!resta(e, scarichi)) throw e;
           voce.skipped = 'unreadable';
           stato.saltati++;
         },
@@ -447,9 +483,14 @@
     if (radice) pagina(w, radice);
   }
 
-  /** Un indirizzo di questo sito e basta: niente «//altrove» né «https:». */
+  /** Un indirizzo di questo sito e basta: niente «//altrove» né «https:»; dopo il `?` solo `lang=it`. */
   function nostra(p) {
-    return typeof p === 'string' && /^\/[a-z0-9][a-z0-9\/-]*$/.test(p) && p.indexOf('//') < 0;
+    return typeof p === 'string' && /^\/[a-z0-9][a-z0-9\/-]*(\?lang=it)?$/.test(p) && p.indexOf('//') < 0;
+  }
+
+  /** Dove tornare dopo l'accesso: `lang=it` resta, se no chi ha il browser in inglese torna sulla pagina inglese. */
+  function daRitrovare(l) {
+    return l.pathname + (new URLSearchParams(l.search).get('lang') === 'it' ? '?lang=it' : '');
   }
 
   /** L'archivio da cui le prende lo spazio delle note (apps/web/src/trasloco.ts): stessi nomi. */
@@ -708,10 +749,8 @@
     function numero(n) {
       return n.toLocaleString(t.locale);
     }
-    // In polacco e in ceco da 2 a 4 c'è una forma a parte: «…Pochi», dove la lingua ce l'ha.
     function plurale(chiave, n) {
-      var pochi = t[chiave + 'Pochi'];
-      return f(n === 1 ? t[chiave + 'Uno'] : pochi && F.pochi(n, t) ? pochi : t[chiave], { n: numero(n) });
+      return f(F.plurale(chiave, n, t), { n: numero(n) });
     }
     /** «Casa, Lavoro e Libri», come si scrive nella lingua della pagina. */
     function inFila(nomi) {
@@ -782,7 +821,7 @@
       var state = casuale(18);
       crypto.subtle.digest('SHA-256', F.utf8(verifier)).then(function (h) {
         try {
-          w.sessionStorage.setItem(ANDATA, JSON.stringify({ verifier: verifier, state: state, pagina: w.location.pathname, allegati: !!(conAllegati && conAllegati.checked) }));
+          w.sessionStorage.setItem(ANDATA, JSON.stringify({ verifier: verifier, state: state, pagina: daRitrovare(w.location), allegati: !!(conAllegati && conAllegati.checked) }));
         } catch (e) {
           return sbaglio('memoria');
         }
@@ -808,7 +847,7 @@
     });
     qs('[data-esempio]').addEventListener('click', function () {
       scrivi(stato, '');
-      mostra({ liste: esempio(t, new Date()), files: [], stato: { saltati: 0, mancate: [] } }, true);
+      mostra({ liste: esempio(t, new Date()), files: [], stato: { saltati: 0, negati: 0, mancate: [] } }, true);
     });
 
     // --- Di ritorno da Microsoft ---
@@ -925,7 +964,23 @@
       scrivi(qs('[data-avvisi]'), [
         letto.stato.mancate.length ? f(t.mancate, { liste: inFila(letto.stato.mancate.map(function (x) { return x || t.senzaNome; })) }) : '',
         letto.stato.saltati ? plurale('saltati', letto.stato.saltati) : '',
+        letto.stato.negati ? plurale('negati', letto.stato.negati) : '',
+        letto.stato.saltati || letto.stato.negati ? t.doveRimasti : '',
       ].filter(Boolean).join(' '));
+      // Dove andare a prendere gli allegati rimasti in To Do: attività, lista e, se si sa, il nome.
+      var rimasti = qs('[data-rimasti-elenco]');
+      rimasti.textContent = '';
+      F.rimastiDi(letto.liste).forEach(function (r) {
+        var riga = doc.createElement('li');
+        var titolo = doc.createElement('b');
+        titolo.textContent = r.attivita.title || t.senzaTitolo;
+        riga.append(titolo, ' · ' + (r.lista.displayName || t.senzaNome));
+        if (r.attivita.status === 'completed') riga.append(' · ' + t.stati.completed);
+        var nomi = r.file.map(function (x) { return x.name; }).filter(Boolean);
+        if (nomi.length) riga.append(' · ' + nomi.join(', '));
+        rimasti.append(riga);
+      });
+      qs('[data-rimasti]').hidden = !rimasti.firstChild;
       qs('[data-riga-fatte]').hidden = !giaFatte;
       qs('[data-conto-fatte]').textContent = f(t.fatteAnche, { n: numero(giaFatte) });
 
@@ -978,6 +1033,18 @@
 
       // Dove.
       var dove = '';
+      // Le liste come si vedono in Spuntly (trasloco-vista.js), e l'invito a guardarle dopo un file.
+      var perSpuntly = qs('[data-dove="spuntly"]');
+      var vista = perSpuntly && w.SpuntlyTraslocoVista ? w.SpuntlyTraslocoVista.vista(qs('[data-vista]'), t) : null;
+      var poi = perSpuntly && qs('[data-poi]');
+      qsa('[data-guarda]').forEach(function (b) {
+        b.onclick = function () {
+          scegliDove(perSpuntly);
+          var p = qs('[data-pannello="spuntly"]');
+          p.focus({ preventScroll: true });
+          p.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        };
+      });
       qsa('[data-dove]').forEach(function (b) {
         b.setAttribute('aria-pressed', 'false');
         // Sul telefono il tasto premuto resta sopra lo schermo: il riquadro dice dove si è.
@@ -985,21 +1052,25 @@
         titolo.textContent = b.querySelector('b').textContent;
         qs('[data-pannello="' + b.getAttribute('data-dove') + '"]').prepend(titolo);
         b.onclick = function () {
-          dove = b.getAttribute('data-dove');
-          qsa('[data-dove]').forEach(function (x) {
-            x.setAttribute('aria-pressed', String(x === b));
-          });
-          qsa('[data-pannello]').forEach(function (p) {
-            p.hidden = p.getAttribute('data-pannello') !== dove;
-          });
-          cambiato();
+          scegliDove(b);
           var aperto = qs('[data-pannello="' + dove + '"]');
           if (aperto.getBoundingClientRect().bottom > w.innerHeight) aperto.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         };
       });
+      function scegliDove(b) {
+        dove = b.getAttribute('data-dove');
+        qsa('[data-dove]').forEach(function (x) {
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        qsa('[data-pannello]').forEach(function (p) {
+          p.hidden = p.getAttribute('data-pannello') !== dove;
+        });
+        cambiato();
+      }
 
       /** Ciò che dipende dalle liste scelte: avvisi, indirizzo per Spuntly, tasti spenti. */
       function cambiato() {
+        if (dove === 'spuntly' && vista) vista.disegna(portate());
         var giro = ++via;
         var p = portate();
         var n = p.reduce(function (m, l) { return m + l.tasks.length; }, 0);
@@ -1008,6 +1079,7 @@
         qsa('[data-fatto]').forEach(function (x) {
           x.hidden = true;
         });
+        if (poi) poi.hidden = true;
         qs('[data-scelte]').textContent = niente ? t.sceltaVuota : !n && giaFatte ? t.tuttoFatto : f(t.porti, { liste: plurale('liste', p.length), attivita: plurale('attivita', n) });
         qs('[data-tutte]').textContent = scelte.indexOf(false) >= 0 ? t.tutte : t.nessuna;
         qsa('[data-fai]').forEach(function (b) {
@@ -1164,7 +1236,9 @@
           no();
         }
       }
-      cambiato();
+      // Si parte da come si vedono in Spuntly: le altre strade sono i tasti accanto.
+      if (perSpuntly) scegliDove(perSpuntly);
+      else cambiato();
 
       // I file.
       function nome(est) {
@@ -1176,6 +1250,13 @@
         var riga = qs('[data-fatto="' + sotto + '"]');
         riga.textContent = f(t.scaricato, { nome: file });
         riga.hidden = false;
+        // Un file non si spunta: subito sotto si può guardare come vanno avanti le liste.
+        if (poi && dove !== 'spuntly') {
+          // Il calendario in più parti ha i suoi tasti sotto la riga: prima quelli.
+          (sotto === 'calendario' ? qs('[data-parti]') : riga).after(poi);
+          poi.hidden = false;
+          if (poi.getBoundingClientRect().bottom > w.innerHeight) poi.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
       }
       /** `cosa` = tutto ciò che si è letto (la copia completa), o solo le liste scelte (per Spuntly). */
       function comeZip(cosa) {
@@ -1188,7 +1269,7 @@
         }
       }
       qs('[data-fai="excel"]').onclick = function () {
-        salva('excel', nome('.xlsx'), F.comeXlsx(portate(), t), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        salva('excel', nome('.xlsx'), F.comeXlsx(portate(), t, null, letto.liste), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
       };
       qs('[data-fai="calendario"]').onclick = function () {
         var r = F.comeIcs(portate(), t);
@@ -1320,6 +1401,7 @@
     codiceAccesso: codiceAccesso,
     esempio: esempio,
     nostra: nostra,
+    daRitrovare: daRitrovare,
     RITORNO: RITORNO,
   };
 });

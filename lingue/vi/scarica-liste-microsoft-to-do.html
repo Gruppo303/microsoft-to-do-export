@@ -1,0 +1,347 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">Công cụ miễn phí</span>
+      <h1>Danh sách Microsoft To Do của bạn, muốn đưa đi đâu cũng được.</h1>
+      <p>Sang Excel, sang lịch, {{#google}}sang Google Tasks, {{/google}}sang Lời nhắc của Apple hoặc sang {{app}}. Miễn phí, không phải cài gì.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft đã thông báo</a>: các ứng dụng To Do sẽ ngừng hoạt động ngày 30 tháng 6, 2027.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="Mang danh sách đi cùng bạn">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">Đăng nhập bằng tài khoản bạn dùng cho To Do</p>
+          <p class="tenue">Trang của Microsoft sẽ mở ra. Bấm đồng ý là quay lại đây.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>Đăng nhập bằng Microsoft</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Thử lấy cả tệp đính kèm (với tài khoản cá nhân, Microsoft hiện đang từ chối)</label>
+          <button type="button" class="trasloco-testo" data-esempio>Xem thử trước, với danh sách mẫu</button>
+          <p class="lettore-garanzia"><b>Danh sách đi thẳng từ Microsoft đến trình duyệt của bạn.</b> Trang chỉ xin Microsoft một quyền duy nhất, đọc các việc của bạn, rồi chuẩn bị mọi thứ ngay tại đây: không đi qua máy chủ của chúng tôi. <a href="#controlla">Cách kiểm tra</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>Microsoft hỏi bạn những gì</summary>
+              <p>Bạn sẽ thấy tên ứng dụng, {{app}}, và một quyền duy nhất: đọc các việc của bạn. Không email, không danh bạ, không tệp, và không có gì thay đổi được danh sách của bạn.</p>
+              <p>Cạnh tên có thể ghi “chưa được xác minh” (unverified). Microsoft thêm dòng này khi người làm ứng dụng chưa tham gia chương trình dành cho công ty đối tác.</p>
+            </details>
+            <details data-lavoro>
+              <summary>Tài khoản cơ quan hoặc trường học: thường cần thêm một quyền</summary>
+              <p>Ở đó, người quản lý tài khoản quyết định, và thường phải cho phép một lần cho tất cả. Nếu bạn bị chặn khi đăng nhập, hãy gửi cho họ tin nhắn này.</p>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="Tin nhắn cho người quản lý tài khoản" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>Sao chép tin nhắn</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="Danh sách đã đọc" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>Dừng</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">Danh sách của bạn đây.</h2>
+          <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>Xem trong {{app}}</button></p>{{/registrati}}
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Đăng nhập bằng Microsoft</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>Những việc có tệp đính kèm còn ở To Do</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. Lấy những danh sách nào</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. Đưa đi đâu</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>đâu vào đấy</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>hoặc Google Trang tính</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>Lịch</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Tasks</b><small>kèm các bước</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Lời nhắc</b><small>của Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
+              <p>Danh sách, các bước, hạn chót, lời nhắc, lịch lặp lại và ghi chú về đúng chỗ, trên máy tính và điện thoại. {{app}} mở trong trình duyệt: tạo {{#gratis}}miễn phí một {{/gratis}}tài khoản hoặc đăng nhập, xem những gì sắp chuyển vào rồi xác nhận.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Đưa danh sách sang {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Đăng nhập bằng Microsoft</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>Tải tệp zip</button>
+              <p class="piccolo tenue" data-solo-vere>Danh sách chuyển sang {{app}} ngay trong trình duyệt này, không ra ngoài. Nếu bạn không đưa vào, {{app}} sẽ xóa chúng ở lần mở đầu tiên sau hai giờ. Khi bạn xác nhận, ghi chú được lưu vào tài khoản {{app}} của bạn.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>Một tệp, mỗi việc một dòng: hạn chót và lời nhắc là ngày tháng thật, bộ lọc đã bật sẵn. Trang thứ hai là các danh sách. Mở được cả bằng Google Trang tính, LibreOffice và Numbers.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">Tải cho Excel (.xlsx)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>Mỗi việc chưa xong có hạn chót hoặc lời nhắc sẽ thành một sự kiện, việc nào lặp lại thì vẫn lặp lại. Ghi chú, các bước và link nằm trong phần mô tả.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">Tải lịch (.ics)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>Google Calendar</b> chỉ đọc tệp này trên máy tính: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=vi" rel="noopener">cách làm, trong phần trợ giúp của Google</a>.</li>
+                <li><b>Lịch của Apple:</b> mở tệp vừa tải rồi chọn lịch muốn đưa vào.</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/vi-vn/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">cách làm, trong phần trợ giúp của Microsoft</a>.</li>
+              </ul>
+              <p class="piccolo tenue">Nên tạo một lịch mới chỉ cho những việc này: nếu đổi ý, bạn xóa lịch đó đi và lịch cũ vẫn như trước.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>Danh sách, việc, các bước, ghi chú, hạn chót và dấu tích đều được chuyển sang. Google Tasks giữ ngày nhưng không giữ giờ, và lịch lặp lại phải tự đặt lại: giờ và lịch lặp lại được ghi trong phần ghi chú.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>Đăng nhập Google và đưa danh sách sang</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>Đăng nhập bằng Microsoft</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="Việc đã đưa sang Google" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>Dừng</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>Mở Google Tasks</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>Danh sách đi thẳng từ trình duyệt của bạn đến Google, không qua chúng tôi. Nếu bạn đã có danh sách trùng tên, danh sách đó không bị động đến: danh sách mới sẽ tên là “… (To Do)”.</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>Lời nhắc của Apple không mở được loại tệp nào, nên ở đây phải sao chép rồi dán, từng danh sách một.</p>
+              <p class="lettore-avviso">Cách này dùng được trên máy Mac, từ macOS 27 trở lên. Trên iPhone và các hệ điều hành cũ hơn, mọi dòng sẽ dồn vào một lời nhắc duy nhất.</p>
+              <ol class="trasloco-passi">
+                <li>Trong Lời nhắc, tạo một danh sách cùng tên rồi bắt đầu một lời nhắc mới trong đó.</li>
+                <li>Bấm “Sao chép” cạnh danh sách bên dưới.</li>
+                <li>Quay lại Lời nhắc rồi dán vào lời nhắc mới: mỗi dòng thành một lời nhắc.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>Hạn chót, giờ và lịch lặp lại được ghi cạnh tiêu đề, còn ghi chú thì không sang được. Nếu bạn cần được nhắc đúng ngày, tệp cho Lịch của Apple mang sang hết trong một lần.</p>
+              <p class="piccolo tenue">Microsoft cũng có một cách: thêm tài khoản vào iPhone là các việc hiện ra trong Lời nhắc. Nhưng chúng vẫn nằm trong tài khoản Microsoft: muốn giữ lại sau khi To Do ngừng hoạt động, hãy chuyển sang một danh sách của riêng bạn. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Hướng dẫn của Microsoft, bằng tiếng Anh</a></p>
+            </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>Tệp là một bản sao và không tự cập nhật. Nếu muốn tiếp tục đánh dấu việc đã xong, hãy xem danh sách của bạn trông thế nào trong {{app}}.</p>
+              <button type="button" class="secondario" data-guarda>Xem trong {{app}}</button>
+            </div>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>Bạn có dùng chung với ai không?</h3>
+            <p>Những danh sách này được dùng chung: <b data-condivise-nomi></b>. Không tệp nào mang theo được những người trong đó: mỗi người tự lấy một bản, rồi chia sẻ lại ở chỗ mới. Hãy gửi tin nhắn này cho những người cùng dùng với bạn.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="Tin nhắn cho những người dùng chung danh sách với bạn" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>Sao chép tin nhắn</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>Gửi</button>
+            </div>
+            {{#registrati}}<p>Nếu bạn đưa danh sách vào {{app}}, những người khác không phải làm lại từ đầu: bạn tạo link cho từng danh sách chung, ai có link thì xem được, tích được và thêm được, không cần tài khoản.</p>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>Giữ thêm một bản đầy đủ</h3>
+            <p>Tất cả danh sách, với mọi thứ Microsoft cung cấp cho từng việc, kể cả việc đã xong, và những tệp đính kèm Microsoft cho đọc. Chỉ một lần bấm, biết đâu năm sau bạn lại cần.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>Bản đầy đủ (.zip)</button>
+              <button type="button" class="secondario" data-scarica-csv>Bảng tính (.csv)</button>
+              <button type="button" class="secondario" data-scarica-md>Văn bản (.md)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>Làm lại với tài khoản khác</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">Những gì sang được, và sang đâu</h2>
+        <p>Mỗi ứng dụng giữ lại những thứ khác nhau. Đây là những gì mỗi nơi giữ được.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">Nội dung</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">Lịch</th>{{#google}}<th scope="col">Google Tasks</th>{{/google}}<th scope="col">Lời nhắc của Apple</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Danh sách</th><td class="si">có</td><td>trong một cột</td><td>trong phần mô tả</td>{{#google}}<td class="si">có</td>{{/google}}<td>từng danh sách một</td></tr>
+            <tr><th scope="row">Hạn chót</th><td class="si">có</td><td class="si">có</td><td class="si">có</td>{{#google}}<td>có ngày, không có giờ</td>{{/google}}<td>ghi trong tiêu đề</td></tr>
+            <tr><th scope="row">Lời nhắc có giờ</th><td class="si">có</td><td>ngày và giờ</td><td class="si">có, đúng giờ</td>{{#google}}<td>ghi trong ghi chú</td>{{/google}}<td>ghi trong tiêu đề</td></tr>
+            <tr><th scope="row">Lặp lại</th><td class="si">có</td><td>ghi bằng chữ</td><td class="si">có</td>{{#google}}<td>ghi trong ghi chú</td>{{/google}}<td>ghi trong tiêu đề</td></tr>
+            <tr><th scope="row">Các bước</th><td class="si">có, kèm dấu tích</td><td>trong một cột</td><td>trong phần mô tả</td>{{#google}}<td class="si">có, kèm dấu tích</td>{{/google}}<td>thành những dòng riêng</td></tr>
+            <tr><th scope="row">Ghi chú</th><td class="si">có</td><td class="si">có</td><td>trong phần mô tả</td>{{#google}}<td class="si">có</td>{{/google}}<td class="no">không</td></tr>
+            <tr><th scope="row">Quan trọng</th><td class="si">có</td><td class="si">có</td><td>trong phần mô tả</td>{{#google}}<td>ghi trong ghi chú</td>{{/google}}<td>ghi trong tiêu đề</td></tr>
+            <tr><th scope="row">Việc không có ngày</th><td class="si">có</td><td class="si">có</td><td class="no">không</td>{{#google}}<td class="si">có</td>{{/google}}<td class="si">có</td></tr>
+            <tr><th scope="row">Việc đã xong</th><td class="si">có</td><td class="si">có</td><td class="no">không</td>{{#google}}<td class="si">có</td>{{/google}}<td class="no">không</td></tr>
+            <tr><th scope="row">Tệp đính kèm</th><td>chỉ khi Microsoft cung cấp</td><td>chỉ ghi là có</td><td>chỉ ghi là có</td>{{#google}}<td>chỉ ghi là có</td>{{/google}}<td class="no">không</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">“Ngày của tôi” (My Day), nhóm danh sách, thứ tự bạn tự xếp và tên người được giao việc thì ở đâu cũng không có: Microsoft không cung cấp cho ứng dụng nào.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">Nếu bạn đang tìm chỗ mới cho việc cần làm</h2>
+      <p>{{app}} là ứng dụng {{#gratis}}miễn phí {{/gratis}}của trang web này: danh sách và hạn chót, ghi chú dán trên màn hình nền, lời nhắc viết như bạn vẫn nói. Trên máy tính, không có mạng vẫn chạy, và bạn dùng được cả trong trình duyệt lẫn trên điện thoại.</p>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">Câu hỏi thường gặp</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>Danh sách của tôi có đi qua máy chủ của các bạn không?</summary>
+          <div class="risposta">
+            <p>Không, dù là để đọc hay để chuẩn bị tệp. Trình duyệt của bạn hỏi thẳng Microsoft và làm mọi việc ngay tại đây. Mã của trang chỉ kết nối được đến <code>login.microsoftonline.com</code> và <code>graph.microsoft.com</code>{{#google}}, cùng với <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code> nếu bạn chọn Google Tasks{{/google}}: đó là quy tắc <code>connect-src</code> của trang, và chính trình duyệt buộc phải theo. Mã được công khai: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">xem trên GitHub</a>.</p>
+            <p>Nếu bạn chọn {{app}}, danh sách sẽ vào tài khoản của bạn khi bạn xác nhận, như mọi ghi chú bạn viết ở đó.</p>
+            <p>Bạn tự xem được: nhấn F12, mở thẻ “Mạng” (Network) và theo dõi các yêu cầu trong lúc trang đọc danh sách.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Trang này làm được gì với tài khoản của tôi?</summary>
+          <div class="risposta"><p>Chỉ đọc các việc trong To Do: không sửa, không xóa được, và không thấy hộp thư, danh bạ hay tệp của bạn. Về email, trang chỉ thấy những thư bạn đã gắn cờ, đúng như To Do hiển thị. Quyền truy cập nằm trong thẻ này cho đến khi đọc xong, rồi bị bỏ đi. Bạn gỡ quyền lúc nào cũng được từ tài khoản Microsoft: ở <code>microsoft.com/consent</code> với tài khoản cá nhân, ở <code>myapps.microsoft.com</code> với tài khoản cơ quan hoặc trường học.</p></div>
+        </details>
+        <details>
+          <summary>Có giới hạn số việc không?</summary>
+          <div class="risposta"><p>Đọc và tải về thì không, và không mất tiền. Với nhiều nghìn việc, đọc sẽ mất vài phút, vì Microsoft đưa ra từng ít một: hãy để trang mở. {{app}} nhận tối đa 20.000 việc mỗi lần: nếu có nhiều hơn, chọn một phần danh sách trước, phần còn lại sau.</p></div>
+        </details>
+        <details>
+          <summary>Thiếu một số tệp đính kèm.</summary>
+          <div class="risposta"><p>Với tài khoản cá nhân, hiện Microsoft không cung cấp tệp đính kèm cho trang này, kể cả tên tệp (đã kiểm tra ngày 27 tháng 12, 2026), dù tài liệu của Microsoft ghi rằng quyền chỉ đọc là đủ. Với tài khoản cơ quan hoặc trường học, trang sẽ thử lấy. Khi Microsoft từ chối, chúng tôi cho bạn biết những việc nào có tệp: hãy mở các việc đó trong To Do và tải tệp về trước ngày 30 tháng 6, 2027. Tệp đính kèm trên 25 MB và những tệp vượt quá tổng 1 GB cũng ở lại đó.</p></div>
+        </details>
+        <details>
+          <summary>Trên điện thoại có dùng được không?</summary>
+          <div class="risposta"><p>Được, với mọi trình duyệt mới. Riêng Google Calendar thì cần máy tính, vì Google không cho nhập tệp trên điện thoại.</p></div>
+        </details>
+        <details>
+          <summary>Microsoft không có cách xuất riêng à?</summary>
+          <div class="risposta"><p>Microsoft đã hứa sẽ có trước ngày 30 tháng 6, 2027, nhưng chưa nói khi nào và ở định dạng gì. Bạn chờ cũng được: trang này dành cho người muốn có danh sách ngay bây giờ, hoặc muốn chuyển thẳng sang ứng dụng khác.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "vi-VN",
+    "entro": "Đang đăng nhập Microsoft…",
+    "leggo": "Đang đọc danh sách: {fatte}/{liste}",
+    "aspetto": "Microsoft yêu cầu chờ một chút: sẽ tự chạy tiếp sau {n} giây.",
+    "attivita": "{n} việc",
+    "attivitaUno": "1 việc",
+    "allegati": "{n} tệp đính kèm",
+    "allegatiUno": "1 tệp đính kèm",
+    "liste": "{n} danh sách",
+    "listeUno": "1 danh sách",
+    "saltati": "{n} tệp đính kèm ở lại Microsoft (quá lớn hoặc không đọc được).",
+    "saltatiUno": "1 tệp đính kèm ở lại Microsoft (quá lớn hoặc không đọc được).",
+    "negati": "Microsoft không cung cấp tệp đính kèm của {n} việc, kể cả tên tệp. Các tệp vẫn còn trong To Do: hãy tải từ đó trước ngày 30 tháng 6, 2027.",
+    "negatiUno": "Microsoft không cung cấp tệp đính kèm của 1 việc, kể cả tên tệp. Các tệp vẫn còn trong To Do: hãy tải từ đó trước ngày 30 tháng 6, 2027.",
+    "doveRimasti": "Danh sách nằm ngay bên dưới và trong một trang riêng của tệp Excel.",
+    "mancate": "Microsoft không cho đọc những danh sách này nên ở đây bị thiếu: {liste}.",
+    "corte": "{n} ghi chú rất dài bị rút ngắn: bản đầy đủ có nguyên vẹn.",
+    "corteUno": "1 ghi chú rất dài bị rút ngắn: bản đầy đủ có nguyên vẹn.",
+    "annullato": "Đã dừng đọc. Bạn bắt đầu lại lúc nào cũng được.",
+    "sonoFinte": "Đây là danh sách mẫu, không phải của bạn. Bạn có thể tải các tệp về và mở ra xem.", "titoloFinte": "Danh sách của bạn sẽ trông như thế này.", "scaricato": "Đã tải: {nome}. Tệp nằm trong mục tải xuống của thiết bị này.", "tuttoFatto": "Những danh sách bạn chọn không còn việc nào phải làm: hãy chọn danh sách khác, hoặc lấy cả việc đã xong.",
+    "vista": "Danh sách của bạn trong {{app}} trông như thế này",
+    "vistaTutte": "Tất cả danh sách",
+    "vistaProva": "Thử đánh dấu một việc: đây là bản xem trước, không có gì thay đổi.",
+    "vistaParti": {"ritardo": "Quá hạn", "oggi": "Hôm nay", "prossimi": "7 ngày tới", "dopo": "Sau này", "senza": "Không có ngày"},
+    "condivisa": "dùng chung",
+    "daFareFatte": "{a} chưa xong, {b} đã xong",
+    "fatteAnche": "Lấy cả việc đã xong ({n})",
+    "tutte": "Chọn tất cả",
+    "nessuna": "Bỏ chọn tất cả",
+    "porti": "Bạn sẽ lấy {liste}, {attivita}.",
+    "sceltaVuota": "Chọn ít nhất một danh sách.",
+    "copia": "Sao chép",
+    "copiato": "Đã sao chép",
+    "nonCopiato": "Chưa sao chép được: chọn đoạn văn bản rồi tự sao chép",
+    "icsNiente": "Những việc bạn chọn không có hạn chót hay lời nhắc: sẽ không có gì sang lịch.",
+    "icsSenza": "{n} việc không có ngày nên không vào lịch: hãy lấy thêm bản Excel.",
+    "icsSenzaUno": "1 việc không có ngày nên không vào lịch: hãy lấy thêm bản Excel.",
+    "parte": "Phần {n}/{tot}",
+    "troppe": "Bạn có quá nhiều danh sách, không chuyển theo cách này được. Hãy tải tệp zip: trong {{app}}, chọn “Chuyển ghi chú về đây”, rồi Microsoft To Do.",
+    "conAllegati": "Tệp đính kèm chỉ đi cùng tệp zip: hãy tải zip về, rồi trong {{app}}, chọn “Chuyển ghi chú về đây”, rồi Microsoft To Do.",
+    "nonPassa": "Chưa tự chuyển danh sách được. Hãy tải tệp zip: trong {{app}}, chọn “Chuyển ghi chú về đây”, rồi Microsoft To Do.",
+    "googleTasto": "Đăng nhập Google và đưa danh sách sang",
+    "googleTastoRiprendi": "Tiếp tục",
+    "googleFinestra": "Cửa sổ của Google đã mở: chọn tài khoản và cho phép tạo việc.",
+    "googleAvanti": "Đang đưa sang Google Tasks: {fatte}/{tot}. Hãy để trang mở.",
+    "googleFatto": "Xong: {liste} trong Google Tasks, tổng cộng {tot} mục.",
+    "googleFermo": "Đã dừng.",
+    "googleRiprendi": "Đã sang được {fatte}/{tot}: khi tiếp tục, sẽ chạy tiếp từ đó, không bị trùng. Hãy để trang này mở: tải lại trang là phải làm lại từ đầu.",
+    "permessoDato": "Đã cho phép: giờ mọi người trong tổ chức của bạn có thể đăng nhập và lấy danh sách của mình.",
+    "messaggio": "Chào bạn! Microsoft To Do sẽ ngừng hoạt động ngày 30 tháng 6, 2027, mà mình đang dùng chung những danh sách này: {liste}. Trang miễn phí này giúp bạn lấy một bản cho riêng mình, rồi mình bàn xem dùng tiếp ở đâu: {pagina}",
+    "messaggioAdmin": "Chào anh/chị, tôi muốn lấy các danh sách Microsoft To Do của mình trước khi ứng dụng ngừng hoạt động ngày 30 tháng 6, 2027. Công cụ {{app}} chỉ xin một quyền, Tasks.Read: đọc các việc của người đăng nhập và không thay đổi gì. Với tài khoản của tổ chức mình, cần quản trị viên phê duyệt tại đây: {permesso}\n\nCông cụ và phần giải thích: {pagina}",
+    "errori": {
+      "rifiutato": "Bạn đã từ chối đăng nhập: danh sách chưa được đọc. Nếu bạn vừa gửi yêu cầu xin phép cho người quản lý tài khoản, hãy đăng nhập lại khi họ đã đồng ý.",
+      "amministratore": "Tài khoản cơ quan hoặc trường học này không cho đọc danh sách nếu người quản lý chưa cho phép. Ngay phía trên có tin nhắn soạn sẵn để gửi cho họ.",
+      "permessoNegato": "Tổ chức chưa được cấp quyền.",
+      "accesso": "Đăng nhập Microsoft không thành công hoặc đã hết hạn. Hãy thử lại.",
+      "casella": "Tài khoản Microsoft này không có danh sách To Do nào để đọc. Nếu bạn dùng To Do bằng tài khoản khác, hãy đăng nhập bằng tài khoản đó.",
+      "rete": "Không kết nối được với Microsoft. Kiểm tra mạng rồi thử lại.",
+      "server": "Microsoft đang phản hồi không bình thường. Vài phút nữa hãy thử lại.",
+      "richiesta": "Microsoft không hiểu yêu cầu. Vài phút nữa hãy thử lại.",
+      "memoria": "Trình duyệt không cho trang nhớ lần đăng nhập khi chuyển trang (có thể bạn đang ở cửa sổ ẩn danh chặn dữ liệu). Hãy thử lại trong cửa sổ thường.",
+      "troppo": "Tệp zip quá lớn với trình duyệt này. Hãy tải bảng tính và văn bản, hoặc thử lại trên máy tính.",
+      "finestra": "Trình duyệt đã chặn cửa sổ của Google. Hãy cho phép cửa sổ bật lên với trang web này rồi thử lại.",
+      "rifiutatoGoogle": "Google chưa cấp quyền: không có gì mới được tạo.",
+      "permessoGoogle": "Thiếu quyền tạo việc: hãy thử lại và, trong cửa sổ của Google, giữ nguyên dấu tích ở quyền đó.",
+      "accessoGoogle": "Đăng nhập Google đã hết hạn hoặc không thành công.",
+      "quotaGoogle": "Hôm nay Google không nhận thêm việc từ công cụ này nữa. Mai hãy thử lại; trong lúc đó Excel và lịch vẫn dùng được.",
+      "google": "Google đang phản hồi không bình thường. Vài phút nữa hãy thử lại."
+    },
+    "separatore": ",",
+    "colonne": ["Danh sách", "Việc", "Trạng thái", "Quan trọng", "Hạn chót", "Lời nhắc", "Lặp lại", "Các bước", "Ghi chú", "Danh mục", "Ngày tạo", "Ngày xong", "Link", "Tệp đính kèm"],
+    "colonneListe": ["Danh sách", "Chưa xong", "Đã xong", "Dùng chung"],
+    "foglioAttivita": "Việc",
+    "foglioListe": "Danh sách",
+    "foglioRimasti": "Tệp đính kèm còn ở To Do",
+    "condivisaDaTe": "Bạn chia sẻ",
+    "condivisaDaAltri": "Được chia sẻ với bạn",
+    "stati": { "notStarted": "Chưa làm", "inProgress": "Đang làm", "completed": "Đã xong", "waitingOnOthers": "Đang chờ", "deferred": "Hoãn lại" },
+    "si": "Có",
+    "ripete": { "daily": ["hàng ngày", "{n} ngày một lần"], "weekly": ["hàng tuần", "{n} tuần một lần"], "absoluteMonthly": ["hàng tháng", "{n} tháng một lần"], "relativeMonthly": ["hàng tháng", "{n} tháng một lần"], "absoluteYearly": ["hàng năm", "{n} năm một lần"], "relativeYearly": ["hàng năm", "{n} năm một lần"] },
+    "giorni": { "monday": "T2", "tuesday": "T3", "wednesday": "T4", "thursday": "T5", "friday": "T6", "saturday": "T7", "sunday": "CN" },
+    "posti": { "first": "tuần đầu,", "second": "tuần thứ hai,", "third": "tuần thứ ba,", "fourth": "tuần thứ tư,", "last": "tuần cuối," },
+    "senzaNome": "Danh sách chưa đặt tên",
+    "senzaTitolo": "Việc chưa đặt tên",
+    "vuota": "Danh sách trống",
+    "scadenza": "hạn chót",
+    "promemoria": "lời nhắc",
+    "siRipete": "lặp lại",
+    "importante": "quan trọng",
+    "allegatiRimasti": "Tệp đính kèm, có trong bản đầy đủ:",
+    "allegatoIgnoto": "tệp đính kèm còn ở To Do (Microsoft không cung cấp tên)",
+    "rimasto": "còn ở To Do",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "danh-sach-microsoft-to-do",
+    "nomeCsv": "danh-sach.csv",
+    "nomeMd": "danh-sach.md",
+    "esempio": [
+      { "nome": "Nhà", "condivisa": true, "attivita": [
+        { "titolo": "Đi chợ", "tra": 1, "ora": "18:00", "passi": ["Rau", "Trứng", "Cà phê"], "importante": true },
+        { "titolo": "Trả tiền nhà", "tra": 5, "ogni": "absoluteMonthly", "nota": "Chuyển khoản từ tài khoản chung." },
+        { "titolo": "Đem đồ tái chế đi bỏ", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "Gọi thợ sửa ống nước", "fatta": true }
+      ] },
+      { "nome": "Công việc", "attivita": [
+        { "titolo": "Chuẩn bị cuộc họp", "tra": 3, "ora": "09:00", "passi": ["Số liệu trong tháng", "Nội dung họp"] },
+        { "titolo": "Trả lời chị Hà" }
+      ] },
+      { "nome": "Sách muốn đọc", "attivita": [
+        { "titolo": "Dế Mèn phiêu lưu ký" },
+        { "titolo": "Cho tôi xin một vé đi tuổi thơ" }
+      ] }
+    ]
+  }</script>
+</main>

@@ -16,7 +16,7 @@
           <p class="lettore-zona-titolo">Melde dich mit dem Konto an, mit dem du To Do nutzt</p>
           <p class="tenue">Es öffnet sich die Seite von Microsoft. Du stimmst zu und kommst von selbst wieder hierher.</p>
           <button type="button" class="pulsante grande lettore-scegli" data-entra>Mit Microsoft anmelden</button>
-          <label class="piccolo"><input type="checkbox" data-allegati checked> Auch die Anhänge holen (dauert länger)</label>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> Auch versuchen, die Anhänge zu holen (bei privaten Konten verweigert Microsoft sie derzeit)</label>
           <button type="button" class="trasloco-testo" data-esempio>Erst mal mit Beispiellisten ansehen, wie es geht</button>
           <p class="lettore-garanzia"><b>Deine Listen gehen von Microsoft in deinen Browser.</b> Die Seite bittet Microsoft nur um eine einzige Berechtigung, nämlich deine Aufgaben zu lesen, und bereitet alles hier vor: Über unseren Server läuft nichts davon. <a href="#controlla">So prüfst du das</a></p>
           <div class="trasloco-dubbi">
@@ -41,8 +41,14 @@
         <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
           <h2 class="lettore-riassunto">Hier sind deine Listen.</h2>
           <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>In {{app}} ansehen</button></p>{{/registrati}}
           <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>Mit Microsoft anmelden</button></div>
           <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>Aufgaben mit Anhängen, die noch in To Do sind</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
 
           <section class="trasloco-passo" aria-labelledby="quali-titolo">
             <div class="trasloco-testa">
@@ -64,7 +70,8 @@
               <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>Erinnerungen</b><small>von Apple</small></button>
             </div>
 
-            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" hidden>
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
               <p>Listen, Schritte, Fälligkeiten, Erinnerungen, Wiederholungen und Notizen landen wieder dort, wo sie hingehören, auf dem Computer und auf dem Handy. {{app}} öffnet sich im Browser: Du erstellst {{#gratis}}kostenlos {{/gratis}}ein Konto oder meldest dich in deinem an, siehst nach, was ankommt, und bestätigst.</p>
               <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>Listen in {{app}} übernehmen</a>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>Mit Microsoft anmelden</button>
@@ -93,7 +100,7 @@
             </div>
 
             {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
-              <p>Listen, Aufgaben, Schritte, Notizen, Fälligkeiten und Häkchen kommen an, in derselben Reihenfolge. Google Tasks behält den Tag, aber nicht die Uhrzeit, und Wiederholungen musst du von Hand neu einstellen: Uhrzeit und Wiederholung stehen in den Notizen.</p>
+              <p>Listen, Aufgaben, Schritte, Notizen, Fälligkeiten und Häkchen kommen an. Google Tasks behält den Tag, aber nicht die Uhrzeit, und Wiederholungen musst du von Hand neu einstellen: Uhrzeit und Wiederholung stehen in den Notizen.</p>
               <button type="button" class="pulsante" data-fai="google" data-solo-vere>Mit Google anmelden und Listen übertragen</button>
               <button type="button" class="pulsante" data-solo-finte data-entra hidden>Mit Microsoft anmelden</button>
               <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
@@ -117,6 +124,10 @@
               <p>Fälligkeiten, Uhrzeiten und Wiederholungen stehen dann neben dem Titel, und die Notizen kommen nicht mit. Wenn du Termine brauchst, die sich melden, bringt die Datei für den Kalender von Apple alle auf einmal.</p>
               <p class="piccolo tenue">Es gibt auch einen Weg von Microsoft: Du fügst das Konto auf dem iPhone hinzu, und die Aufgaben erscheinen in Erinnerungen. Sie bleiben aber im Microsoft-Konto: Um sie nach dem Ende von To Do zu behalten, musst du sie in eine eigene Liste verschieben. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">Die Anleitung von Microsoft, auf Englisch</a></p>
             </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>Die Datei ist eine Kopie und wird nicht aktualisiert. Wenn du weiter abhaken willst, schau dir an, wie deine Listen in {{app}} aussehen.</p>
+              <button type="button" class="secondario" data-guarda>In {{app}} ansehen</button>
+            </div>{{/registrati}}
           </section>
 
           <section class="trasloco-passo" data-condivise hidden>
@@ -132,7 +143,7 @@
 
           <section class="trasloco-passo">
             <h3>Heb auch eine vollständige Kopie auf</h3>
-            <p>Alle Listen mit allem, was Microsoft zu jeder Aufgabe herausgibt, auch die erledigten und die Anhänge. Es kostet nur einen Klick, und in einem Jahr bist du vielleicht froh darum.</p>
+            <p>Alle Listen mit allem, was Microsoft zu jeder Aufgabe herausgibt, auch die erledigten, und die Anhänge, die Microsoft lesen ließ. Es kostet nur einen Klick, und in einem Jahr bist du vielleicht froh darum.</p>
             <div class="lettore-pulsanti">
               <button type="button" class="secondario" data-scarica-zip>Vollständige Kopie (.zip)</button>
               <button type="button" class="secondario" data-scarica-csv>Tabelle (.csv)</button>
@@ -164,7 +175,7 @@
             <tr><th scope="row">Wichtig</th><td class="si">ja</td><td class="si">ja</td><td>in der Beschreibung</td>{{#google}}<td>steht in den Notizen</td>{{/google}}<td>steht im Titel</td></tr>
             <tr><th scope="row">Aufgaben ohne Datum</th><td class="si">ja</td><td class="si">ja</td><td class="no">nein</td>{{#google}}<td class="si">ja</td>{{/google}}<td class="si">ja</td></tr>
             <tr><th scope="row">Erledigte Aufgaben</th><td class="si">ja</td><td class="si">ja</td><td class="no">nein</td>{{#google}}<td class="si">ja</td>{{/google}}<td class="no">nein</td></tr>
-            <tr><th scope="row">Anhänge</th><td class="si">ja</td><td>der Name</td><td>der Name</td>{{#google}}<td>der Name</td>{{/google}}<td class="no">nein</td></tr>
+            <tr><th scope="row">Anhänge</th><td>nur wenn Microsoft sie herausgibt</td><td>nur vermerkt</td><td>nur vermerkt</td>{{#google}}<td>nur vermerkt</td>{{/google}}<td class="no">nein</td></tr>
           </tbody>
         </table>
       </div>
@@ -176,7 +187,7 @@
     <div class="contenitore stretto testo-guida">
       <h2 id="app-titolo">Falls du einen neuen Platz für deine Aufgaben suchst</h2>
       <p>{{app}} ist das {{#gratis}}kostenlose {{/gratis}}Programm dieser Website: Listen und Fälligkeiten, Haftnotizen auf dem Desktop, Erinnerungen, die du so schreibst, wie du sprichst. Auf dem Computer läuft es auch ohne Internet, und du kannst es im Browser und auf dem Handy nutzen.</p>
-      <div class="azioni">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
       {{dettagli_scarica}}
     </div>
   </section>
@@ -205,7 +216,7 @@
         </details>
         <details>
           <summary>Es fehlen Anhänge.</summary>
-          <div class="risposta"><p>Anhänge über 25 MB, alles, was zusammen über 1 GB hinausgeht, und Anhänge, die Microsoft nicht lesen lässt, bleiben dort: Lade sie aus To Do herunter. In der vollständigen Kopie stehen ihre Namen.</p></div>
+          <div class="risposta"><p>Bei privaten Konten gibt Microsoft dieser Seite die Anhänge derzeit nicht heraus, nicht einmal ihre Namen (geprüft am 27. Dezember 2026), obwohl laut Microsofts Dokumentation die reine Leseberechtigung genügt. Bei Geschäfts-, Schul- oder Unikonten versucht die Seite, sie zu holen. Wenn Microsoft sie verweigert, sagen wir dir, welche Aufgaben Anhänge haben: Öffne sie in To Do und lade die Dateien vor dem 30. Juni 2027 herunter. Auch Anhänge über 25 MB und alles, was zusammen über 1 GB hinausgeht, bleiben dort.</p></div>
         </details>
         <details>
           <summary>Geht das auch am Handy?</summary>
@@ -230,13 +241,20 @@
     "allegatiUno": "1 Anhang",
     "liste": "{n} Listen",
     "listeUno": "1 Liste",
-    "saltati": "{n} Anhänge sind bei Microsoft geblieben (zu groß oder nicht lesbar): In den Dateien stehen ihre Namen.",
-    "saltatiUno": "1 Anhang ist bei Microsoft geblieben (zu groß oder nicht lesbar): In den Dateien steht sein Name.",
+    "saltati": "{n} Anhänge sind bei Microsoft geblieben (zu groß oder nicht lesbar).",
+    "saltatiUno": "1 Anhang ist bei Microsoft geblieben (zu groß oder nicht lesbar).",
+    "negati": "Microsoft hat die Anhänge von {n} Aufgaben nicht herausgegeben, nicht einmal ihre Namen. Sie sind noch in To Do: Lade sie dort vor dem 30. Juni 2027 herunter.",
+    "negatiUno": "Microsoft hat die Anhänge von 1 Aufgabe nicht herausgegeben, nicht einmal ihre Namen. Sie sind noch in To Do: Lade sie dort vor dem 30. Juni 2027 herunter.",
+    "doveRimasti": "Die Liste steht unten und in der Excel-Datei auf einem eigenen Blatt.",
     "mancate": "Diese Listen hat Microsoft nicht lesen lassen, sie fehlen hier: {liste}.",
     "corte": "{n} sehr lange Notizen kommen gekürzt an: Vollständig stehen sie in der vollständigen Kopie.",
     "corteUno": "1 sehr lange Notiz kommt gekürzt an: Ungekürzt steht sie in der vollständigen Kopie.",
     "annullato": "Lesen angehalten. Du kannst jederzeit neu anfangen.",
     "sonoFinte": "Das sind Beispiellisten, nicht deine. Die Dateien kannst du herunterladen und öffnen.", "titoloFinte": "So sehen die Listen aus.", "scaricato": "Heruntergeladen: {nome}. Du findest die Datei in den Downloads dieses Geräts.", "tuttoFatto": "In den gewählten Listen ist nichts mehr zu tun: Wähle andere oder nimm auch die erledigten Aufgaben mit.",
+    "vista": "So sehen sie in {{app}} aus",
+    "vistaTutte": "Alle Listen",
+    "vistaProva": "Hak ruhig eine ab: Das ist eine Vorschau, es ändert sich nichts.",
+    "vistaParti": {"ritardo": "Überfällig", "oggi": "Heute", "prossimi": "Nächste 7 Tage", "dopo": "Später", "senza": "Ohne Datum"},
     "condivisa": "geteilt",
     "daFareFatte": "{a} offen, {b} erledigt",
     "fatteAnche": "Auch die erledigten Aufgaben mitnehmen ({n})",
@@ -287,6 +305,7 @@
     "colonneListe": ["Liste", "Offen", "Erledigt", "Geteilt"],
     "foglioAttivita": "Aufgaben",
     "foglioListe": "Listen",
+    "foglioRimasti": "Anhänge noch in To Do",
     "condivisaDaTe": "Von dir geteilt",
     "condivisaDaAltri": "Mit dir geteilt",
     "stati": { "notStarted": "Offen", "inProgress": "In Arbeit", "completed": "Erledigt", "waitingOnOthers": "Wartet", "deferred": "Zurückgestellt" },
@@ -302,7 +321,8 @@
     "siRipete": "wiederholt sich",
     "importante": "wichtig",
     "allegatiRimasti": "Anhänge, in der vollständigen Kopie:",
-    "allegatoIgnoto": "Anhang (Microsoft gibt den Namen nicht an)",
+    "allegatoIgnoto": "Anhang noch in To Do (Microsoft gibt den Namen nicht an)",
+    "rimasto": "noch in To Do",
     "nomeCalendario": "Microsoft To Do",
     "nomeZip": "microsoft-to-do-listen",
     "nomeCsv": "listen.csv",

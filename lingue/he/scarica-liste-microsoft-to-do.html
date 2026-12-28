@@ -1,0 +1,347 @@
+<main id="contenuto" class="sito">
+  <section class="pagina-titolo">
+    <div class="contenitore stretto">
+      <span class="occhiello">כלי חינמי</span>
+      <h1>הרשימות שלכם מ‑Microsoft To Do, איפה שתרצו.</h1>
+      <p>ב‑Excel, ביומן, {{#google}}ב‑Google Tasks, {{/google}}בתזכורות של Apple או ב-{{app}}. בחינם, ובלי להתקין כלום.</p>
+      <p><a class="collegamento" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" rel="noopener">Microsoft הודיעה</a> שהאפליקציות של To Do יוצאות משימוש ב-30 ביוני 2027.</p>
+    </div>
+  </section>
+
+  <section class="fascia corta" aria-label="לקחת את הרשימות שלכם">
+    <div class="contenitore trasloco-largo">
+      <div class="lettore trasloco" data-todo data-client="{{todo_client_id}}"{{#google}} data-google="{{google_client_id}}"{{/google}} data-spuntly="{{app_url}}/note/registrati?da=todo">
+
+        <div class="lettore-zona" data-inizio>
+          <p class="lettore-zona-titolo">היכנסו עם החשבון שבו אתם משתמשים ב‑To Do</p>
+          <p class="tenue">ייפתח הדף של Microsoft: מאשרים וחוזרים לכאן אוטומטית.</p>
+          <button type="button" class="pulsante grande lettore-scegli" data-entra>כניסה עם Microsoft</button>
+          <label class="piccolo"><input type="checkbox" data-allegati checked> לנסות לקחת גם את הקבצים המצורפים (בחשבונות אישיים Microsoft מסרבת כרגע)</label>
+          <button type="button" class="trasloco-testo" data-esempio>קודם לראות איך זה עובד, עם רשימות לדוגמה</button>
+          <p class="lettore-garanzia"><b>הרשימות עוברות מ‑Microsoft לדפדפן שלכם.</b> הדף מבקש מ‑Microsoft הרשאה אחת בלבד, לקרוא את המשימות שלכם, ומכין הכול כאן: הן לא עוברות דרך השרת שלנו. <a href="#controlla">איך בודקים את זה</a></p>
+          <div class="trasloco-dubbi">
+            <details>
+              <summary>מה Microsoft שואלת אתכם</summary>
+              <p>שם האפליקציה, {{app}}, והרשאה אחת בלבד: לקרוא את המשימות שלכם. בלי מיילים, אנשי קשר או קבצים, ובלי שום דבר שיכול לשנות את הרשימות.</p>
+              <p>ליד השם יכול להיות כתוב ״לא מאומת״. Microsoft מוסיפה את זה כשמי שיצר את האפליקציה לא רשום בתוכנית שלה לחברות שותפות.</p>
+            </details>
+            <details data-lavoro>
+              <summary>חשבון של העבודה או של בית הספר: בדרך כלל צריך עוד אישור</summary>
+              <p>שם מחליט מי שמנהל את החשבונות, ובדרך כלל הוא צריך לאשר פעם אחת בשביל כולם. אם הכניסה נחסמת, שלחו לו את ההודעה הזאת.</p>
+              <textarea class="trasloco-messaggio" id="messaggio-admin" rows="7" readonly aria-label="הודעה למי שמנהל את החשבונות" data-messaggio-admin></textarea>
+              <button type="button" class="secondario" data-copia-admin>העתקת ההודעה</button>
+            </details>
+          </div>
+        </div>
+
+        <p class="lettore-stato" data-stato role="status" aria-live="polite" hidden></p>
+        <progress class="trasloco-avanza" data-avanza value="0" max="1" aria-label="רשימות שנקראו" hidden></progress>
+        <button type="button" class="secondario" data-annulla hidden>עצירה</button>
+
+        <div class="lettore-esito trasloco-esito" data-esito tabindex="-1" hidden>
+          <h2 class="lettore-riassunto">הנה הרשימות שלכם.</h2>
+          <p class="tenue" data-riassunto></p>
+          {{#registrati}}<p class="trasloco-guarda"><button type="button" class="secondario" data-guarda>לראות אותן ב־{{app}}</button></p>{{/registrati}}
+          <div class="lettore-avviso trasloco-finte" data-finte hidden><span data-finte-testo></span> <button type="button" class="pulsante" data-entra>כניסה עם Microsoft</button></div>
+          <p class="lettore-avviso" data-avvisi hidden></p>
+          <details class="trasloco-rimasti" data-rimasti hidden>
+            <summary>לאילו משימות יש קבצים מצורפים שנשארו ב‑To Do</summary>
+            <ul class="trasloco-copie" data-rimasti-elenco></ul>
+            <p><a class="collegamento" href="https://to-do.live.com/" target="_blank" rel="noopener">Microsoft To Do <span aria-hidden="true">↗</span></a></p>
+          </details>
+
+          <section class="trasloco-passo" aria-labelledby="quali-titolo">
+            <div class="trasloco-testa">
+              <h3 id="quali-titolo">1. מה לוקחים</h3>
+              <button type="button" class="trasloco-testo" data-tutte></button>
+            </div>
+            <div class="trasloco-elenco" role="group" aria-labelledby="quali-titolo" data-elenco></div>
+            <label class="trasloco-fatte" data-riga-fatte><input type="checkbox" data-fatte> <span data-conto-fatte></span></label>
+            <p class="piccolo tenue" data-scelte aria-live="polite"></p>
+          </section>
+
+          <section class="trasloco-passo" aria-labelledby="dove-titolo">
+            <h3 id="dove-titolo">2. לאן לוקחים</h3>
+            <div class="trasloco-mete" role="group" aria-labelledby="dove-titolo">
+              {{#registrati}}<button type="button" class="trasloco-meta" data-dove="spuntly">{{i_stelle}}<b>{{app}}</b><small>הכול במקום</small></button>{{/registrati}}
+              <button type="button" class="trasloco-meta" data-dove="excel">{{i_elenco}}<b>Excel</b><small>או Google Sheets</small></button>
+              <button type="button" class="trasloco-meta" data-dove="calendario">{{i_calendario}}<b>יומן</b><small>Google, Apple, Outlook</small></button>
+              {{#google}}<button type="button" class="trasloco-meta" data-dove="google">{{i_spunta}}<b>Google Tasks</b><small>עם השלבים</small></button>{{/google}}
+              <button type="button" class="trasloco-meta" data-dove="apple">{{i_campana}}<b>תזכורות</b><small>של Apple</small></button>
+            </div>
+
+            {{#registrati}}<div class="trasloco-pannello" data-pannello="spuntly" tabindex="-1" hidden>
+              <div class="trasloco-vista" data-vista hidden></div>
+              <p>רשימות, שלבים, תאריכי יעד, תזכורות, חזרות והערות חוזרים למקומם, במחשב ובטלפון. {{app}} נפתחת בדפדפן: פותחים חשבון{{#gratis}} בחינם{{/gratis}} או נכנסים לקיים, רואים מה מגיע ומאשרים.</p>
+              <a class="pulsante" target="_blank" rel="noopener" data-apri data-solo-vere>העברת הרשימות אל {{app}}</a>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>כניסה עם Microsoft</button>
+              <p class="lettore-avviso" data-troppe hidden></p>
+              <button type="button" class="secondario" data-scarica-zip data-zip-spuntly hidden>הורדת ה‑zip</button>
+              <p class="piccolo tenue" data-solo-vere>הרשימות עוברות אל {{app}} בתוך הדפדפן הזה, בלי לצאת ממנו. אם לא תעבירו אותן, {{app}} תמחק אותן בפעם הראשונה שתיפתח אחרי שעתיים. כשמאשרים, הפתקים נשמרים בחשבון שלכם ב-{{app}}.</p>
+            </div>{{/registrati}}
+
+            <div class="trasloco-pannello" data-pannello="excel" hidden>
+              <p>קובץ עם משימה אחת בכל שורה: תאריכי יעד ותזכורות הם תאריכים אמיתיים והמסננים כבר מופעלים. בגיליון השני נמצאות הרשימות. נפתח גם ב‑Google Sheets, ב‑LibreOffice וב‑Numbers.</p>
+              <p class="lettore-avviso" data-xlsx-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="excel">הורדה ל‑Excel (XLSX)</button><p class="piccolo trasloco-fatto" data-fatto="excel" role="status" hidden></p>
+            </div>
+
+            <div class="trasloco-pannello" data-pannello="calendario" hidden>
+              <p>כל משימה לביצוע שיש לה תאריך יעד או תזכורת הופכת לאירוע, ומשימות שחוזרות ממשיכות לחזור. ההערות, השלבים והקישורים נמצאים בתיאור.</p>
+              <p class="lettore-avviso" data-ics-conto hidden></p>
+              <button type="button" class="pulsante" data-fai="calendario">הורדת היומן (ICS)</button><p class="piccolo trasloco-fatto" data-fatto="calendario" role="status" hidden></p>
+              <div class="lettore-pulsanti" data-parti></div>
+              <ul class="punti">
+                <li><b>יומן Google</b> קורא את הקובץ רק במחשב: <a class="collegamento" href="https://support.google.com/calendar/answer/37118?hl=iw" rel="noopener">איך עושים את זה, במדריך של Google</a>.</li>
+                <li><b>לוח השנה של Apple:</b> פתחו את הקובץ שירד ובחרו לאיזה לוח שנה להוסיף אותו.</li>
+                <li><b>Outlook:</b> <a class="collegamento" href="https://support.microsoft.com/he-il/office/cff1429c-5af6-41ec-a5b4-74f2c278e98c" rel="noopener">איך עושים את זה, במדריך של Microsoft</a>.</li>
+              </ul>
+              <p class="piccolo tenue">כדאי לפתוח יומן חדש, רק בשביל אלה: אם תשנו את דעתכם, תמחקו אותו והיומן שלכם יישאר כמו שהיה.</p>
+            </div>
+
+            {{#google}}<div class="trasloco-pannello" data-pannello="google" hidden>
+              <p>מגיעים רשימות, משימות, שלבים, הערות, תאריכי יעד וסימוני וי. Google Tasks שומר את היום אבל לא את השעה, ואת החזרות צריך להגדיר מחדש ידנית: השעה והחזרה כתובות בהערות.</p>
+              <button type="button" class="pulsante" data-fai="google" data-solo-vere>כניסה עם Google והעברת הרשימות</button>
+              <button type="button" class="pulsante" data-solo-finte data-entra hidden>כניסה עם Microsoft</button>
+              <p class="lettore-stato" data-google-stato role="status" aria-live="polite" hidden></p>
+              <progress class="trasloco-avanza" data-google-avanza value="0" max="1" aria-label="משימות שהועברו אל Google" hidden></progress>
+              <div class="lettore-pulsanti">
+                <button type="button" class="secondario" data-google-ferma hidden>עצירה</button>
+                <a class="secondario" href="https://tasks.google.com/" target="_blank" rel="noopener" data-google-apri hidden>פתיחת Google Tasks</a>
+              </div>
+              <p class="piccolo tenue" data-solo-vere>הרשימות עוברות מהדפדפן שלכם אל Google, בלי לעבור דרכנו. אם כבר יש לכם רשימה באותו שם, לא נוגעים בה: החדשה תיקרא ״… (To Do)״.</p>
+            </div>{{/google}}
+
+            <div class="trasloco-pannello" data-pannello="apple" hidden>
+              <p>התזכורות של Apple לא פותחות שום סוג של קובץ, אז כאן מעתיקים ומדביקים, רשימה אחת בכל פעם.</p>
+              <p class="lettore-avviso">ככה זה עובד ב‑Mac, מ‑macOS 27. ב‑iPhone ובמערכות קודמות כל השורות נשארות בתזכורת אחת.</p>
+              <ol class="trasloco-passi">
+                <li>באפליקציית התזכורות פתחו רשימה באותו שם, ובתוכה תזכורת חדשה.</li>
+                <li>כאן למטה לחצו על ״העתקה״ ליד הרשימה.</li>
+                <li>חזרו לתזכורות, הדביקו בתזכורת החדשה וכל שורה תהפוך לתזכורת.</li>
+              </ol>
+              <ul class="trasloco-copie" data-apple-liste></ul>
+              <p>תאריכי יעד, שעות וחזרות נשארים כתובים ליד הכותרת, וההערות לא עוברות. אם אתם צריכים תאריכים שמתריעים, הקובץ ללוח השנה של Apple מעביר את כולם בבת אחת.</p>
+              <p class="piccolo tenue">יש גם דרך של Microsoft: מחברים את החשבון ל‑iPhone והמשימות מופיעות בתזכורות. אבל הן נשארות בחשבון Microsoft: כדי לשמור אותן אחרי הסגירה צריך להעביר אותן לרשימה שלכם. <a class="collegamento" href="https://support.microsoft.com/en-us/todo/using-apple-watch-with-microsoft-to-do" rel="noopener">המדריך של Microsoft, באנגלית</a></p>
+            </div>
+            {{#registrati}}<div class="trasloco-poi" data-poi hidden>
+              <p>הקובץ הוא עותק ולא מתעדכן. רוצים להמשיך לסמן משימות? ראו איך הרשימות שלכם נראות ב־{{app}}.</p>
+              <button type="button" class="secondario" data-guarda>לראות אותן ב־{{app}}</button>
+            </div>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo" data-condivise hidden>
+            <h3>שיתפתם אותן עם מישהו?</h3>
+            <p>הרשימות המשותפות: <b data-condivise-nomi></b>. האנשים לא עוברים עם שום קובץ: כל אחד לוקח את העותק שלו, ואז משתפים שוב במקום החדש. שלחו את ההודעה הזאת למי שהשתמש בהן איתכם.</p>
+            <textarea class="trasloco-messaggio" rows="5" aria-label="הודעה למי ששיתף איתכם את הרשימות" data-messaggio></textarea>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-copia-messaggio>העתקת ההודעה</button>
+              <button type="button" class="secondario" data-manda-messaggio hidden>שליחה</button>
+            </div>
+            {{#registrati}}<p>אם תעבירו את הרשימות אל {{app}}, לא כולם צריכים להתחיל מחדש: לכל רשימה משותפת יוצרים קישור, ומי שמקבל אותו רואה את הפריטים, מסמן וי ומוסיף, בלי חשבון.</p>{{/registrati}}
+          </section>
+
+          <section class="trasloco-passo">
+            <h3>שמרו גם עותק מלא</h3>
+            <p>כל הרשימות עם מה ש‑Microsoft נותנת על כל משימה, כולל אלה שכבר בוצעו, והקבצים המצורפים ש‑Microsoft אפשרה לקרוא. זו לחיצה אחת, ובעוד שנה אולי תשמחו שיש לכם אותו.</p>
+            <div class="lettore-pulsanti">
+              <button type="button" class="secondario" data-scarica-zip>עותק מלא (ZIP)</button>
+              <button type="button" class="secondario" data-scarica-csv>טבלה (CSV)</button>
+              <button type="button" class="secondario" data-scarica-md>טקסט (Markdown)</button>
+            </div><p class="piccolo trasloco-fatto" data-fatto="copia" role="status" hidden></p>
+          </section>
+          <button type="button" class="trasloco-testo" data-ricomincia>להתחיל מחדש עם חשבון אחר</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia carta" aria-labelledby="dentro-titolo">
+    <div class="contenitore">
+      <div class="intro">
+        <h2 id="dentro-titolo">מה מגיע, ולאן</h2>
+        <p>כל תוכנה שומרת דברים אחרים. הנה מה שנשאר מהמשימות שלכם בכל אחת.</p>
+      </div>
+      <div class="trasloco-tabella" tabindex="0" role="region" aria-labelledby="dentro-titolo">
+        <table>
+          <thead><tr><th scope="col">מה</th><th scope="col">{{app}}</th><th scope="col">Excel</th><th scope="col">יומן</th>{{#google}}<th scope="col">Google Tasks</th>{{/google}}<th scope="col">התזכורות של Apple</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">רשימות</th><td class="si">כן</td><td>בעמודה</td><td>בתיאור</td>{{#google}}<td class="si">כן</td>{{/google}}<td>אחת בכל פעם</td></tr>
+            <tr><th scope="row">תאריך יעד</th><td class="si">כן</td><td class="si">כן</td><td class="si">כן</td>{{#google}}<td>היום, בלי שעה</td>{{/google}}<td>כתוב בכותרת</td></tr>
+            <tr><th scope="row">תזכורת עם שעה</th><td class="si">כן</td><td>תאריך ושעה</td><td class="si">כן, בשעה הנכונה</td>{{#google}}<td>כתוב בהערות</td>{{/google}}<td>כתוב בכותרת</td></tr>
+            <tr><th scope="row">חזרות</th><td class="si">כן</td><td>כתובות</td><td class="si">כן</td>{{#google}}<td>כתובות בהערות</td>{{/google}}<td>כתובות בכותרת</td></tr>
+            <tr><th scope="row">שלבים</th><td class="si">כן, עם סימוני הווי</td><td>בעמודה</td><td>בתיאור</td>{{#google}}<td class="si">כן, עם סימוני הווי</td>{{/google}}<td>שורות נפרדות</td></tr>
+            <tr><th scope="row">הערות</th><td class="si">כן</td><td class="si">כן</td><td>בתיאור</td>{{#google}}<td class="si">כן</td>{{/google}}<td class="no">לא</td></tr>
+            <tr><th scope="row">חשוב</th><td class="si">כן</td><td class="si">כן</td><td>בתיאור</td>{{#google}}<td>כתוב בהערות</td>{{/google}}<td>כתוב בכותרת</td></tr>
+            <tr><th scope="row">משימות בלי תאריך</th><td class="si">כן</td><td class="si">כן</td><td class="no">לא</td>{{#google}}<td class="si">כן</td>{{/google}}<td class="si">כן</td></tr>
+            <tr><th scope="row">משימות שכבר בוצעו</th><td class="si">כן</td><td class="si">כן</td><td class="no">לא</td>{{#google}}<td class="si">כן</td>{{/google}}<td class="no">לא</td></tr>
+            <tr><th scope="row">קבצים מצורפים</th><td>רק אם Microsoft נותנת אותם</td><td>רק מצוין שיש</td><td>רק מצוין שיש</td>{{#google}}<td>רק מצוין שיש</td>{{/google}}<td class="no">לא</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tenue">״היום שלי״, קבוצות של רשימות, הסדר הידני והשם של מי שקיבל משימה נשארים בחוץ בכל מקום: Microsoft לא נותנת אותם לאף אפליקציה.</p>
+    </div>
+  </section>
+
+  <section class="fascia" aria-labelledby="app-titolo">
+    <div class="contenitore stretto testo-guida">
+      <h2 id="app-titolo">אם אתם מחפשים מקום חדש למשימות</h2>
+      <p>{{app}} היא התוכנה של האתר הזה{{#gratis}}, בחינם{{/gratis}}: רשימות ותאריכי יעד, פתקיות על שולחן העבודה, תזכורות שכותבים כמו שמדברים. במחשב היא עובדת גם בלי אינטרנט, ואפשר להשתמש בה גם מהדפדפן ומהטלפון.</p>
+      <div class="azioni azioni-doppie">{{pulsante_scarica}}{{pulsante_prova}}</div>
+      {{dettagli_scarica}}
+    </div>
+  </section>
+
+  <section class="fascia carta" id="controlla" aria-labelledby="domande-todo-titolo">
+    <div class="contenitore stretto">
+      <div class="intro">
+        <h2 id="domande-todo-titolo">שאלות נפוצות</h2>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>הרשימות שלי עוברות דרך השרת שלכם?</summary>
+          <div class="risposta">
+            <p>כדי לקרוא אותן ולהכין את הקבצים, לא. הדפדפן מבקש אותן ישירות מ‑Microsoft ועובד כאן. הקוד של הדף יכול להתחבר רק אל <code>login.microsoftonline.com</code> ואל <code>graph.microsoft.com</code>{{#google}}, ואל <code>tasks.googleapis.com</code> / <code>oauth2.googleapis.com</code> אם בוחרים ב‑Google Tasks{{/google}}: זה הכלל <code>connect-src</code> של הדף, והדפדפן אוכף אותו. הקוד ציבורי: <a class="collegamento" href="https://github.com/Gruppo303/microsoft-to-do-export" rel="noopener">אפשר לקרוא אותו ב‑GitHub</a>.</p>
+            <p>אם בוחרים ב-{{app}}, הרשימות נכנסות לחשבון שלכם כשמאשרים, כמו כל פתק שכותבים שם.</p>
+            <p>אפשר לבדוק לבד: לחצו על F12, פתחו את כרטיסיית הרשת ועקבו אחרי הבקשות בזמן שהדף קורא את הרשימות.</p>
+          </div>
+        </details>
+        <details>
+          <summary>מה הדף יכול לעשות עם החשבון שלי?</summary>
+          <div class="risposta"><p>רק לקרוא את המשימות של To Do: הוא לא יכול לשנות או למחוק אותן, ולא רואה את תיבת המייל, אנשי קשר או קבצים. מהמיילים הוא רואה רק את אלה שסימנתם בדגל, כמו שהם מופיעים ב‑To Do. הגישה נשארת בכרטיסייה הזאת עד שהקריאה מסתיימת, ואז היא נמחקת. את ההרשאה מסירים מתי שרוצים מחשבון Microsoft: בחשבונות אישיים דרך <code>microsoft.com/consent</code>, ובחשבונות של העבודה או של בית הספר דרך <code>myapps.microsoft.com</code>.</p></div>
+        </details>
+        <details>
+          <summary>יש מגבלה על מספר המשימות?</summary>
+          <div class="risposta"><p>כדי לקרוא ולהוריד אותן לא, ואין מה לשלם. עם אלפים רבים של משימות הקריאה נמשכת כמה דקות, כי Microsoft נותנת אותן בהדרגה: השאירו את הדף פתוח. ל-{{app}} נכנסות עד 20,000 בכל פעם: אם יש יותר, בחרו חלק מהרשימות ואחר כך את השאר.</p></div>
+        </details>
+        <details>
+          <summary>חסרים קבצים מצורפים.</summary>
+          <div class="risposta"><p>בחשבונות אישיים Microsoft לא נותנת כרגע לדף הזה את הקבצים המצורפים, אפילו לא את השמות שלהם (נבדק ב-27 בדצמבר 2026), אף שבתיעוד שלה כתוב שהרשאת קריאה בלבד מספיקה. בחשבונות של העבודה או של בית הספר הדף מנסה לקחת אותם. כש‑Microsoft מסרבת, אנחנו מראים לכם באילו משימות יש קבצים כאלה: פתחו אותן ב‑To Do והורידו את הקבצים לפני 30 ביוני 2027. גם קבצים גדולים מ-25 MB ומה שמעבר ל-1 GB בסך הכול נשארים שם.</p></div>
+        </details>
+        <details>
+          <summary>זה עובד מהטלפון?</summary>
+          <div class="risposta"><p>כן, בכל דפדפן עדכני. ליומן Google צריך מחשב, כי בטלפון Google לא מייבאת קבצים.</p></div>
+        </details>
+        <details>
+          <summary>Microsoft לא תיתן דרך משלה לייצא?</summary>
+          <div class="risposta"><p>היא הבטיחה דרך כזאת לפני 30 ביוני 2027, בלי לומר מתי ובאיזה פורמט. אפשר לחכות לה: הדף הזה מיועד למי שרוצה לקחת את הרשימות עכשיו, או להעביר אותן מיד לתוכנה אחרת.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="testi-todo">{
+    "locale": "he-IL",
+    "entro": "נכנסים אל Microsoft…",
+    "leggo": "קוראים את הרשימות: {fatte} מתוך {liste}",
+    "aspetto": "Microsoft מבקשת לחכות: ממשיכים לבד בעוד {n} שניות.",
+    "attivita": "{n} משימות",
+    "attivitaUno": "משימה אחת",
+    "allegati": "{n} קבצים מצורפים",
+    "allegatiUno": "קובץ מצורף אחד",
+    "liste": "{n} רשימות",
+    "listeUno": "רשימה אחת",
+    "saltati": "{n} קבצים מצורפים נשארו ב-Microsoft (גדולים מדי או שאי אפשר לקרוא אותם).",
+    "saltatiUno": "קובץ מצורף אחד נשאר ב-Microsoft (גדול מדי או שאי אפשר לקרוא אותו).",
+    "negati": "Microsoft לא נתנה את הקבצים המצורפים של {n} משימות, אפילו לא את השמות. הם עדיין ב-To Do: הורידו אותם משם לפני 30 ביוני 2027.",
+    "negatiUno": "Microsoft לא נתנה את הקבצים המצורפים של משימה אחת, אפילו לא את השמות. הם עדיין ב-To Do: הורידו אותם משם לפני 30 ביוני 2027.",
+    "doveRimasti": "הרשימה נמצאת כאן למטה, וגם בגיליון נפרד בקובץ ה-Excel.",
+    "mancate": "Microsoft לא אפשרה לקרוא את הרשימות האלה, והן חסרות כאן: {liste}.",
+    "corte": "{n} הערות ארוכות מאוד מגיעות מקוצרות: הנוסח המלא נמצא בעותק המלא.",
+    "corteUno": "הערה אחת ארוכה מאוד מגיעה מקוצרת: הנוסח המלא נמצא בעותק המלא.",
+    "annullato": "הקריאה נעצרה. אפשר להתחיל שוב מתי שרוצים.",
+    "sonoFinte": "אלה רשימות לדוגמה, לא שלכם. את הקבצים אפשר להוריד ולפתוח.", "titoloFinte": "ככה נראות הרשימות.", "scaricato": "הורד: {nome}. הוא נמצא בין ההורדות של המכשיר הזה.", "tuttoFatto": "ברשימות שבחרתם לא נשאר מה לעשות: בחרו אחרות, או סמנו גם את המשימות שכבר בוצעו.",
+    "vista": "כך הן נראות ב־{{app}}",
+    "vistaTutte": "כל הרשימות",
+    "vistaProva": "נסו לסמן משימה אחת: זו תצוגה מקדימה, שום דבר לא משתנה.",
+    "vistaParti": {"ritardo": "באיחור", "oggi": "היום", "prossimi": "7 הימים הקרובים", "dopo": "בהמשך", "senza": "בלי תאריך"},
+    "condivisa": "משותפת",
+    "daFareFatte": "{a} לביצוע, {b} כבר בוצעו",
+    "fatteAnche": "להעביר גם את המשימות שכבר בוצעו ({n})",
+    "tutte": "בחירת הכול",
+    "nessuna": "ניקוי הבחירה",
+    "porti": "יעברו {liste}, {attivita}.",
+    "sceltaVuota": "בחרו לפחות רשימה אחת.",
+    "copia": "העתקה",
+    "copiato": "הועתק",
+    "nonCopiato": "לא הועתק: סמנו את הטקסט והעתיקו אותו",
+    "icsNiente": "לאף אחת מהמשימות שבחרתם אין תאריך יעד או תזכורת: שום דבר לא יגיע ליומן.",
+    "icsSenza": "ל-{n} משימות אין תאריך והן לא נכנסות ליומן: קחו אותן גם ב-Excel.",
+    "icsSenzaUno": "למשימה אחת אין תאריך והיא לא נכנסת ליומן: קחו אותה גם ב-Excel.",
+    "parte": "חלק {n} מתוך {tot}",
+    "troppe": "יש לכם יותר מדי רשימות כדי להעביר אותן ככה. הורידו את ה-zip: ב-{{app}} בחרו ״העברת הפתקים לכאן״, ואז Microsoft To Do.",
+    "conAllegati": "קבצים מצורפים עוברים רק עם ה-zip: הורידו אותו, וב-{{app}} בחרו ״העברת הפתקים לכאן״, ואז Microsoft To Do.",
+    "nonPassa": "הרשימות לא הצליחו לעבור לבד. הורידו את ה-zip: ב-{{app}} בחרו ״העברת הפתקים לכאן״, ואז Microsoft To Do.",
+    "googleTasto": "כניסה עם Google והעברת הרשימות",
+    "googleTastoRiprendi": "המשך",
+    "googleFinestra": "נפתח החלון של Google: בחרו את החשבון ואשרו יצירה של משימות.",
+    "googleAvanti": "מעבירים אל Google Tasks: {fatte} מתוך {tot}. השאירו את הדף פתוח.",
+    "googleFatto": "מוכן: {liste} ב-Google Tasks, {tot} פריטים בסך הכול.",
+    "googleFermo": "נעצר.",
+    "googleRiprendi": "{fatte} מתוך {tot} כבר הגיעו: ההמשך יתחיל משם, בלי כפילויות. השאירו את הדף הזה פתוח: אם תטענו אותו מחדש, הכול יתחיל מההתחלה.",
+    "permessoDato": "ההרשאה ניתנה: עכשיו האנשים בארגון שלכם יכולים להיכנס ולקחת את הרשימות שלהם.",
+    "messaggio": "היי! Microsoft To Do נסגרת ב-30 ביוני 2027, ואת הרשימות האלה ניהלנו יחד: {liste}. בדף הזה אפשר לקחת בחינם עותק משלכם, ואז נחליט איפה ממשיכים: {pagina}",
+    "messaggioAdmin": "שלום, הייתי רוצה לקחת את הרשימות שלי מ-Microsoft To Do לפני שהיא נסגרת, ב-30 ביוני 2027. הכלי {{app}} מבקש הרשאה אחת בלבד, Tasks.Read: הוא קורא את המשימות של מי שנכנס ולא משנה כלום. בחשבונות שלנו צריך אישור של מנהל המערכת, מכאן: {permesso}\n\nהכלי, עם ההסברים: {pagina}",
+    "errori": {
+      "rifiutato": "הגישה לא אושרה: הרשימות לא נקראו. אם ביקשתם אישור ממי שמנהל את החשבון שלכם, היכנסו שוב אחרי שתקבלו אותו.",
+      "amministratore": "החשבון הזה של העבודה או של בית הספר לא מאפשר לקרוא את הרשימות בלי אישור של מי שמנהל אותו. כאן למעלה יש הודעה מוכנה לשליחה.",
+      "permessoNegato": "ההרשאה לארגון לא ניתנה.",
+      "accesso": "הכניסה אל Microsoft לא הצליחה או שפג תוקפה. נסו שוב.",
+      "casella": "בחשבון Microsoft הזה אין רשימות של To Do לקריאה. אם אתם משתמשים ב-To Do עם חשבון אחר, היכנסו איתו.",
+      "rete": "אין חיבור אל Microsoft. בדקו את האינטרנט ונסו שוב.",
+      "server": "Microsoft לא עונה כמו שצריך. נסו שוב בעוד כמה דקות.",
+      "richiesta": "Microsoft לא הבינה את הבקשה. נסו שוב בעוד כמה דקות.",
+      "memoria": "הדפדפן לא מאפשר לזכור את הכניסה בין דף לדף (אולי אתם בחלון פרטי שחוסם נתונים). נסו שוב בחלון רגיל.",
+      "troppo": "קובץ ה-zip גדול מדי לדפדפן הזה. הורידו את הטבלה ואת הטקסט, או נסו שוב ממחשב.",
+      "finestra": "הדפדפן חסם את החלון של Google. אפשרו חלונות קופצים לאתר הזה ונסו שוב.",
+      "rifiutatoGoogle": "Google לא נתנה הרשאה: לא נוצר שום דבר חדש.",
+      "permessoGoogle": "חסרה ההרשאה ליצור משימות: נסו שוב, ובחלון של Google השאירו את הסימון ליד ההרשאה הזאת.",
+      "accessoGoogle": "הכניסה אל Google לא הצליחה או שפג תוקפה.",
+      "quotaGoogle": "להיום Google לא מקבלת עוד משימות מהכלי הזה. נסו שוב מחר; בינתיים Excel והיומן עובדים.",
+      "google": "Google לא עונה כמו שצריך. נסו שוב בעוד כמה דקות."
+    },
+    "separatore": ",",
+    "colonne": ["רשימה", "משימה", "מצב", "חשוב", "תאריך יעד", "תזכורת", "חזרה", "שלבים", "הערות", "קטגוריות", "תאריך יצירה", "תאריך ביצוע", "קישורים", "קבצים מצורפים"],
+    "colonneListe": ["רשימה", "לביצוע", "בוצעו", "משותפת"],
+    "foglioAttivita": "משימות",
+    "foglioListe": "רשימות",
+    "foglioRimasti": "קבצים שנשארו ב-To Do",
+    "condivisaDaTe": "שיתפתם אותה",
+    "condivisaDaAltri": "שותפה איתכם",
+    "stati": { "notStarted": "לביצוע", "inProgress": "בתהליך", "completed": "בוצע", "waitingOnOthers": "בהמתנה", "deferred": "נדחה" },
+    "si": "כן",
+    "ripete": { "daily": ["כל יום", "כל {n} ימים", "כל {n} ימים", "כל יומיים"], "weekly": ["כל שבוע", "כל {n} שבועות", "כל {n} שבועות", "כל שבועיים"], "absoluteMonthly": ["כל חודש", "כל {n} חודשים", "כל {n} חודשים", "כל חודשיים"], "relativeMonthly": ["כל חודש", "כל {n} חודשים", "כל {n} חודשים", "כל חודשיים"], "absoluteYearly": ["כל שנה", "כל {n} שנים", "כל {n} שנים", "כל שנתיים"], "relativeYearly": ["כל שנה", "כל {n} שנים", "כל {n} שנים", "כל שנתיים"] },
+    "giorni": { "monday": "יום ב׳", "tuesday": "יום ג׳", "wednesday": "יום ד׳", "thursday": "יום ה׳", "friday": "יום ו׳", "saturday": "שבת", "sunday": "יום א׳" },
+    "posti": { "first": "הראשון בחודש:", "second": "השני בחודש:", "third": "השלישי בחודש:", "fourth": "הרביעי בחודש:", "last": "האחרון בחודש:" },
+    "senzaNome": "רשימה בלי שם",
+    "senzaTitolo": "משימה בלי כותרת",
+    "vuota": "רשימה ריקה",
+    "scadenza": "תאריך יעד:",
+    "promemoria": "תזכורת",
+    "siRipete": "חזרה",
+    "importante": "חשוב",
+    "allegatiRimasti": "קבצים מצורפים, בעותק המלא:",
+    "allegatoIgnoto": "קובץ מצורף שנשאר ב-To Do (Microsoft לא נותנת את השם)",
+    "rimasto": "נשאר ב-To Do",
+    "nomeCalendario": "Microsoft To Do",
+    "nomeZip": "microsoft-to-do-reshimot",
+    "nomeCsv": "reshimot.csv",
+    "nomeMd": "reshimot.md",
+    "esempio": [
+      { "nome": "בית", "condivisa": true, "attivita": [
+        { "titolo": "לעשות קניות", "tra": 1, "ora": "18:00", "passi": ["לחם", "חלב", "קפה"], "importante": true },
+        { "titolo": "לשלם שכר דירה", "tra": 5, "ogni": "absoluteMonthly", "nota": "העברה מהחשבון המשותף." },
+        { "titolo": "להוריד את הקרטונים למיחזור", "tra": 2, "ora": "20:30", "ogni": "weekly" },
+        { "titolo": "להתקשר לאינסטלטור", "fatta": true }
+      ] },
+      { "nome": "עבודה", "attivita": [
+        { "titolo": "להכין את הפגישה", "tra": 3, "ora": "09:00", "passi": ["המספרים של החודש", "סדר היום"] },
+        { "titolo": "לענות למאיה" }
+      ] },
+      { "nome": "ספרים לקרוא", "attivita": [
+        { "titolo": "סיפור על אהבה וחושך" },
+        { "titolo": "הנסיך הקטן" }
+      ] }
+    ]
+  }</script>
+</main>
